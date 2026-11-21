@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>NI road maintenance: information requirements</title>
+        <description>Required properties for road sections, pavements, maintenance tasks and courses</description>
+        <author>research@example.org</author>
+    </info>
+    <specifications>
+        <specification name="Road section inventory" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCROADPART</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_SectionInventory</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>SectionCode</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_SectionInventory</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>RoadClass</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_SectionInventory</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>CouncilArea</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_SectionInventory</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>SectionType</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_RoadDesignCriteriaCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Crossfall</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Pavement condition and size" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPAVEMENT</simpleValue>
+                    </name>
+                    <predefinedType>
+                        <simpleValue>FLEXIBLE</simpleValue>
+                    </predefinedType>
+                </entity>
+                <property>
+                    <propertySet>
+                        <simpleValue>Pset_PavementCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Status</simpleValue>
+                    </baseName>
+                    <value>
+                        <simpleValue>EXISTING</simpleValue>
+                    </value>
+                </property>
+            </applicability>
+            <requirements>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_Condition</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>AssessmentCondition</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_Condition</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>AssessmentDate</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_PavementBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NetArea</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_PavementCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NominalWidth</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Maintenance task quantities" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCTASK</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Treatment</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCAREAMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Area_m2</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCMASSMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Mass_Simple</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCMASSMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Mass_Geometry</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCMONETARYMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Cost_GBP</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>FinancialYear</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Overlay course quantities" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCCOURSE</simpleValue>
+                    </name>
+                    <predefinedType>
+                        <simpleValue>PAVEMENT</simpleValue>
+                    </predefinedType>
+                </entity>
+            </applicability>
+            <requirements>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Length</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Width</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Thickness</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Volume</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Weight</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Maintenance task carbon" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCTASK</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Carbon_Simple_kgCO2e</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Carbon_Geometry_kgCO2e</simpleValue>
+                    </baseName>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>LifeCycleStage</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Course carbon" ifcVersion="IFC4X3_ADD2">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCCOURSE</simpleValue>
+                    </name>
+                    <predefinedType>
+                        <simpleValue>PAVEMENT</simpleValue>
+                    </predefinedType>
+                </entity>
+            </applicability>
+            <requirements>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Carbon_kgCO2e</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

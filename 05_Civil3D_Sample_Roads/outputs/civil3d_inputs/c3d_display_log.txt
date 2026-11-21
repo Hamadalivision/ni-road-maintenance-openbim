@@ -1,0 +1,124 @@
+imports ok
+  styles available: 
+  styles available: 
+  styles available: 
+surface styles: EG= DESIGN= VOL=
+surfaces rebuilt and styled: 57
+  styles available: 
+  styles available: 
+  styles available: 
+  styles available: 
+alignment style= labels= profile style= labels=
+S01 outline ok
+S01 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S02 outline ok
+S02 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S03 outline ok
+S03 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S04 outline ok
+S04 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S05 outline ok
+S05 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S06 outline ok
+S06 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S07 outline ok
+S07 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S08 outline ok
+S08 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S09 outline ok
+S09 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S10 outline ok
+S10 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S11 outline ok
+S11 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S12 outline ok
+S12 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S13 outline ok
+S13 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S14 outline ok
+S14 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S15 outline ok
+S15 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S16 outline ok
+S16 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S17 outline ok
+S17 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S18 outline ok
+S18 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)
+
+S20 outline ok
+S20 alignment FAILED
+Traceback (most recent call last):
+  File "<string>", line 179, in <module>
+TypeError: No method matches given arguments for Create: (<class 'Autodesk.Civil.ApplicationServices.CivilDocument'>, <class 'Autodesk.Civil.DatabaseServices.PolylineOptions'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'str'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>, <class 'Autodesk.AutoCAD.DatabaseServices.ObjectId'>)

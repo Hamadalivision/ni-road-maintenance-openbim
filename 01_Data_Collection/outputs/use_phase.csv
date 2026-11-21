@@ -1,0 +1,9 @@
+key,value,unit,source,status
+car_fuel_per_iri,2.0,% fuel per +1 m/km IRI,Zaabar & Chatti; NCHRP 720 (10.17226/22808),confirmed
+car_fuel_per_iri_hi,3.0,% fuel per +1 m/km IRI,Chatti & Zaabar TRR 2014 (10.3141/2455-08),confirmed
+hgv_fuel_per_iri_lo,1.0,% fuel per +1 m/km IRI,NCHRP 720,confirmed
+hgv_fuel_per_iri_hi,2.0,% fuel per +1 m/km IRI,NCHRP 720,confirmed
+hgv_fuel_per_mpd,1.75,% fuel per +1 mm texture depth,NCHRP 720,confirmed
+miriam_car_c0,0.00912,rolling resistance constant,Trupia et al. 2017 Int J LCA (10.1007/s11367-016-1203-9),confirmed
+miriam_car_c_iri,2.1e-05,x IRI x speed,Trupia et al. 2017,confirmed
+miriam_car_c_mpd,0.00172,x MPD,Trupia et al. 2017,confirmed

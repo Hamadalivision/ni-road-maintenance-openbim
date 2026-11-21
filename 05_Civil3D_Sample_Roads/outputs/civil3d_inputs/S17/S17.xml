@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S17"/>
+  <Alignments name="S17">
+    <Alignment name="S17 MILLENNIUM WAY: A0003 52 EDWARD ST TO U1405 01 MALCOLM RD" length="339.970" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="12.616"><Start>358153.412 308196.882</Start><End>358159.431 308185.795</End></Line>
+        <Line staStart="12.616" length="28.149"><Start>358159.431 308185.795</Start><End>358173.814 308161.598</End></Line>
+        <Line staStart="40.765" length="32.509"><Start>358173.814 308161.598</Start><End>358190.944 308133.968</End></Line>
+        <Line staStart="73.274" length="9.744"><Start>358190.944 308133.968</Start><End>358195.879 308125.566</End></Line>
+        <Line staStart="83.018" length="8.482"><Start>358195.879 308125.566</Start><End>358200.386 308118.381</End></Line>
+        <Line staStart="91.500" length="19.969"><Start>358200.386 308118.381</Start><End>358211.780 308101.983</End></Line>
+        <Line staStart="111.468" length="3.883"><Start>358211.780 308101.983</Start><End>358213.999 308098.796</End></Line>
+        <Line staStart="115.351" length="3.555"><Start>358213.999 308098.796</Start><End>358216.069 308095.906</End></Line>
+        <Line staStart="118.906" length="16.356"><Start>358216.069 308095.906</Start><End>358226.097 308082.985</End></Line>
+        <Line staStart="135.262" length="18.209"><Start>358226.097 308082.985</Start><End>358238.283 308069.454</End></Line>
+        <Line staStart="153.471" length="39.224"><Start>358238.283 308069.454</Start><End>358266.950 308042.682</End></Line>
+        <Line staStart="192.695" length="23.218"><Start>358266.950 308042.682</Start><End>358284.818 308027.856</End></Line>
+        <Line staStart="215.914" length="33.928"><Start>358284.818 308027.856</Start><End>358313.026 308009.003</End></Line>
+        <Line staStart="249.842" length="13.860"><Start>358313.026 308009.003</Start><End>358324.884 308001.826</End></Line>
+        <Line staStart="263.702" length="5.952"><Start>358324.884 308001.826</Start><End>358330.071 307998.908</End></Line>
+        <Line staStart="269.654" length="15.975"><Start>358330.071 307998.908</Start><End>358343.950 307990.995</End></Line>
+        <Line staStart="285.630" length="14.350"><Start>358343.950 307990.995</Start><End>358356.271 307983.639</End></Line>
+        <Line staStart="299.980" length="14.489"><Start>358356.271 307983.639</Start><End>358369.050 307976.810</End></Line>
+        <Line staStart="314.469" length="25.501"><Start>358369.050 307976.810</Start><End>358389.262 307961.261</End></Line>
+      </CoordGeom>
+      <Profile name="S17 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 50.360 5.00 50.300 10.00 50.290 15.00 50.260 20.00 50.260 25.00 50.220 30.00 50.210 35.00 50.170 40.00 50.080 45.00 50.000 50.00 49.950 55.00 49.870 60.00 49.770 65.00 49.700 70.00 49.620 75.00 49.610 80.00 49.490 85.00 49.440 90.00 49.320 95.00 49.210 100.00 49.100 105.00 48.890 110.00 48.910 115.00 48.740 120.00 48.660 125.00 48.670 130.00 48.550 135.00 48.540 140.00 48.440 145.00 48.390 150.00 48.320 155.00 48.250 160.00 48.190 165.00 48.130 170.00 48.040 175.00 48.000 180.00 47.920 185.00 47.840 190.00 47.750 195.00 47.700 200.00 47.610 205.00 47.490 210.00 47.370 215.00 47.260 220.00 47.100 225.00 47.040 230.00 46.890 235.00 46.780 240.00 46.700 245.00 46.560 250.00 46.430 255.00 46.360 260.00 46.220 265.00 46.210 270.00 46.160 275.00 46.110 280.00 46.160 285.00 46.130 290.00 46.170 295.00 46.130 300.00 46.180 305.00 46.190 310.00 46.260 315.00 46.300 320.00 46.350 325.00 46.410 330.00 46.470 335.00 46.590</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S76"/>
+  <Alignments name="S76">
+    <Alignment name="S76 NORTHWAY2: U1361 74 HIGHFIELD RD TO A0003 38 MARLBOROUGH HOU" length="189.783" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="91.419"><Start>356887.954 304296.709</Start><End>356969.974 304256.335</End></Line>
+        <Line staStart="91.419" length="98.364"><Start>356969.974 304256.335</Start><End>357058.216 304212.874</End></Line>
+      </CoordGeom>
+      <Profile name="S76 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 34.060 5.00 34.070 10.00 34.150 15.00 34.150 20.00 34.230 25.00 34.180 30.00 34.240 35.00 34.230 40.00 34.280 45.00 34.360 50.00 34.330 55.00 34.380 60.00 34.380 65.00 34.420 70.00 34.430 75.00 34.480 80.00 34.470 85.00 34.550 90.00 34.550 95.00 34.570 100.00 34.590 105.00 34.640 110.00 34.650 115.00 34.680 120.00 34.680 125.00 34.680 130.00 34.730 135.00 34.760 140.00 34.760 145.00 34.850 150.00 34.800 155.00 34.880 160.00 34.860 165.00 34.880 170.00 34.980 175.00 34.960 180.00 35.020 185.00 34.970</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

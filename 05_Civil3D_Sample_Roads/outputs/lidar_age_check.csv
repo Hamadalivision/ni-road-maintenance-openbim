@@ -1,0 +1,94 @@
+sample_id,road,name_tokens,lidar_year,use,listed_works_after_lidar,works,example_line
+S01,M2,BALLYMENA,2009,full length,4,2022/23 surface dressing; 2023/24 resurfacing; 2023/24 surface dressing; 2025/26 resurfacing,M2 BALLYMENA 
+S02,M2,BALLYMENA,2009,full length (defects on both carriageways),4,2022/23 surface dressing; 2023/24 resurfacing; 2023/24 surface dressing; 2025/26 resurfacing,M2 BALLYMENA 
+S03,M2,BALLYMENA,2009,full length,4,2022/23 surface dressing; 2023/24 resurfacing; 2023/24 surface dressing; 2025/26 resurfacing,M2 BALLYMENA 
+S04,M1,MOTORWAY,2012,full length,0,,
+S05,A26,LISNEVENAGH,2009,full length,2,2023/24 resurfacing; 2025/26 surface dressing,"A26 LISNEVENAGH ROAD, BALLYMENA "
+S06,A42,PARKWAY,2009,full length,0,,
+S07,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S08,A42,RACEVIEW,2009,partial: compare per metre,0,,
+S09,A3,LAKE,2012,full length,0,,
+S10,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S11,A4,BIRCHES,2017,partial: compare per metre,0,,
+S12,A3,,2012,full length,0,,
+S13,A42,GALGORM,2009,partial: compare per metre,1,2025/26 resurfacing,"A42 GALGORM ROAD, BALLYMENA "
+S14,A42,GALGORM,2009,full length,1,2025/26 resurfacing,"A42 GALGORM ROAD, BALLYMENA "
+S15,A42,PORTGLENONE,2009,full length,2,2023/24 resurfacing; 2025/26 resurfacing,"A42 PORTGLENONE ROAD & THE DIAMOND, AHOGHILL "
+S16,A4,DUNGANNON,2017,full length,0,,
+S17,A3,MILLENNIUM,2012,partial: compare per metre,0,,
+S18,A76,QUEEN,2012,full length,0,,
+S19,A3,EDWARD,2012,excluded: centreline not reliable,0,,
+S20,A76,WILLIAM,2012,full length,0,,
+S21,B98,GREENFIELD,2009,full length,1,2025/26 resurfacing,"BR10287, B98 GREENFIELD RD, "
+S22,B62,CULLYBACKEY,2009,partial: compare per metre (terrain edge),0,,
+S23,B94,KNOCKAN,2009,excluded: centreline not reliable,1,2023/24 resurfacing,"B94 KNOCKAN ROAD, BALLYMENA "
+S24,B62,CULLYBACKEY,2009,full length,0,,
+S25,B28,ARDRESS,2017,partial: compare per metre,0,,
+S26,B28,SUMMERISLAND,2017,full length,0,,
+S27,B196,CLONMAKATE,2017,partial: compare per metre,0,,
+S28,B131,BLACKISLAND,2017,full length,0,,
+S29,C47,CROMKILL,2009,full length,1,2025/26 resurfacing,"BR10869, C47 CROMKILL RD, "
+S30,C47,SOURHILL,2009,full length,0,,
+S31,C48,MAGHERALANE,2009,partial: compare per metre (terrain edge),0,,
+S32,C64,CREBILLY,2009,full length,0,,
+S33,C167,DERRYCOR,2017,full length,0,,
+S34,C165,TARTARAGHAN,2017,full length,0,,
+S35,C161,BIRCHES,2017,partial: compare per metre,0,,
+S36,C640,WASHING,2017,full length,0,,
+S37,A26,LISNEVENAGH,2009,full length,2,2023/24 resurfacing; 2025/26 surface dressing,"A26 LISNEVENAGH ROAD, BALLYMENA "
+S38,A26,BALLEE,2009,full length,0,,
+S39,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S40,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S41,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S42,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S43,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S44,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S45,A26,LARNE,2009,full length,1,2023/24 resurfacing,"A26 LARNE ROAD ROUNDABOUT, BALLYMENA "
+S46,A26,NORTH,2009,partial: compare per metre,1,2025/26 resurfacing,"A26 NORTH ROAD, BALLYMENA "
+S47,A42,RACEVIEW,2009,partial: compare per metre,0,,
+S48,A42,PARKWAY,2009,full length,0,,
+S49,A42,PARKWAY,2009,full length,0,,
+S50,A42,PARKWAY,2009,full length,0,,
+S51,A3,CENTRAL,2012,partial: compare per metre,0,,
+S52,A3,CENTRAL,2012,partial: compare per metre,0,,
+S53,A3,LAKE,2012,partial: compare per metre,0,,
+S54,A3,LAKE,2012,partial: compare per metre,0,,
+S55,A3,LAKE,2012,partial: compare per metre,0,,
+S56,A3,LAKE,2012,partial: compare per metre,0,,
+S57,A27,MANDEVILLE,2012,partial: compare per metre,0,,
+S58,A27,MANDEVILLE,2012,partial: compare per metre,0,,
+S59,A27,MANDEVILLE,2012,partial: compare per metre,0,,
+S60,A27,MANDEVILLE,2012,full length,0,,
+S61,A27,MANDEVILLE,2012,full length,0,,
+S62,A76,LOUGH,2012,excluded: centreline not reliable,0,,
+S63,A26,BALLYMONEY,2009,full length,2,2023/24 resurfacing; 2024/25 resurfacing,"A26 FROSSES ROAD, BALLYMONEY "
+S64,A42,GALGORM,2009,full length,1,2025/26 resurfacing,"A42 GALGORM ROAD, BALLYMENA "
+S65,A42,GALGORM,2009,partial: compare per metre,1,2025/26 resurfacing,"A42 GALGORM ROAD, BALLYMENA "
+S66,A42,BROUGHSHANE,2009,full length,0,,
+S67,A42,RACEVIEW,2009,full length,0,,
+S68,A42,RACEVIEW,2009,full length,0,,
+S69,A42,MAIN,2009,full length,0,,
+S70,A43,CUSHENDALL,2009,full length,0,,
+S71,A523,WAVENEY,2009,full length,0,,
+S72,A523,QUEEN,2009,partial: compare per metre,1,2023/24 resurfacing,"A523 QUEEN STREET, BALLYMENA "
+S73,A523,ANTRIM,2009,full length,0,,
+S74,A3,KERNAN LOOP,2012,excluded: centreline not reliable,0,,
+S75,A3,NORTHWAY,2012,partial: compare per metre,0,,
+S76,A3,NORTHWAY,2012,excluded: centreline not reliable,0,,
+S77,A3,PORTADOWN,2012,excluded: centreline not reliable,0,,
+S78,A3,AVENUE,2012,full length,0,,
+S79,A3,BELFAST,2012,partial: compare per metre,0,,
+S80,A26,BANBRIDGE,2012,full length,0,,
+S81,A26,WARINGSTOWN,2012,full length,0,,
+S82,A27,LURGAN,2012,full length,0,,
+S83,A76,LOUGH,2012,partial: compare per metre,0,,
+S84,A76,LOUGH,2012,partial: compare per metre,0,,
+S85,M2,BALLYMENA,2009,full length,4,2022/23 surface dressing; 2023/24 resurfacing; 2023/24 surface dressing; 2025/26 resurfacing,M2 BALLYMENA 
+S86,M1,MOTORWAY,2012,full length,0,,
+S87,M12,MOTORWAY,2012,full length,0,,
+S88,M2,LARNE,2009,excluded: centreline not reliable,0,,
+S89,M2,BROUGHSHANE,2009,excluded: centreline not reliable,0,,
+S90,M2,BROUGHSHANE,2009,full length,0,,
+S91,M2,BROUGHSHANE,2009,partial: compare per metre,0,,
+S92,M2,LARNE,2009,full length,0,,
+S93,M1,MOTORWAY,2012,full length,0,,

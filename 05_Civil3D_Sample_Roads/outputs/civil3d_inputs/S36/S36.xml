@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S36"/>
+  <Alignments name="S36">
+    <Alignment name="S36 WASHING BAY RD1: WASHING BAY RD U1017 TO WASHING BAY RD C642" length="486.640" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="52.651"><Start>366177.244 289587.218</Start><End>366211.601 289547.321</End></Line>
+        <Line staStart="52.651" length="53.758"><Start>366211.601 289547.321</Start><End>366246.983 289506.849</End></Line>
+        <Line staStart="106.409" length="14.412"><Start>366246.983 289506.849</Start><End>366256.469 289495.999</End></Line>
+        <Line staStart="120.821" length="50.831"><Start>366256.469 289495.999</Start><End>366290.422 289458.171</End></Line>
+        <Line staStart="171.652" length="31.956"><Start>366290.422 289458.171</Start><End>366310.252 289433.112</End></Line>
+        <Line staStart="203.608" length="3.657"><Start>366310.252 289433.112</Start><End>366312.658 289430.358</End></Line>
+        <Line staStart="207.265" length="9.103"><Start>366312.658 289430.358</Start><End>366318.637 289423.494</End></Line>
+        <Line staStart="216.368" length="17.585"><Start>366318.637 289423.494</Start><End>366330.690 289410.690</End></Line>
+        <Line staStart="233.953" length="8.620"><Start>366330.690 289410.690</Start><End>366336.602 289404.416</End></Line>
+        <Line staStart="242.573" length="34.450"><Start>366336.602 289404.416</Start><End>366359.355 289378.549</End></Line>
+        <Line staStart="277.023" length="26.362"><Start>366359.355 289378.549</Start><End>366376.138 289358.218</End></Line>
+        <Line staStart="303.386" length="3.057"><Start>366376.138 289358.218</Start><End>366378.085 289355.862</End></Line>
+        <Line staStart="306.442" length="4.561"><Start>366378.085 289355.862</Start><End>366381.159 289352.493</End></Line>
+        <Line staStart="311.003" length="32.698"><Start>366381.159 289352.493</Start><End>366403.189 289328.331</End></Line>
+        <Line staStart="343.701" length="4.031"><Start>366403.189 289328.331</Start><End>366405.903 289325.351</End></Line>
+        <Line staStart="347.731" length="2.548"><Start>366405.903 289325.351</Start><End>366407.467 289323.339</End></Line>
+        <Line staStart="350.280" length="30.907"><Start>366407.467 289323.339</Start><End>366426.487 289298.977</End></Line>
+        <Line staStart="381.187" length="65.143"><Start>366426.487 289298.977</Start><End>366469.070 289249.678</End></Line>
+        <Line staStart="446.330" length="40.310"><Start>366469.070 289249.678</Start><End>366495.136 289218.931</End></Line>
+      </CoordGeom>
+      <Profile name="S36 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 17.800 5.00 17.830 10.00 17.860 15.00 17.880 20.00 17.860 25.00 17.790 30.00 17.730 35.00 17.630 40.00 17.570 45.00 17.510 50.00 17.450 55.00 17.390 60.00 17.340 65.00 17.330 70.00 17.310 75.00 17.340 80.00 17.460 85.00 17.530 90.00 17.630 95.00 17.660 100.00 17.700 105.00 17.730 110.00 17.780 115.00 17.880 120.00 17.960 125.00 18.090 130.00 18.180 135.00 18.290 140.00 18.470 145.00 18.640 150.00 18.850 155.00 19.090 160.00 19.380 165.00 19.640 170.00 20.020 175.00 20.350 180.00 20.680 185.00 20.940 190.00 21.220 195.00 21.500 200.00 21.810 205.00 22.020 210.00 22.240 215.00 22.470 220.00 22.680 225.00 22.840 230.00 23.020 235.00 23.240 240.00 23.350 245.00 23.490 250.00 23.610 255.00 23.660 260.00 23.720 265.00 23.770 270.00 23.840 275.00 23.880 280.00 23.940 285.00 23.980 290.00 23.980 295.00 23.940 300.00 23.900 305.00 23.820 310.00 23.760 315.00 23.770 320.00 23.740 325.00 23.700 330.00 23.660 335.00 23.660 340.00 23.660 345.00 23.660 350.00 23.640 355.00 23.650 360.00 23.670 365.00 23.740 370.00 23.750 375.00 23.760 380.00 23.740 385.00 23.690 390.00 23.670 395.00 23.670 400.00 23.680 405.00 23.750 410.00 23.810 415.00 23.840 420.00 23.920 425.00 23.990 430.00 24.030 435.00 24.120 440.00 24.170 445.00 24.280 450.00 24.380 455.00 24.470 460.00 24.580 465.00 24.690 470.00 24.760 475.00 24.870 480.00 24.930 485.00 25.030</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

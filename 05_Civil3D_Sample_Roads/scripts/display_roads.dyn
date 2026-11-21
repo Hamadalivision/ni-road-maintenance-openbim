@@ -1,0 +1,125 @@
+{
+  "Uuid": "6035b720302c4109b33874c5353a7014",
+  "IsCustomNode": false,
+  "Description": "Civil 3D check of regulating volumes for NI road maintenance samples",
+  "Name": "display_roads",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "cf2ab62555f445a49b7e4d8223446f5f",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4225adb459134a50aaf396ae66220754",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Folder of civil3d_inputs",
+      "Code": "\"C:\\\\Users\\\\Hamad Ali\\\\Documents\\\\Paper from thesis\\\\Paper_Pipeline\\\\05_Civil3D_Sample_Roads\\\\outputs\\\\civil3d_inputs\";"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo for Civil 3D 2026 - Python Script node (CPython3)\n#\n# Makes the sample roads visible in regulating_check.dwg:\n#   - rebuilds every Sxx_EG / Sxx_DESIGN / Sxx_VOL surface and gives it a visible style\n#   - draws the carriageway outline as a closed polyline on layer ROAD-CARRIAGEWAY\n#   - creates the road alignment (stationed centreline) and its existing-ground profile\n# Every step is guarded; a full log is written to civil3d_inputs/c3d_display_log.txt.\n# IN[0] : folder path of civil3d_inputs (string)\n\nimport clr\nimport csv\nimport os\nimport traceback\n\nBASE = IN[0]\nLOG = []\n\n\ndef log(msg):\n    LOG.append(str(msg))\n\n\ndef flush():\n    with open(os.path.join(BASE, \"c3d_display_log.txt\"), \"w\") as f:\n        f.write(\"\\n\".join(LOG))\n\n\ntry:\n    clr.AddReference(\"AcMgd\")\n    clr.AddReference(\"AcCoreMgd\")\n    clr.AddReference(\"AcDbMgd\")\n    clr.AddReference(\"AecBaseMgd\")\n    clr.AddReference(\"AeccDbMgd\")\n    from Autodesk.AutoCAD.ApplicationServices import Application\n    from Autodesk.AutoCAD.DatabaseServices import OpenMode, Polyline, ObjectId, LayerTableRecord\n    from Autodesk.AutoCAD.Colors import Color, ColorMethod\n    from Autodesk.AutoCAD.Geometry import Point2d\n    from Autodesk.Civil.ApplicationServices import CivilApplication\n    from Autodesk.Civil.DatabaseServices import Alignment, Profile\n    try:\n        from Autodesk.Civil.DatabaseServices import PolylineOptions\n    except ImportError:\n        from Autodesk.Civil import PolylineOptions\n    log(\"imports ok\")\nexcept Exception:\n    log(\"IMPORT FAILED\\n\" + traceback.format_exc())\n    flush()\n    raise\n\nadoc = Application.DocumentManager.MdiActiveDocument\ncdoc = CivilApplication.ActiveDocument\ndb = adoc.Database\n\n\ndef rows(path):\n    with open(path, newline=\"\") as f:\n        return list(csv.DictReader(f))\n\n\ndef ids_of(collection):\n    out = []\n    try:\n        for i in collection:\n            out.append(i)\n    except Exception:\n        n = collection.Count\n        for k in range(n):\n            out.append(collection.get_Item(k))\n    return out\n\n\ndef safe_name(t, i):\n    try:\n        return t.GetObject(i, OpenMode.ForRead).Name\n    except Exception:\n        try:\n            return i.GetObject(OpenMode.ForRead).Name\n        except Exception:\n            return \"\"\n\n\ndef pick(t, collection, wanted):\n    ids = ids_of(collection)\n    names = [safe_name(t, i) for i in ids]\n    log(\"  styles available: \" + \", \".join(n for n in names if n)[:400])\n    for w in wanted:\n        for i, nme in zip(ids, names):\n            if w.lower() in nme.lower():\n                return i, nme\n    return ids[0], names[0]\n\n\ndef ensure_layer(t, name, aci):\n    lt = t.GetObject(db.LayerTableId, OpenMode.ForRead)\n    for lid in lt:\n        if safe_name(t, lid) == name:\n            return lid\n    lt.UpgradeOpen()\n    rec = LayerTableRecord()\n    rec.Name = name\n    rec.Color = Color.FromColorIndex(ColorMethod.ByAci, aci)\n    lid = lt.Add(rec)\n    t.AddNewlyCreatedDBObject(rec, True)\n    return lid\n\n\ntry:\n    with adoc.LockDocument():\n        # ---- styles and surfaces\n        with db.TransactionManager.StartTransaction() as t:\n            ss_eg, n1 = pick(t, cdoc.Styles.SurfaceStyles, [\"Contours 1m and 5m\", \"Contours\", \"Triangles\"])\n            ss_ds, n2 = pick(t, cdoc.Styles.SurfaceStyles, [\"Triangles\", \"Border\"])\n            ss_vol, n3 = pick(t, cdoc.Styles.SurfaceStyles, [\"Elevation Banding\", \"Banding\", \"Border\"])\n            log(\"surface styles: EG=%s DESIGN=%s VOL=%s\" % (n1, n2, n3))\n            nsurf = 0\n            for sid in ids_of(cdoc.GetSurfaceIds()):\n                s = t.GetObject(sid, OpenMode.ForWrite)\n                sname = safe_name(t, sid)\n                try:\n                    s.Rebuild()\n                except Exception as e:\n                    log(sname + \" rebuild failed: \" + str(e)[:100])\n                if sname.endswith(\"_EG\"):\n                    s.StyleId = ss_eg\n                elif sname.endswith(\"_DESIGN\"):\n                    s.StyleId = ss_ds\n                elif sname.endswith(\"_VOL\"):\n                    s.StyleId = ss_vol\n                nsurf += 1\n            t.Commit()\n        log(\"surfaces rebuilt and styled: %d\" % nsurf)\n        flush()\n\n        # ---- carriageway outlines and alignments, one transaction per sample\n        with db.TransactionManager.StartTransaction() as t:\n            lay_cw = ensure_layer(t, \"ROAD-CARRIAGEWAY\", 2)\n            lay_al = ensure_layer(t, \"ROAD-ALIGNMENT\", 1)\n            al_style, an = pick(t, cdoc.Styles.AlignmentStyles, [\"Proposed\", \"Basic\", \"Standard\"])\n            al_lset, ln = pick(t, cdoc.Styles.LabelSetStyles.AlignmentLabelSetStyles, [\"Major and Minor\", \"All\", \"Standard\"])\n            pr_style, pn = pick(t, cdoc.Styles.ProfileStyles, [\"Existing Ground\", \"Basic\", \"Standard\"])\n            pr_lset, pln = pick(t, cdoc.Styles.LabelSetStyles.ProfileLabelSetStyles, [\"Standard\", \"_No Labels\"])\n            t.Commit()\n        log(\"alignment style=%s labels=%s profile style=%s labels=%s\" % (an, ln, pn, pln))\n        with db.TransactionManager.StartTransaction() as t:\n            surf_by_name = {}\n            for i in ids_of(cdoc.GetSurfaceIds()):\n                surf_by_name[safe_name(t, i)] = i\n            t.Commit()\n        for r in rows(os.path.join(BASE, \"c3d_batch.csv\")):\n            sid = r[\"sample_id\"]\n            d = os.path.join(BASE, sid)\n            try:\n                with db.TransactionManager.StartTransaction() as t:\n                    ms = t.GetObject(db.CurrentSpaceId, OpenMode.ForWrite)\n                    pl = Polyline()\n                    for i, p in enumerate(rows(os.path.join(d, sid + \"_boundary.csv\"))[::2]):\n                        pl.AddVertexAt(i, Point2d(float(p[\"x\"]), float(p[\"y\"])), 0, 0, 0)\n                    pl.Closed = True\n                    pl.LayerId = lay_cw\n                    ms.AppendEntity(pl)\n                    t.AddNewlyCreatedDBObject(pl, True)\n                    cl = Polyline()\n                    for i, p in enumerate(rows(os.path.join(d, sid + \"_alignment_xy.csv\"))):\n                        cl.AddVertexAt(i, Point2d(float(p[\"x\"]), float(p[\"y\"])), 0, 0, 0)\n                    ms.AppendEntity(cl)\n                    t.AddNewlyCreatedDBObject(cl, True)\n                    t.Commit()\n                    cl_id = cl.ObjectId\n                log(sid + \" outline ok\")\n            except Exception:\n                log(sid + \" outline FAILED\\n\" + traceback.format_exc())\n                continue\n            try:\n                with db.TransactionManager.StartTransaction() as t:\n                    opts = PolylineOptions()\n                    opts.PlineId = cl_id\n                    opts.AddCurvesBetweenTangents = False\n                    opts.EraseExistingEntities = True\n                    al_id = Alignment.Create(cdoc, opts, sid + \" centreline\", ObjectId.Null, \"ROAD-ALIGNMENT\",\n                                             al_style, al_lset)\n                    if (sid + \"_EG\") in surf_by_name:\n                        Profile.CreateFromSurface(sid + \" EG\", al_id, surf_by_name[sid + \"_EG\"], lay_al, pr_style, pr_lset)\n                    t.Commit()\n                log(sid + \" alignment + profile ok\")\n            except Exception:\n                log(sid + \" alignment FAILED\\n\" + traceback.format_exc())\n            flush()\nexcept Exception:\n    log(\"FAILED\\n\" + traceback.format_exc())\nflush()\nOUT = LOG\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "0ac16d77f758468b87e75d92dfaa9180",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "6372f34078094001a0aafbb563537e0c",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6bb3850a932c427a8642d27ffe4562eb",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Rebuilds surfaces, draws carriageways and alignments"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "4225adb459134a50aaf396ae66220754",
+      "End": "6372f34078094001a0aafbb563537e0c",
+      "Id": "3f52282ba0804b6a8761b494c3021959",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "Id": "cf2ab62555f445a49b7e4d8223446f5f",
+        "Name": "Folder",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "0ac16d77f758468b87e75d92dfaa9180",
+        "Name": "Display roads (Civil 3D)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 600.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

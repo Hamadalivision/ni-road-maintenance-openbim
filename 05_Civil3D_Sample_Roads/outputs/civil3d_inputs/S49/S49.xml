@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S49"/>
+  <Alignments name="S49">
+    <Alignment name="S49 PARKWAY1: A42 CHAPEL RBT TO A42 FAIRHILL RBT" length="316.200" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="12.092"><Start>403899.712 311021.756</Start><End>403893.838 311011.187</End></Line>
+        <Line staStart="12.092" length="21.315"><Start>403893.838 311011.187</Start><End>403886.318 310991.243</End></Line>
+        <Line staStart="33.407" length="46.359"><Start>403886.318 310991.243</Start><End>403871.987 310947.154</End></Line>
+        <Line staStart="79.766" length="29.479"><Start>403871.987 310947.154</Start><End>403865.254 310918.455</End></Line>
+        <Line staStart="109.245" length="44.481"><Start>403865.254 310918.455</Start><End>403856.205 310874.904</End></Line>
+        <Line staStart="153.726" length="12.601"><Start>403856.205 310874.904</Start><End>403853.585 310862.578</End></Line>
+        <Line staStart="166.327" length="4.092"><Start>403853.585 310862.578</Start><End>403852.718 310858.578</End></Line>
+        <Line staStart="170.420" length="22.953"><Start>403852.718 310858.578</Start><End>403848.243 310836.066</End></Line>
+        <Line staStart="193.372" length="89.688"><Start>403848.243 310836.066</Start><End>403830.063 310748.240</End></Line>
+        <Line staStart="283.061" length="12.636"><Start>403830.063 310748.240</Start><End>403827.797 310735.809</End></Line>
+        <Line staStart="295.697" length="9.610"><Start>403827.797 310735.809</Start><End>403825.318 310726.524</End></Line>
+        <Line staStart="305.306" length="10.894"><Start>403825.318 310726.524</Start><End>403818.753 310717.831</End></Line>
+      </CoordGeom>
+      <Profile name="S49 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 57.350 5.00 57.450 10.00 57.530 15.00 57.600 20.00 57.700 25.00 57.860 30.00 57.880 35.00 58.010 40.00 58.150 45.00 58.190 50.00 58.280 55.00 58.280 60.00 58.400 65.00 58.480 70.00 58.620 75.00 58.670 80.00 58.700 85.00 58.840 90.00 58.900 95.00 58.900 100.00 58.930 105.00 58.940 110.00 59.020 115.00 59.040 120.00 59.100 125.00 59.120 130.00 59.120 135.00 59.110 140.00 59.080 145.00 59.090 150.00 59.090 155.00 58.970 160.00 58.990 165.00 58.920 170.00 58.950 175.00 59.030 180.00 58.850 185.00 58.820 190.00 58.780 195.00 58.790 200.00 58.740 205.00 58.640 210.00 58.560 215.00 58.490 220.00 58.400 225.00 58.340 230.00 58.260 235.00 58.150 240.00 58.020 245.00 57.960 250.00 57.910 255.00 57.750 260.00 57.600 265.00 57.550 270.00 57.370 275.00 57.260 280.00 57.170 285.00 56.980 290.00 56.840 295.00 56.740 300.00 56.520 305.00 56.550 310.00 56.380 315.00 56.270</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

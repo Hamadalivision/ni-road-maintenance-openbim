@@ -1,0 +1,5 @@
+road_class,n_sites,aadt_median,aadt_mean,hgv_pct_median,source,status,note
+A,69,14281.0,16601.0,7.4,"DfI permanent traffic counters, Open Data NI, 2019/2022/2023 (site median across years)","official data, own aggregation",
+B,7,2753.0,4083.0,7.6,"DfI permanent traffic counters, Open Data NI, 2019/2022/2023 (site median across years)","official data, own aggregation",few sites: weak class estimate
+C,1,3577.0,3577.0,3.7,"DfI permanent traffic counters, Open Data NI, 2019/2022/2023 (site median across years)","official data, own aggregation",few sites: weak class estimate
+M,14,44688.0,44273.0,9.55,"DfI permanent traffic counters, Open Data NI, 2019/2022/2023 (site median across years)","official data, own aggregation",

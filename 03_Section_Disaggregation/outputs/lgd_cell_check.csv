@@ -1,0 +1,34 @@
+cell,km,target_poor_pct,assigned_poor_pct,abs_err_pp
+A|Mid and East Antrim,226.26,2.0,2.0,0.0
+A|Mid Ulster,276.01,1.4,1.42,0.02
+B|Mid Ulster,422.01,4.1,4.1,0.0
+B|Antrim and Newtownabbey,156.83,3.0,2.94,0.06
+A|Antrim and Newtownabbey,162.0,1.7,1.74,0.03
+B|Mid and East Antrim,239.66,2.1,2.07,0.03
+C|Antrim and Newtownabbey,234.22,2.9,2.87,0.03
+C|Lisburn and Castlereagh,226.87,3.6,3.64,0.04
+C|Mid and East Antrim,307.69,3.5,3.5,0.0
+C|Causeway Coast and Glens,445.32,3.4,3.4,0.0
+C|Mid Ulster,691.87,5.6,5.6,0.0
+A|Belfast,126.22,2.9,2.89,0.01
+A|Lisburn and Castlereagh,139.83,3.0,2.99,0.01
+B|Belfast,51.5,2.2,2.21,0.01
+B|Lisburn and Castlereagh,140.93,3.1,3.12,0.02
+B|Ards and North Down,58.72,4.2,4.3,0.1
+C|Belfast,38.38,2.0,1.62,0.38
+A|Derry City and Strabane,137.02,1.8,1.81,0.01
+B|Derry City and Strabane,262.77,4.4,4.4,0.0
+B|Causeway Coast and Glens,461.5,2.5,2.51,0.01
+A|Causeway Coast and Glens,318.16,1.2,1.19,0.01
+C|Derry City and Strabane,450.77,8.8,8.83,0.03
+"A|Newry, Mourne and Down",378.73,3.9,3.87,0.03
+"A|Armagh City, Banbridge and Craigavon",290.19,2.3,2.29,0.01
+"B|Armagh City, Banbridge and Craigavon",397.24,2.2,2.2,0.0
+"B|Newry, Mourne and Down",289.38,5.7,5.72,0.02
+"C|Armagh City, Banbridge and Craigavon",666.53,5.1,5.1,0.0
+"C|Newry, Mourne and Down",613.64,9.79,9.79,0.0
+A|Ards and North Down,186.45,3.6,3.57,0.03
+C|Ards and North Down,165.51,2.1,2.12,0.02
+A|Fermanagh and Omagh,319.38,1.9,1.92,0.02
+B|Fermanagh and Omagh,449.86,4.4,4.39,0.01
+C|Fermanagh and Omagh,873.69,8.79,8.79,0.0

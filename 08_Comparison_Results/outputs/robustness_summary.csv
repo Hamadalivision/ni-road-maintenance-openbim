@@ -1,0 +1,49 @@
+case,scenario,poor_km_simple,poor_km_geometry,extra_poor_km,extra_poor_pct,costing_gap_pct,ranking_unchanged
+base (calibrated),S1b Stable 190,1.2,3.78,2.58,,3.8,True
+base (calibrated),S1 Stable 143,71.26,95.21,23.95,33.61,4.18,True
+base (calibrated),S2 Historical 115.8,266.14,314.92,48.78,18.33,5.39,True
+base (calibrated),S4 Needs-based 115.8,222.78,255.54,32.76,14.71,5.33,True
+base (calibrated),S5 Optimised 115.8,229.36,266.73,37.37,16.29,5.3,True
+base (calibrated),S3 Constrained 87.3,634.04,674.72,40.68,6.42,4.77,True
+tau 0.6,S1b Stable 190,11.86,17.78,5.92,,4.04,True
+tau 0.6,S1 Stable 143,150.28,189.45,39.17,26.06,4.8,True
+tau 0.6,S2 Historical 115.8,402.5,449.69,47.19,11.72,5.06,True
+tau 0.6,S4 Needs-based 115.8,325.65,363.55,37.9,11.64,4.74,True
+tau 0.6,S5 Optimised 115.8,344.42,377.75,33.33,9.68,4.08,True
+tau 0.6,S3 Constrained 87.3,763.99,799.99,36.0,4.71,4.62,True
+tau 0.8,S1b Stable 190,0.0,0.0,0.0,,3.31,True
+tau 0.8,S1 Stable 143,34.39,49.71,15.32,44.55,3.67,True
+tau 0.8,S2 Historical 115.8,165.12,209.04,43.92,26.6,4.84,True
+tau 0.8,S4 Needs-based 115.8,135.65,167.18,31.53,23.24,4.62,True
+tau 0.8,S5 Optimised 115.8,146.05,181.63,35.58,24.36,4.8,True
+tau 0.8,S3 Constrained 87.3,509.5,558.45,48.95,9.61,5.25,True
+"m 0.75, tau 0.4",S1b Stable 190,10.37,17.51,7.14,,4.29,False
+"m 0.75, tau 0.4",S1 Stable 143,155.98,191.5,35.52,22.77,4.52,False
+"m 0.75, tau 0.4",S2 Historical 115.8,378.39,414.73,36.34,9.6,4.74,False
+"m 0.75, tau 0.4",S4 Needs-based 115.8,315.99,343.28,27.29,8.64,4.51,False
+"m 0.75, tau 0.4",S5 Optimised 115.8,318.79,339.34,20.55,6.45,3.12,False
+"m 0.75, tau 0.4",S3 Constrained 87.3,663.58,688.58,25.0,3.77,4.69,False
+classified share 0.30,S1b Stable 190,56.1,75.31,19.21,34.24,4.24,False
+classified share 0.30,S1 Stable 143,322.59,373.32,50.73,15.73,5.16,False
+classified share 0.30,S2 Historical 115.8,606.42,648.11,41.69,6.87,4.97,False
+classified share 0.30,S4 Needs-based 115.8,528.93,568.85,39.92,7.55,4.9,False
+classified share 0.30,S5 Optimised 115.8,535.01,562.88,27.87,5.21,3.41,False
+classified share 0.30,S3 Constrained 87.3,950.28,983.94,33.66,3.54,4.72,False
+classified share 0.45,S1b Stable 190,0.0,0.0,0.0,,3.62,True
+classified share 0.45,S1 Stable 143,13.52,19.61,6.09,,3.8,True
+classified share 0.45,S2 Historical 115.8,88.2,118.85,30.65,34.75,4.27,True
+classified share 0.45,S4 Needs-based 115.8,74.19,95.08,20.89,28.16,4.06,True
+classified share 0.45,S5 Optimised 115.8,80.06,105.35,25.29,31.59,4.08,True
+classified share 0.45,S3 Constrained 87.3,388.18,437.62,49.44,12.74,5.02,True
+overlay cost GBP50/m2,S1b Stable 190,0.0,0.35,0.35,,3.51,True
+overlay cost GBP50/m2,S1 Stable 143,51.93,68.84,16.91,32.56,3.8,True
+overlay cost GBP50/m2,S2 Historical 115.8,221.31,261.36,40.05,18.1,4.65,True
+overlay cost GBP50/m2,S4 Needs-based 115.8,182.65,216.94,34.29,18.77,4.52,True
+overlay cost GBP50/m2,S5 Optimised 115.8,195.27,226.94,31.67,16.22,4.68,True
+overlay cost GBP50/m2,S3 Constrained 87.3,582.65,630.04,47.39,8.13,4.64,True
+overlay cost GBP75/m2,S1b Stable 190,5.64,12.23,6.59,,4.25,True
+overlay cost GBP75/m2,S1 Stable 143,107.7,143.12,35.42,32.89,5.04,True
+overlay cost GBP75/m2,S2 Historical 115.8,332.67,379.08,46.41,13.95,5.67,True
+overlay cost GBP75/m2,S4 Needs-based 115.8,272.81,311.13,38.32,14.05,6.15,True
+overlay cost GBP75/m2,S5 Optimised 115.8,278.98,311.46,32.48,11.64,5.43,True
+overlay cost GBP75/m2,S3 Constrained 87.3,687.43,725.57,38.14,5.55,4.81,True

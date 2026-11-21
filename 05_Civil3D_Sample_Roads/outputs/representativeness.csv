@@ -1,0 +1,3 @@
+group,sections,km,share dual (% km),share single (% km),share roundabout/slip (% km),median length (km),median AADT,median defect score,mean P(Poor)
+A-road network (all sections),2188,2560.267,21.146,76.378,2.476,0.692,14281.0,4.25,0.038
+A-road overlay samples,59,50.134,40.125,56.326,3.549,0.613,14281.0,5.706,0.045

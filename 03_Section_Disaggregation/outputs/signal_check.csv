@@ -1,0 +1,5 @@
+road_class,sections,spearman_2019_21_vs_2022_24,spearman_brown_reliability,score_vs_held_out_2025_26
+M,190,0.785,0.88,0.739
+A,1725,0.824,0.903,0.724
+B,1662,0.636,0.777,0.559
+C,2386,0.666,0.799,0.516

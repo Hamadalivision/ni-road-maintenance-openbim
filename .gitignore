@@ -1,0 +1,35 @@
+# --- raw inputs: large, and re-downloadable from the sources in 01_Data_Collection/outputs/data_sources.md
+01_Data_Collection/inputs/
+05_Civil3D_Sample_Roads/inputs/
+05_Civil3D_Sample_Roads/outputs/civil3d_inputs/*/*.asc
+
+# --- CAD and large binaries
+*.dwg
+*.bak
+*.dwl
+*.dwl2
+06_IFC_BIM_Model/outputs/NI_road_network.ifc
+
+# --- superseded material derived from the earlier dissertation (not used in the paper)
+*_thesis*
+outputs_v1_thesis/
+
+# --- tooling, caches, temporary files
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+~$*
+.DS_Store
+Thumbs.db
+
+# --- kept on the local computer only (paper drafts, working notes, correspondence)
+09_Paper_Writing/
+00_Daily_Log/
+00_MASTER_PLAN.md
+00_AUDIT_*.md
+00_REVIEW_*.md
+00_REWORK_*.md
+01_Data_Collection/outputs/email_drafts.md
+00_Paper_Figures/numbered/

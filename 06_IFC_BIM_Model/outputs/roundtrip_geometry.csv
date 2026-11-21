@@ -1,0 +1,10 @@
+course,mesh_volume_m3,mesh_length_m,mesh_m3_per_m,qto_m3_per_m,mesh_over_qto
+S01 regulating course,278.9808,1064.0,0.2622,0.2623,0.9997
+S01 binder course AC 60 mm,676.6991,1064.0,0.636,0.6377,0.9973
+S01 surface course 40 mm,451.1326,1064.0,0.424,0.4251,0.9973
+S12 regulating course,54.1819,264.0,0.2052,0.1994,1.0295
+S12 binder course AC 60 mm,126.4593,264.0,0.479,0.4801,0.9977
+S12 surface course 40 mm,84.3062,264.0,0.3193,0.3201,0.9977
+S13 regulating course,766.0932,1994.0,0.3842,0.3447,1.1146
+S13 binder course AC 60 mm,873.3701,1994.0,0.438,0.4385,0.9989
+S13 surface course 40 mm,582.2467,1994.0,0.292,0.2923,0.9989

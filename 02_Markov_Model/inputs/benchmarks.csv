@@ -1,0 +1,8 @@
+key,value,unit,description,source,status
+sm_required_2019,143.0,£m/yr,Steady-state structural maintenance need,NIAO (26 Mar 2019) Structural Maintenance of the Road Network; Barton review (Nov 2018),confirmed
+sm_required_2025,190.0,£m/yr,"Updated Barton estimate, plus ~£60m routine","DfI Draft Road Maintenance Strategy (Dec 2025), as reported by agendani.com",verify
+backlog_2019,1200.0,£m,Structural maintenance backlog,NIAO (26 Mar 2019),confirmed
+backlog_2024,3000.0,£m,Backlog estimate cited in dissertation,Dissertation cites NIAO (2024) Road Openings by Utilities,verify
+avg_spend_2014_19,92.0,£m/yr,Average SM spend 2014-19,NIAO (26 Mar 2019),confirmed
+opening_sm_2025_26,78.0,£m,2025/26 opening SM (£68m capital + £10m resource),Dissertation cites Highways Magazine (2025) and council briefings,verify
+stats_2025_26_release,,date,DfI 2025/26 condition statistics due 2 Dec 2026,GOV.UK release calendar,confirmed

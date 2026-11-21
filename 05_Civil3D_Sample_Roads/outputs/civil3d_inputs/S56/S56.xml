@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S56"/>
+  <Alignments name="S56">
+    <Alignment name="S56 LAKE RD2: A0003 47 RBT NO 2 TO A0003 50 RBT NO 1" length="311.931" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="20.368"><Start>357530.242 305942.196</Start><End>357533.903 305962.233</End></Line>
+        <Line staStart="20.368" length="66.043"><Start>357533.903 305962.233</Start><End>357545.767 306027.201</End></Line>
+        <Line staStart="86.411" length="50.120"><Start>357545.767 306027.201</Start><End>357557.456 306075.939</End></Line>
+        <Line staStart="136.531" length="61.797"><Start>357557.456 306075.939</Start><End>357577.148 306134.515</End></Line>
+        <Line staStart="198.328" length="48.826"><Start>357577.148 306134.515</Start><End>357598.184 306178.577</End></Line>
+        <Line staStart="247.154" length="38.374"><Start>357598.184 306178.577</Start><End>357617.837 306211.536</End></Line>
+        <Line staStart="285.528" length="9.440"><Start>357617.837 306211.536</Start><End>357624.660 306218.061</End></Line>
+        <Line staStart="294.968" length="16.962"><Start>357624.660 306218.061</Start><End>357639.719 306225.866</End></Line>
+      </CoordGeom>
+      <Profile name="S56 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 41.670 5.00 41.770 10.00 41.810 15.00 41.910 20.00 42.010 25.00 42.050 30.00 42.140 35.00 42.180 40.00 42.180 45.00 42.340 50.00 42.390 55.00 42.490 60.00 42.600 65.00 42.650 70.00 42.790 75.00 42.800 80.00 42.900 85.00 42.860 90.00 43.010 95.00 43.080 100.00 43.180 105.00 43.120 110.00 43.300 115.00 43.440 120.00 43.460 125.00 43.510 130.00 43.620 135.00 43.660 140.00 43.760 145.00 43.750 150.00 43.820 155.00 43.750 160.00 43.790 165.00 43.710 170.00 43.700 175.00 43.630 180.00 43.560 185.00 43.470 190.00 43.380 195.00 43.280 200.00 43.120 205.00 43.040 210.00 42.880 215.00 42.820 220.00 42.610 225.00 42.570 230.00 42.470 235.00 42.350 240.00 42.250 245.00 42.060 250.00 42.090 255.00 41.850 260.00 41.780 265.00 41.650 270.00 41.590 275.00 41.430 280.00 41.280 285.00 41.180 290.00 40.950 295.00 40.880 300.00 40.770 305.00 40.770 310.00 40.770</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

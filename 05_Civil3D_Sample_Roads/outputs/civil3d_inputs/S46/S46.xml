@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S46"/>
+  <Alignments name="S46">
+    <Alignment name="S46 NORTH RD1: BRIDGE STREET LINK TO CULLYBACKEY RD RBT" length="325.473" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="13.440"><Start>403062.074 310682.208</Start><End>403067.530 310669.926</End></Line>
+        <Line staStart="13.440" length="9.124"><Start>403067.530 310669.926</Start><End>403071.798 310661.861</End></Line>
+        <Line staStart="22.564" length="5.302"><Start>403071.798 310661.861</Start><End>403074.798 310657.489</End></Line>
+        <Line staStart="27.866" length="3.740"><Start>403074.798 310657.489</Start><End>403076.905 310654.399</End></Line>
+        <Line staStart="31.606" length="10.227"><Start>403076.905 310654.399</Start><End>403082.757 310646.013</End></Line>
+        <Line staStart="41.833" length="47.857"><Start>403082.757 310646.013</Start><End>403121.874 310618.441</End></Line>
+        <Line staStart="89.690" length="78.142"><Start>403121.874 310618.441</Start><End>403185.928 310573.683</End></Line>
+        <Line staStart="167.832" length="4.098"><Start>403185.928 310573.683</Start><End>403189.289 310571.339</End></Line>
+        <Line staStart="171.930" length="25.595"><Start>403189.289 310571.339</Start><End>403210.269 310556.678</End></Line>
+        <Line staStart="197.525" length="22.244"><Start>403210.269 310556.678</Start><End>403226.982 310541.999</End></Line>
+        <Line staStart="219.769" length="16.749"><Start>403226.982 310541.999</Start><End>403239.757 310531.169</End></Line>
+        <Line staStart="236.517" length="14.361"><Start>403239.757 310531.169</Start><End>403250.402 310521.528</End></Line>
+        <Line staStart="250.879" length="29.238"><Start>403250.402 310521.528</Start><End>403272.427 310502.299</End></Line>
+        <Line staStart="280.117" length="25.016"><Start>403272.427 310502.299</Start><End>403290.925 310485.457</End></Line>
+        <Line staStart="305.133" length="4.723"><Start>403290.925 310485.457</Start><End>403294.228 310482.081</End></Line>
+        <Line staStart="309.856" length="15.616"><Start>403294.228 310482.081</Start><End>403305.250 310471.018</End></Line>
+      </CoordGeom>
+      <Profile name="S46 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 44.230 5.00 44.110 10.00 44.080 15.00 44.130 20.00 44.080 25.00 44.140 30.00 44.050 35.00 44.070 40.00 44.090 45.00 44.090 50.00 44.060 55.00 44.070 60.00 44.170 65.00 44.120 70.00 44.160 75.00 44.200 80.00 44.140 85.00 44.150 90.00 44.130 95.00 44.210 100.00 44.200 105.00 44.220 110.00 44.220 115.00 44.210 120.00 44.210 125.00 44.220 130.00 44.200 135.00 44.210 140.00 44.190 145.00 44.240 150.00 44.270 155.00 44.260 160.00 44.260 165.00 44.330 170.00 44.320 175.00 44.360 180.00 44.300 185.00 44.310 190.00 44.300 195.00 44.320 200.00 44.350 205.00 44.380 210.00 44.390 215.00 44.410 220.00 44.430 225.00 44.370 230.00 44.450 235.00 44.490 240.00 44.410 245.00 44.430 250.00 44.510 255.00 44.480 260.00 44.500 265.00 44.580 270.00 44.530 275.00 44.570 280.00 44.570 285.00 44.580 290.00 44.550 295.00 44.660 300.00 44.680 305.00 44.670 310.00 44.700 315.00 44.680 320.00 44.750 325.00 44.720</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

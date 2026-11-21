@@ -1,0 +1,4 @@
+source,poor_km_y15_p10,poor_km_y15_p50,poor_km_y15_p90,p90_minus_p10,risk_y15_sd
+budget uncertainty only (parameters fixed),535.222,562.311,590.309,55.087,0.216
+parameter uncertainty only (budget fixed),374.315,559.363,860.187,485.872,2.013
+both,372.825,557.677,867.967,495.142,2.023

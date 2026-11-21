@@ -1,0 +1,14 @@
+Area,Result,Value,Source
+Network model,Markov back-test MAD 2023/24-2024/25 (pp),1.77 (no change 1.29),02 validation_summary.md
+Section model,Back-test national Poor MAD (pp),0.72,04 allocation_summary.md
+Section model,Poor km 2039/40 (register carriageway km): GBP190m / 143m / 115.8m / 87.3m,1 / 71 / 266 / 634 (start 458),04 treatment_summary.csv
+Geometry,"Overlay tonnes, geometry / simple (70 samples)",1.14 (IQR 1.09-1.23); upper rule 1.21,05 geometry_quantities.csv
+Geometry,By road type: dual / single / roundabout-slip / motorway,1.11 / 1.19 / 1.25 / 1.11,05
+Geometry,Civil 3D vs Python volume (19 samples),"ratio 0.951, r = 0.9999",05 civil3d_check_summary.md
+IFC 4.3,Objects / schema issues / IDS,"6,828 sections, 23,478 tasks, 85 alignments, 210 courses / 0 / all IDS specifications pass",06 validation.md
+Carbon,"Embodied A1-A3, S2, 15 yr (ktCO2e): simple / geometry",115.8 / 121.5 (+4.9%),07 carbon_by_scenario.csv
+Carbon,"Use-phase bound, S2 vs S1b, 15 yr (ktCO2e)",84 (52-164) vs extra embodied of S1b 6,07 use_phase_bound.csv
+Feedback,"Simple plan under-costed by: central (median factor, K=1); range (median K=0.6 to mean K=1)",3.8-5.4% (2.3-7.8%),08 final_results_summary.csv
+Feedback,"Fixed budget, real quantities: overlay area per year",-14% to -4%,08
+Feedback,"Extra Poor km 2039/40, central (range): S1b / S1 / S2 / S3",+3 (1-4) / +24 (15-37) / +49 (32-67) / +41 (24-55),08 geometry_effect_range.csv
+Feedback,"Robustness, 8 settings (calibration, budget share, overlay cost): extra Poor km at GBP115.8m; costing gap",31 to 49 km; 4.3-5.7%,08 robustness_summary.csv

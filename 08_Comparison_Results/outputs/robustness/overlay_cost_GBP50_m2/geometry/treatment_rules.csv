@@ -1,0 +1,5 @@
+state,sections,treatment,depth_mm,cost_gbp_m2,cost_lo,cost_hi
+Average,"A single, B, C",surface_dressing,0,3.0,1.5,5.0
+Average,"M, dual, slip, roundabout",resurfacing_40mm,40,30.0,25.0,57.0
+Poor,"B, C",resurfacing_40mm,40,30.0,25.0,57.0
+Poor,"A, M",structural_overlay_100mm,100,50.0,50.0,75.0

@@ -1,0 +1,5 @@
+mix,kgco2e_per_tonne,density_t_m3,stage,source,status
+AC base/binder,52.2,2.35,A1-A3 cradle-to-gate,"MPA sector reference EPDs, briefing 24MPA12 (19 Aug 2024); bitumen at 510 kgCO2e/t",confirmed
+HRA surface course,68.7,2.35,A1-A3 cradle-to-gate,"MPA sector reference EPDs, briefing 24MPA12 (19 Aug 2024); bitumen at 510 kgCO2e/t",confirmed
+SMA surface course,60.3,2.35,A1-A3 cradle-to-gate,"MPA sector reference EPDs, briefing 24MPA12 (19 Aug 2024); bitumen at 510 kgCO2e/t",confirmed
+Thin surface course (PMB),73.0,2.35,A1-A3 cradle-to-gate,"MPA sector reference EPDs, briefing 24MPA12 (19 Aug 2024); bitumen at 510 kgCO2e/t",confirmed

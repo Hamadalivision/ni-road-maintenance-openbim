@@ -1,0 +1,496 @@
+scenario,year,road_class,state,mean,p05,p50,p95
+MC bootstrap,2025/26,A,good,80.1147,79.2082,80.1321,80.9516
+MC bootstrap,2025/26,A,average,17.2582,16.2676,17.2686,18.2703
+MC bootstrap,2025/26,A,poor,2.6271,2.0648,2.6004,3.2866
+MC bootstrap,2025/26,B,good,73.4296,72.5125,73.425,74.3377
+MC bootstrap,2025/26,B,average,22.9001,21.8018,22.9159,24.0025
+MC bootstrap,2025/26,B,poor,3.6704,2.9803,3.6336,4.4415
+MC bootstrap,2025/26,C,good,61.5845,60.3419,61.5541,62.9096
+MC bootstrap,2025/26,C,average,32.0392,30.4582,32.0487,33.6073
+MC bootstrap,2025/26,C,poor,6.3763,5.33,6.3347,7.4749
+MC bootstrap,2025/26,network,poor_share_pct,4.7132,4.1861,4.6892,5.2766
+MC bootstrap,2025/26,network,poor_share_traffic_pct,3.8694,3.4181,3.8527,4.3681
+MC bootstrap,2026/27,A,good,79.9922,78.3499,80.0171,81.5419
+MC bootstrap,2026/27,A,average,17.1338,15.3552,17.1434,19.028
+MC bootstrap,2026/27,A,poor,2.874,1.8628,2.827,4.0955
+MC bootstrap,2026/27,B,good,73.4766,71.8836,73.4705,75.0756
+MC bootstrap,2026/27,B,average,22.7007,20.7129,22.6903,24.6755
+MC bootstrap,2026/27,B,poor,3.8227,2.6287,3.7379,5.2022
+MC bootstrap,2026/27,C,good,61.5531,59.2615,61.5779,64.0012
+MC bootstrap,2026/27,C,average,31.8563,29.0868,31.8017,34.7084
+MC bootstrap,2026/27,C,poor,6.5907,4.8629,6.5313,8.5396
+MC bootstrap,2026/27,network,poor_share_pct,4.9168,3.9993,4.8805,5.949
+MC bootstrap,2026/27,network,poor_share_traffic_pct,4.0936,3.288,4.0692,4.9668
+MC bootstrap,2027/28,A,good,79.8967,77.5596,79.9606,82.036
+MC bootstrap,2027/28,A,average,17.0226,14.4763,16.9974,19.6782
+MC bootstrap,2027/28,A,poor,3.0806,1.7213,3.0007,4.7979
+MC bootstrap,2027/28,B,good,73.5386,71.2266,73.5882,75.7427
+MC bootstrap,2027/28,B,average,22.5154,19.7671,22.4822,25.2638
+MC bootstrap,2027/28,B,poor,3.946,2.4082,3.8342,5.8046
+MC bootstrap,2027/28,C,good,61.5421,58.3858,61.5824,64.7919
+MC bootstrap,2027/28,C,average,31.6868,28.0286,31.6348,35.5542
+MC bootstrap,2027/28,C,poor,6.7711,4.4942,6.663,9.3746
+MC bootstrap,2027/28,network,poor_share_pct,5.0864,3.8592,5.0278,6.4778
+MC bootstrap,2027/28,network,poor_share_traffic_pct,4.2809,3.2161,4.24,5.4871
+MC bootstrap,2028/29,A,good,79.8154,76.8402,79.8914,82.5113
+MC bootstrap,2028/29,A,average,16.9278,13.8765,16.9079,20.2561
+MC bootstrap,2028/29,A,poor,3.2568,1.6179,3.1648,5.3679
+MC bootstrap,2028/29,B,good,73.5828,70.696,73.5977,76.3929
+MC bootstrap,2028/29,B,average,22.366,18.8982,22.3704,25.7864
+MC bootstrap,2028/29,B,poor,4.0512,2.2078,3.9099,6.3959
+MC bootstrap,2028/29,C,good,61.514,57.5891,61.5188,65.4736
+MC bootstrap,2028/29,C,average,31.5555,26.8485,31.4938,36.4387
+MC bootstrap,2028/29,C,poor,6.9305,4.1676,6.7745,10.1882
+MC bootstrap,2028/29,network,poor_share_pct,5.2337,3.7571,5.1442,6.9609
+MC bootstrap,2028/29,network,poor_share_traffic_pct,4.4423,3.1544,4.4017,5.9442
+MC bootstrap,2029/30,A,good,79.7528,76.1417,79.85,82.9191
+MC bootstrap,2029/30,A,average,16.841,13.2707,16.7933,20.6895
+MC bootstrap,2029/30,A,poor,3.4062,1.5159,3.2854,5.8763
+MC bootstrap,2029/30,B,good,73.63,70.1201,73.6523,76.8043
+MC bootstrap,2029/30,B,average,22.2311,18.2039,22.2058,26.2283
+MC bootstrap,2029/30,B,poor,4.1389,2.0616,3.9381,6.857
+MC bootstrap,2029/30,C,good,61.5043,56.8894,61.4789,66.2153
+MC bootstrap,2029/30,C,average,31.4324,26.0533,31.3323,37.1115
+MC bootstrap,2029/30,C,poor,7.0633,3.9455,6.8641,10.9335
+MC bootstrap,2029/30,network,poor_share_pct,5.357,3.6246,5.2467,7.4227
+MC bootstrap,2029/30,network,poor_share_traffic_pct,4.5782,3.0967,4.5189,6.3868
+MC bootstrap,2030/31,A,good,79.7096,75.5594,79.7884,83.4478
+MC bootstrap,2030/31,A,average,16.7602,12.7406,16.6571,21.1113
+MC bootstrap,2030/31,A,poor,3.5301,1.4117,3.3892,6.2854
+MC bootstrap,2030/31,B,good,73.6859,69.783,73.719,77.3122
+MC bootstrap,2030/31,B,average,22.1048,17.7215,22.0102,26.557
+MC bootstrap,2030/31,B,poor,4.2093,1.9142,3.9667,7.1891
+MC bootstrap,2030/31,C,good,61.5195,56.4008,61.5739,66.8697
+MC bootstrap,2030/31,C,average,31.3081,25.3608,31.185,37.7861
+MC bootstrap,2030/31,C,poor,7.1724,3.6623,6.9533,11.678
+MC bootstrap,2030/31,network,poor_share_pct,5.4581,3.5703,5.322,7.7855
+MC bootstrap,2030/31,network,poor_share_traffic_pct,4.6902,3.0022,4.6267,6.7166
+MC bootstrap,2031/32,A,good,79.673,75.0807,79.7852,83.7616
+MC bootstrap,2031/32,A,average,16.6903,12.2038,16.6076,21.5051
+MC bootstrap,2031/32,A,poor,3.6367,1.3478,3.4584,6.6657
+MC bootstrap,2031/32,B,good,73.726,69.3548,73.7741,77.7446
+MC bootstrap,2031/32,B,average,22.0027,17.169,21.9084,26.9461
+MC bootstrap,2031/32,B,poor,4.2713,1.791,3.9964,7.6297
+MC bootstrap,2031/32,C,good,61.5277,55.8771,61.62,67.4078
+MC bootstrap,2031/32,C,average,31.2069,24.4965,31.0861,38.4085
+MC bootstrap,2031/32,C,poor,7.2654,3.5442,6.9935,12.252
+MC bootstrap,2031/32,network,poor_share_pct,5.5451,3.5146,5.4004,8.1032
+MC bootstrap,2031/32,network,poor_share_traffic_pct,4.7866,2.9744,4.688,7.0396
+MC bootstrap,2032/33,A,good,79.6317,74.5417,79.7998,84.0546
+MC bootstrap,2032/33,A,average,16.6381,11.8772,16.5213,21.7891
+MC bootstrap,2032/33,A,poor,3.7302,1.2929,3.499,6.928
+MC bootstrap,2032/33,B,good,73.7553,69.07,73.7908,78.1522
+MC bootstrap,2032/33,B,average,21.9171,16.7115,21.8351,27.2236
+MC bootstrap,2032/33,B,poor,4.3277,1.6877,4.0107,8.0164
+MC bootstrap,2032/33,C,good,61.5155,55.3619,61.6191,67.9641
+MC bootstrap,2032/33,C,average,31.1321,23.8257,30.9985,38.9252
+MC bootstrap,2032/33,C,poor,7.3524,3.3344,7.0435,12.6884
+MC bootstrap,2032/33,network,poor_share_pct,5.6245,3.4501,5.4599,8.4106
+MC bootstrap,2032/33,network,poor_share_traffic_pct,4.873,2.9448,4.7341,7.2942
+MC bootstrap,2033/34,A,good,79.5946,74.1799,79.8017,84.3485
+MC bootstrap,2033/34,A,average,16.5922,11.5504,16.4692,22.226
+MC bootstrap,2033/34,A,poor,3.8132,1.2604,3.525,7.2188
+MC bootstrap,2033/34,B,good,73.7821,68.617,73.7645,78.4154
+MC bootstrap,2033/34,B,average,21.8409,16.3324,21.7196,27.4122
+MC bootstrap,2033/34,B,poor,4.377,1.622,4.041,8.2435
+MC bootstrap,2033/34,C,good,61.5152,55.0588,61.6199,68.4978
+MC bootstrap,2033/34,C,average,31.0581,23.2251,30.9302,39.3086
+MC bootstrap,2033/34,C,poor,7.4267,3.2249,7.0592,13.0621
+MC bootstrap,2033/34,network,poor_share_pct,5.6935,3.3596,5.4776,8.646
+MC bootstrap,2033/34,network,poor_share_traffic_pct,4.9488,2.9252,4.8004,7.5034
+MC bootstrap,2034/35,A,good,79.5692,73.7757,79.7067,84.6837
+MC bootstrap,2034/35,A,average,16.5481,11.2462,16.352,22.4082
+MC bootstrap,2034/35,A,poor,3.8827,1.2238,3.5332,7.5339
+MC bootstrap,2034/35,B,good,73.8192,68.2207,73.8167,78.9026
+MC bootstrap,2034/35,B,average,21.7653,15.9727,21.5669,27.6974
+MC bootstrap,2034/35,B,poor,4.4156,1.5519,4.0546,8.529
+MC bootstrap,2034/35,C,good,61.528,54.6098,61.5917,68.9117
+MC bootstrap,2034/35,C,average,30.9852,22.9685,30.8583,39.6686
+MC bootstrap,2034/35,C,poor,7.4869,3.1089,7.0531,13.3327
+MC bootstrap,2034/35,network,poor_share_pct,5.7494,3.2971,5.5094,8.7976
+MC bootstrap,2034/35,network,poor_share_traffic_pct,5.0112,2.8951,4.8532,7.7806
+MC bootstrap,2035/36,A,good,79.5522,73.4242,79.7504,84.9291
+MC bootstrap,2035/36,A,average,16.5055,10.8916,16.3114,22.5912
+MC bootstrap,2035/36,A,poor,3.9423,1.1911,3.5361,7.8161
+MC bootstrap,2035/36,B,good,73.856,68.1038,73.8315,79.0352
+MC bootstrap,2035/36,B,average,21.6967,15.6216,21.4859,27.9545
+MC bootstrap,2035/36,B,poor,4.4473,1.4789,4.0334,8.8225
+MC bootstrap,2035/36,C,good,61.539,54.206,61.6423,69.2382
+MC bootstrap,2035/36,C,average,30.9237,22.5045,30.6659,39.8559
+MC bootstrap,2035/36,C,poor,7.5373,3.0033,7.0709,13.708
+MC bootstrap,2035/36,network,poor_share_pct,5.7965,3.2835,5.5233,9.044
+MC bootstrap,2035/36,network,poor_share_traffic_pct,5.0642,2.8433,4.8624,7.9271
+MC bootstrap,2036/37,A,good,79.5444,73.1819,79.7412,85.2235
+MC bootstrap,2036/37,A,average,16.4646,10.6274,16.2938,22.7559
+MC bootstrap,2036/37,A,poor,3.991,1.1592,3.5614,8.0039
+MC bootstrap,2036/37,B,good,73.8968,68.0706,73.9384,79.3495
+MC bootstrap,2036/37,B,average,21.6297,15.2291,21.3967,28.1196
+MC bootstrap,2036/37,B,poor,4.4735,1.4306,4.0141,9.0545
+MC bootstrap,2036/37,C,good,61.5765,53.8664,61.7111,69.5311
+MC bootstrap,2036/37,C,average,30.8495,22.2683,30.6167,40.2035
+MC bootstrap,2036/37,C,poor,7.574,2.9624,7.0058,14.0448
+MC bootstrap,2036/37,network,poor_share_pct,5.8329,3.2516,5.5205,9.2039
+MC bootstrap,2036/37,network,poor_share_traffic_pct,5.1062,2.8271,4.871,8.1117
+MC bootstrap,2037/38,A,good,79.512,72.8051,79.7451,85.3137
+MC bootstrap,2037/38,A,average,16.4471,10.4347,16.1734,22.9227
+MC bootstrap,2037/38,A,poor,4.0409,1.1293,3.5793,8.3406
+MC bootstrap,2037/38,B,good,73.8998,67.8611,73.9729,79.5328
+MC bootstrap,2037/38,B,average,21.5952,14.9146,21.4178,28.1385
+MC bootstrap,2037/38,B,poor,4.505,1.3681,4.0332,9.2649
+MC bootstrap,2037/38,C,good,61.5477,53.4525,61.6979,69.9847
+MC bootstrap,2037/38,C,average,30.8257,22.1227,30.5376,40.3991
+MC bootstrap,2037/38,C,poor,7.6266,2.8656,7.0228,14.3953
+MC bootstrap,2037/38,network,poor_share_pct,5.8786,3.2184,5.5404,9.3647
+MC bootstrap,2037/38,network,poor_share_traffic_pct,5.1544,2.7895,4.8926,8.3365
+MC bootstrap,2038/39,A,good,79.4911,72.542,79.6755,85.4179
+MC bootstrap,2038/39,A,average,16.4221,10.293,16.0889,23.2565
+MC bootstrap,2038/39,A,poor,4.0869,1.1048,3.6201,8.5613
+MC bootstrap,2038/39,B,good,73.9143,67.5349,73.9962,79.7522
+MC bootstrap,2038/39,B,average,21.5526,14.8038,21.3819,28.3423
+MC bootstrap,2038/39,B,poor,4.5331,1.3602,4.0231,9.4536
+MC bootstrap,2038/39,C,good,61.5358,53.2633,61.6858,70.3493
+MC bootstrap,2038/39,C,average,30.7966,21.8964,30.5172,40.6368
+MC bootstrap,2038/39,C,poor,7.6676,2.8578,7.0176,14.7697
+MC bootstrap,2038/39,network,poor_share_pct,5.9169,3.1944,5.5664,9.53
+MC bootstrap,2038/39,network,poor_share_traffic_pct,5.1964,2.7666,4.9151,8.4954
+MC bootstrap,2039/40,A,good,79.4716,72.3134,79.6261,85.636
+MC bootstrap,2039/40,A,average,16.4026,10.0732,16.0918,23.2912
+MC bootstrap,2039/40,A,poor,4.1258,1.0871,3.6203,8.8163
+MC bootstrap,2039/40,B,good,73.9278,67.4953,73.9662,80.0534
+MC bootstrap,2039/40,B,average,21.5183,14.6376,21.3098,28.495
+MC bootstrap,2039/40,B,poor,4.5539,1.3261,3.9976,9.5399
+MC bootstrap,2039/40,C,good,61.524,53.0574,61.6548,70.315
+MC bootstrap,2039/40,C,average,30.7712,21.7687,30.4423,40.8434
+MC bootstrap,2039/40,C,poor,7.7048,2.7774,6.9932,14.8435
+MC bootstrap,2039/40,network,poor_share_pct,5.9497,3.191,5.5937,9.7132
+MC bootstrap,2039/40,network,poor_share_traffic_pct,5.2322,2.7654,4.9458,8.6232
+MC normal,2025/26,A,good,80.1147,79.2082,80.1321,80.9516
+MC normal,2025/26,A,average,17.2582,16.2676,17.2686,18.2703
+MC normal,2025/26,A,poor,2.6271,2.0648,2.6004,3.2866
+MC normal,2025/26,B,good,73.4296,72.5125,73.425,74.3377
+MC normal,2025/26,B,average,22.9001,21.8018,22.9159,24.0025
+MC normal,2025/26,B,poor,3.6704,2.9803,3.6336,4.4415
+MC normal,2025/26,C,good,61.5845,60.3419,61.5541,62.9096
+MC normal,2025/26,C,average,32.0392,30.4582,32.0487,33.6073
+MC normal,2025/26,C,poor,6.3763,5.33,6.3347,7.4749
+MC normal,2025/26,network,poor_share_pct,4.7132,4.1861,4.6892,5.2766
+MC normal,2025/26,network,poor_share_traffic_pct,3.8694,3.4181,3.8527,4.3681
+MC normal,2026/27,A,good,80.005,78.3246,80.0826,81.5079
+MC normal,2026/27,A,average,17.1243,15.2791,17.1201,19.0034
+MC normal,2026/27,A,poor,2.8708,1.8567,2.8287,4.0758
+MC normal,2026/27,B,good,73.5067,71.8118,73.5087,75.1362
+MC normal,2026/27,B,average,22.6768,20.7775,22.6784,24.6729
+MC normal,2026/27,B,poor,3.8165,2.6466,3.7386,5.2179
+MC normal,2026/27,C,good,61.5763,59.3196,61.5623,64.0034
+MC normal,2026/27,C,average,31.8406,29.0609,31.8463,34.6445
+MC normal,2026/27,C,poor,6.5831,4.8742,6.5327,8.5344
+MC normal,2026/27,network,poor_share_pct,4.9107,3.9927,4.8826,5.9241
+MC normal,2026/27,network,poor_share_traffic_pct,4.0887,3.272,4.0633,4.9717
+MC normal,2027/28,A,good,79.9172,77.5329,80.0281,82.0073
+MC normal,2027/28,A,average,17.0077,14.5964,16.9867,19.6162
+MC normal,2027/28,A,poor,3.0751,1.7247,2.9975,4.7551
+MC normal,2027/28,B,good,73.5757,71.2038,73.5848,75.7732
+MC normal,2027/28,B,average,22.4866,19.8025,22.4863,25.2398
+MC normal,2027/28,B,poor,3.9377,2.3895,3.8215,5.8334
+MC normal,2027/28,C,good,61.5758,58.5638,61.6205,64.9126
+MC normal,2027/28,C,average,31.6667,27.9071,31.6347,35.6145
+MC normal,2027/28,C,poor,6.7574,4.4391,6.6258,9.3983
+MC normal,2027/28,network,poor_share_pct,5.0762,3.8534,5.0179,6.4887
+MC normal,2027/28,network,poor_share_traffic_pct,4.2726,3.1665,4.238,5.5133
+MC normal,2028/29,A,good,79.8381,76.7793,79.9859,82.4438
+MC normal,2028/29,A,average,16.9117,13.7715,16.8559,20.1519
+MC normal,2028/29,A,poor,3.2502,1.5994,3.1349,5.3208
+MC normal,2028/29,B,good,73.6278,70.6492,73.6137,76.3382
+MC normal,2028/29,B,average,22.3307,18.9356,22.3061,25.7136
+MC normal,2028/29,B,poor,4.0415,2.1997,3.8874,6.3965
+MC normal,2028/29,C,good,61.5608,57.68,61.6072,65.5713
+MC normal,2028/29,C,average,31.5289,26.7456,31.4927,36.3811
+MC normal,2028/29,C,poor,6.9103,4.1759,6.7673,10.1839
+MC normal,2028/29,network,poor_share_pct,5.2197,3.7357,5.1226,6.9553
+MC normal,2028/29,network,poor_share_traffic_pct,4.4312,3.1109,4.3824,5.9534
+MC normal,2029/30,A,good,79.774,76.153,79.9395,82.888
+MC normal,2029/30,A,average,16.8279,13.2621,16.7482,20.6645
+MC normal,2029/30,A,poor,3.3982,1.5117,3.276,5.8419
+MC normal,2029/30,B,good,73.6723,70.2876,73.6579,76.8475
+MC normal,2029/30,B,average,22.1992,18.3083,22.1482,26.1736
+MC normal,2029/30,B,poor,4.1286,2.0459,3.9168,6.8573
+MC normal,2029/30,C,good,61.5451,57.1558,61.5753,66.533
+MC normal,2029/30,C,average,31.4119,25.9777,31.3296,37.0733
+MC normal,2029/30,C,poor,7.043,3.9164,6.8389,10.8708
+MC normal,2029/30,network,poor_share_pct,5.3425,3.6528,5.238,7.3886
+MC normal,2029/30,network,poor_share_traffic_pct,4.5662,3.0387,4.4892,6.3515
+MC normal,2030/31,A,good,79.7217,75.5703,79.9168,83.2648
+MC normal,2030/31,A,average,16.756,12.8852,16.6178,21.047
+MC normal,2030/31,A,poor,3.5223,1.4385,3.3669,6.3244
+MC normal,2030/31,B,good,73.717,69.8286,73.7067,77.3284
+MC normal,2030/31,B,average,22.0802,17.765,21.9997,26.5477
+MC normal,2030/31,B,poor,4.2028,1.8941,3.9487,7.2658
+MC normal,2030/31,C,good,61.5511,56.6104,61.5955,66.9464
+MC normal,2030/31,C,average,31.2952,25.2154,31.2159,37.6795
+MC normal,2030/31,C,poor,7.1537,3.6661,6.8684,11.5532
+MC normal,2030/31,network,poor_share_pct,5.4455,3.5615,5.2985,7.7455
+MC normal,2030/31,network,poor_share_traffic_pct,4.6794,3.0182,4.585,6.6879
+MC normal,2031/32,A,good,79.6853,74.9848,79.8763,83.6602
+MC normal,2031/32,A,average,16.6852,12.3203,16.5448,21.4427
+MC normal,2031/32,A,poor,3.6296,1.3559,3.4136,6.7467
+MC normal,2031/32,B,good,73.7632,69.2388,73.7519,77.7868
+MC normal,2031/32,B,average,21.9741,17.1691,21.8444,26.9035
+MC normal,2031/32,B,poor,4.2626,1.8023,3.9754,7.5945
+MC normal,2031/32,C,good,61.5633,56.0286,61.6394,67.6167
+MC normal,2031/32,C,average,31.1885,24.643,31.0886,38.2895
+MC normal,2031/32,C,poor,7.2482,3.4876,6.9328,12.0771
+MC normal,2031/32,network,poor_share_pct,5.5327,3.5319,5.3619,8.0626
+MC normal,2031/32,network,poor_share_traffic_pct,4.7763,2.9544,4.6807,6.9811
+MC normal,2032/33,A,good,79.6635,74.5074,79.8472,84.0617
+MC normal,2032/33,A,average,16.6179,11.8805,16.4658,21.8428
+MC normal,2032/33,A,poor,3.7186,1.3185,3.4761,7.0264
+MC normal,2032/33,B,good,73.8163,68.7961,73.8173,78.1917
+MC normal,2032/33,B,average,21.8714,16.7174,21.7897,27.1803
+MC normal,2032/33,B,poor,4.3123,1.6745,3.9868,7.8794
+MC normal,2032/33,C,good,61.5859,55.5829,61.6117,68.1915
+MC normal,2032/33,C,average,31.0901,24.0035,30.9748,38.6596
+MC normal,2032/33,C,poor,7.324,3.4064,6.9764,12.5072
+MC normal,2032/33,network,poor_share_pct,5.6039,3.463,5.4286,8.364
+MC normal,2032/33,network,poor_share_traffic_pct,4.8559,2.9315,4.7525,7.2347
+MC normal,2033/34,A,good,79.6341,74.0986,79.8108,84.388
+MC normal,2033/34,A,average,16.567,11.5935,16.3489,22.0898
+MC normal,2033/34,A,poor,3.7989,1.252,3.5015,7.2418
+MC normal,2033/34,B,good,73.8478,68.4796,73.9088,78.5063
+MC normal,2033/34,B,average,21.7929,16.2921,21.6148,27.3857
+MC normal,2033/34,B,poor,4.3593,1.5947,4.0154,8.2152
+MC normal,2033/34,C,good,61.5797,55.1988,61.6332,68.6841
+MC normal,2033/34,C,average,31.022,23.4635,30.9137,39.074
+MC normal,2033/34,C,poor,7.3982,3.3379,7.0253,12.9454
+MC normal,2033/34,network,poor_share_pct,5.6715,3.3919,5.4371,8.6105
+MC normal,2033/34,network,poor_share_traffic_pct,4.9298,2.8698,4.8128,7.4341
+MC normal,2034/35,A,good,79.609,73.6904,79.7864,84.4857
+MC normal,2034/35,A,average,16.5243,11.3128,16.3166,22.2951
+MC normal,2034/35,A,poor,3.8667,1.2102,3.5354,7.4799
+MC normal,2034/35,B,good,73.8784,68.2911,73.924,78.8262
+MC normal,2034/35,B,average,21.7233,15.8467,21.5571,27.6791
+MC normal,2034/35,B,poor,4.3983,1.5458,4.0292,8.5541
+MC normal,2034/35,C,good,61.591,55.0059,61.6269,69.021
+MC normal,2034/35,C,average,30.9502,22.984,30.746,39.4123
+MC normal,2034/35,C,poor,7.4588,3.2093,7.0012,13.3811
+MC normal,2034/35,network,poor_share_pct,5.7274,3.3429,5.4583,8.8096
+MC normal,2034/35,network,poor_share_traffic_pct,4.9915,2.8615,4.8526,7.6595
+MC normal,2035/36,A,good,79.5856,73.3949,79.7992,84.8031
+MC normal,2035/36,A,average,16.4868,10.9783,16.2266,22.5756
+MC normal,2035/36,A,poor,3.9276,1.1679,3.5336,7.7802
+MC normal,2035/36,B,good,73.9069,68.0739,73.9529,79.2404
+MC normal,2035/36,B,average,21.6631,15.5126,21.4901,27.7285
+MC normal,2035/36,B,poor,4.43,1.5,4.0401,8.7387
+MC normal,2035/36,C,good,61.5901,54.4978,61.7209,69.3179
+MC normal,2035/36,C,average,30.8941,22.6556,30.6351,39.7574
+MC normal,2035/36,C,poor,7.5158,3.1103,7.0235,13.7575
+MC normal,2035/36,network,poor_share_pct,5.7778,3.3119,5.4825,9.0092
+MC normal,2035/36,network,poor_share_traffic_pct,5.0472,2.7956,4.8926,7.9077
+MC normal,2036/37,A,good,79.5564,73.0801,79.7066,85.0264
+MC normal,2036/37,A,average,16.4591,10.7462,16.2274,22.83
+MC normal,2036/37,A,poor,3.9845,1.1399,3.5334,8.086
+MC normal,2036/37,B,good,73.9222,67.9202,73.9365,79.5192
+MC normal,2036/37,B,average,21.6148,15.1604,21.3977,27.8367
+MC normal,2036/37,B,poor,4.463,1.4611,4.0606,8.9861
+MC normal,2036/37,C,good,61.5799,54.1832,61.7272,69.5533
+MC normal,2036/37,C,average,30.8522,22.3843,30.6779,40.1098
+MC normal,2036/37,C,poor,7.5679,3.0442,7.0414,14.0047
+MC normal,2036/37,network,poor_share_pct,5.8254,3.2916,5.5166,9.1516
+MC normal,2036/37,network,poor_share_traffic_pct,5.0993,2.7972,4.9189,8.1033
+MC normal,2037/38,A,good,79.5286,72.7446,79.6718,85.4524
+MC normal,2037/38,A,average,16.4384,10.5075,16.2086,22.9001
+MC normal,2037/38,A,poor,4.033,1.1287,3.5577,8.3088
+MC normal,2037/38,B,good,73.9279,67.6965,74.0026,79.7488
+MC normal,2037/38,B,average,21.5803,15.0229,21.3265,28.1421
+MC normal,2037/38,B,poor,4.4918,1.4027,4.04,9.2293
+MC normal,2037/38,C,good,61.5624,53.9014,61.7243,69.7905
+MC normal,2037/38,C,average,30.8199,22.0939,30.6314,40.2769
+MC normal,2037/38,C,poor,7.6177,2.9679,7.0369,14.4297
+MC normal,2037/38,network,poor_share_pct,5.8687,3.2458,5.5405,9.4385
+MC normal,2037/38,network,poor_share_traffic_pct,5.1455,2.7741,4.9052,8.2791
+MC normal,2038/39,A,good,79.5061,72.4744,79.6674,85.5875
+MC normal,2038/39,A,average,16.4169,10.2731,16.2023,23.1061
+MC normal,2038/39,A,poor,4.077,1.0965,3.5695,8.5819
+MC normal,2038/39,B,good,73.9357,67.5545,73.9503,79.8439
+MC normal,2038/39,B,average,21.5461,14.9362,21.3389,28.2655
+MC normal,2038/39,B,poor,4.5182,1.3764,4.0289,9.4285
+MC normal,2038/39,C,good,61.5571,53.6255,61.7659,70.0864
+MC normal,2038/39,C,average,30.7838,21.8692,30.5472,40.4761
+MC normal,2038/39,C,poor,7.6592,2.8536,7.0326,14.7658
+MC normal,2038/39,network,poor_share_pct,5.9063,3.2124,5.567,9.6266
+MC normal,2038/39,network,poor_share_traffic_pct,5.1862,2.7789,4.9295,8.4504
+MC normal,2039/40,A,good,79.4878,72.2866,79.6762,85.7499
+MC normal,2039/40,A,average,16.3968,10.1181,16.1571,23.2507
+MC normal,2039/40,A,poor,4.1153,1.0959,3.5776,8.8265
+MC normal,2039/40,B,good,73.9492,67.4381,73.9984,80.0909
+MC normal,2039/40,B,average,21.5101,14.6595,21.2963,28.4426
+MC normal,2039/40,B,poor,4.5406,1.3263,4.0343,9.5715
+MC normal,2039/40,C,good,61.5544,53.2905,61.7617,70.2893
+MC normal,2039/40,C,average,30.7482,21.643,30.4953,40.6021
+MC normal,2039/40,C,poor,7.6974,2.7849,7.0024,14.7943
+MC normal,2039/40,network,poor_share_pct,5.9399,3.1688,5.5847,9.8336
+MC normal,2039/40,network,poor_share_traffic_pct,5.2223,2.7668,4.9858,8.6414
+"MC bootstrap, late money 75% effective",2025/26,A,good,80.1147,79.2082,80.1321,80.9516
+"MC bootstrap, late money 75% effective",2025/26,A,average,17.2582,16.2676,17.2686,18.2703
+"MC bootstrap, late money 75% effective",2025/26,A,poor,2.6271,2.0648,2.6004,3.2866
+"MC bootstrap, late money 75% effective",2025/26,B,good,73.4296,72.5125,73.425,74.3377
+"MC bootstrap, late money 75% effective",2025/26,B,average,22.9001,21.8018,22.9159,24.0025
+"MC bootstrap, late money 75% effective",2025/26,B,poor,3.6704,2.9803,3.6336,4.4415
+"MC bootstrap, late money 75% effective",2025/26,C,good,61.5845,60.3419,61.5541,62.9096
+"MC bootstrap, late money 75% effective",2025/26,C,average,32.0392,30.4582,32.0487,33.6073
+"MC bootstrap, late money 75% effective",2025/26,C,poor,6.3763,5.33,6.3347,7.4749
+"MC bootstrap, late money 75% effective",2025/26,network,poor_share_pct,4.7132,4.1861,4.6892,5.2766
+"MC bootstrap, late money 75% effective",2025/26,network,poor_share_traffic_pct,3.8694,3.4181,3.8527,4.3681
+"MC bootstrap, late money 75% effective",2026/27,A,good,79.9365,78.2769,79.9602,81.4822
+"MC bootstrap, late money 75% effective",2026/27,A,average,17.1768,15.4085,17.1791,19.0457
+"MC bootstrap, late money 75% effective",2026/27,A,poor,2.8868,1.8717,2.8389,4.1177
+"MC bootstrap, late money 75% effective",2026/27,B,good,73.3931,71.8356,73.389,74.9239
+"MC bootstrap, late money 75% effective",2026/27,B,average,22.7655,20.7676,22.7552,24.7329
+"MC bootstrap, late money 75% effective",2026/27,B,poor,3.8414,2.6627,3.7531,5.2199
+"MC bootstrap, late money 75% effective",2026/27,C,good,61.4411,59.1814,61.4451,63.8408
+"MC bootstrap, late money 75% effective",2026/27,C,average,31.9374,29.1762,31.8764,34.7957
+"MC bootstrap, late money 75% effective",2026/27,C,poor,6.6214,4.8975,6.5532,8.5629
+"MC bootstrap, late money 75% effective",2026/27,network,poor_share_pct,4.9399,4.0414,4.9004,5.9583
+"MC bootstrap, late money 75% effective",2026/27,network,poor_share_traffic_pct,4.1125,3.3175,4.0815,4.99
+"MC bootstrap, late money 75% effective",2027/28,A,good,79.7909,77.4487,79.8487,81.8728
+"MC bootstrap, late money 75% effective",2027/28,A,average,17.1023,14.5764,17.0616,19.7228
+"MC bootstrap, late money 75% effective",2027/28,A,poor,3.1068,1.7424,3.0184,4.825
+"MC bootstrap, late money 75% effective",2027/28,B,good,73.3836,71.0559,73.4216,75.5494
+"MC bootstrap, late money 75% effective",2027/28,B,average,22.6335,19.9302,22.59,25.3652
+"MC bootstrap, late money 75% effective",2027/28,B,poor,3.9829,2.4382,3.8711,5.8616
+"MC bootstrap, late money 75% effective",2027/28,C,good,61.3358,58.2382,61.3678,64.5935
+"MC bootstrap, late money 75% effective",2027/28,C,average,31.8331,28.16,31.7785,35.6546
+"MC bootstrap, late money 75% effective",2027/28,C,poor,6.8311,4.5694,6.7305,9.4822
+"MC bootstrap, late money 75% effective",2027/28,network,poor_share_pct,5.1318,3.9027,5.0773,6.5163
+"MC bootstrap, late money 75% effective",2027/28,network,poor_share_traffic_pct,4.3185,3.2557,4.2799,5.5215
+"MC bootstrap, late money 75% effective",2028/29,A,good,79.667,76.6795,79.7562,82.3504
+"MC bootstrap, late money 75% effective",2028/29,A,average,17.0371,14.0086,17.0237,20.3184
+"MC bootstrap, late money 75% effective",2028/29,A,poor,3.2959,1.6469,3.201,5.4076
+"MC bootstrap, late money 75% effective",2028/29,B,good,73.3691,70.4949,73.4025,76.1662
+"MC bootstrap, late money 75% effective",2028/29,B,average,22.5262,19.1233,22.5049,25.8671
+"MC bootstrap, late money 75% effective",2028/29,B,poor,4.1047,2.2503,3.9579,6.443
+"MC bootstrap, late money 75% effective",2028/29,C,good,61.2336,57.378,61.2129,65.2123
+"MC bootstrap, late money 75% effective",2028/29,C,average,31.7495,27.2026,31.7023,36.5969
+"MC bootstrap, late money 75% effective",2028/29,C,poor,7.0169,4.2692,6.8582,10.2771
+"MC bootstrap, late money 75% effective",2028/29,network,poor_share_pct,5.2995,3.8042,5.2055,7.0217
+"MC bootstrap, late money 75% effective",2028/29,network,poor_share_traffic_pct,4.4972,3.2075,4.4561,6.0236
+"MC bootstrap, late money 75% effective",2029/30,A,good,79.5676,75.9986,79.6535,82.6979
+"MC bootstrap, late money 75% effective",2029/30,A,average,16.9746,13.3734,16.9371,20.8591
+"MC bootstrap, late money 75% effective",2029/30,A,poor,3.4579,1.5482,3.3424,5.9324
+"MC bootstrap, late money 75% effective",2029/30,B,good,73.3663,69.9138,73.387,76.5509
+"MC bootstrap, late money 75% effective",2029/30,B,average,22.4259,18.3871,22.3757,26.3539
+"MC bootstrap, late money 75% effective",2029/30,B,poor,4.2078,2.1103,4.0073,6.9015
+"MC bootstrap, late money 75% effective",2029/30,C,good,61.1611,56.6325,61.151,65.8874
+"MC bootstrap, late money 75% effective",2029/30,C,average,31.6647,26.238,31.5473,37.357
+"MC bootstrap, late money 75% effective",2029/30,C,poor,7.1742,4.0423,6.9624,11.0198
+"MC bootstrap, late money 75% effective",2029/30,network,poor_share_pct,5.4419,3.6922,5.328,7.4864
+"MC bootstrap, late money 75% effective",2029/30,network,poor_share_traffic_pct,4.6495,3.1723,4.5878,6.4761
+"MC bootstrap, late money 75% effective",2030/31,A,good,79.4916,75.3489,79.5871,83.1783
+"MC bootstrap, late money 75% effective",2030/31,A,average,16.9146,12.8285,16.8469,21.2149
+"MC bootstrap, late money 75% effective",2030/31,A,poor,3.5937,1.4568,3.4466,6.3887
+"MC bootstrap, late money 75% effective",2030/31,B,good,73.3795,69.4489,73.4185,76.9608
+"MC bootstrap, late money 75% effective",2030/31,B,average,22.3283,17.9508,22.2171,26.7267
+"MC bootstrap, late money 75% effective",2030/31,B,poor,4.2922,1.9601,4.0305,7.2855
+"MC bootstrap, late money 75% effective",2030/31,C,good,61.1236,56.0126,61.1399,66.4443
+"MC bootstrap, late money 75% effective",2030/31,C,average,31.5708,25.5365,31.4793,38.0269
+"MC bootstrap, late money 75% effective",2030/31,C,poor,7.3056,3.7861,7.0713,11.7221
+"MC bootstrap, late money 75% effective",2030/31,network,poor_share_pct,5.5604,3.6585,5.4353,7.874
+"MC bootstrap, late money 75% effective",2030/31,network,poor_share_traffic_pct,4.7769,3.0994,4.7119,6.8314
+"MC bootstrap, late money 75% effective",2031/32,A,good,79.4253,74.8357,79.5431,83.5
+"MC bootstrap, late money 75% effective",2031/32,A,average,16.8628,12.3775,16.8087,21.6099
+"MC bootstrap, late money 75% effective",2031/32,A,poor,3.7119,1.3978,3.5405,6.7696
+"MC bootstrap, late money 75% effective",2031/32,B,good,73.3831,69.0787,73.395,77.3941
+"MC bootstrap, late money 75% effective",2031/32,B,average,22.2496,17.3669,22.0917,27.1382
+"MC bootstrap, late money 75% effective",2031/32,B,poor,4.3673,1.8592,4.0778,7.7558
+"MC bootstrap, late money 75% effective",2031/32,C,good,61.0853,55.4804,61.155,66.8797
+"MC bootstrap, late money 75% effective",2031/32,C,average,31.4948,24.7972,31.4018,38.66
+"MC bootstrap, late money 75% effective",2031/32,C,poor,7.4199,3.6618,7.1754,12.3825
+"MC bootstrap, late money 75% effective",2031/32,network,poor_share_pct,5.6641,3.5926,5.511,8.2392
+"MC bootstrap, late money 75% effective",2031/32,network,poor_share_traffic_pct,4.8879,3.0491,4.7899,7.1688
+"MC bootstrap, late money 75% effective",2032/33,A,good,79.3608,74.3312,79.4962,83.8047
+"MC bootstrap, late money 75% effective",2032/33,A,average,16.8238,12.0759,16.7411,22.0147
+"MC bootstrap, late money 75% effective",2032/33,A,poor,3.8154,1.3474,3.5905,7.0604
+"MC bootstrap, late money 75% effective",2032/33,B,good,73.3833,68.6116,73.3788,77.756
+"MC bootstrap, late money 75% effective",2032/33,B,average,22.1816,16.8667,22.1301,27.4237
+"MC bootstrap, late money 75% effective",2032/33,B,poor,4.4351,1.7657,4.1401,8.1353
+"MC bootstrap, late money 75% effective",2032/33,C,good,61.0398,55.0444,61.1748,67.4166
+"MC bootstrap, late money 75% effective",2032/33,C,average,31.4355,24.0662,31.3296,39.248
+"MC bootstrap, late money 75% effective",2032/33,C,poor,7.5247,3.4869,7.2416,12.8831
+"MC bootstrap, late money 75% effective",2032/33,network,poor_share_pct,5.7576,3.5522,5.578,8.5772
+"MC bootstrap, late money 75% effective",2032/33,network,poor_share_traffic_pct,4.9868,3.0279,4.8677,7.4256
+"MC bootstrap, late money 75% effective",2033/34,A,good,79.3022,73.8741,79.4793,84.0362
+"MC bootstrap, late money 75% effective",2033/34,A,average,16.7895,11.6935,16.6717,22.3135
+"MC bootstrap, late money 75% effective",2033/34,A,poor,3.9083,1.3067,3.6367,7.3385
+"MC bootstrap, late money 75% effective",2033/34,B,good,73.3839,68.1471,73.3865,78.0577
+"MC bootstrap, late money 75% effective",2033/34,B,average,22.1212,16.4832,21.9915,27.6732
+"MC bootstrap, late money 75% effective",2033/34,B,poor,4.4949,1.6889,4.1655,8.4022
+"MC bootstrap, late money 75% effective",2033/34,C,good,61.0073,54.7385,61.1214,67.8989
+"MC bootstrap, late money 75% effective",2033/34,C,average,31.377,23.6282,31.2589,39.5235
+"MC bootstrap, late money 75% effective",2033/34,C,poor,7.6157,3.3707,7.2712,13.2147
+"MC bootstrap, late money 75% effective",2033/34,network,poor_share_pct,5.8399,3.4509,5.6177,8.8265
+"MC bootstrap, late money 75% effective",2033/34,network,poor_share_traffic_pct,5.0745,3.0198,4.9334,7.6082
+"MC bootstrap, late money 75% effective",2034/35,A,good,79.2583,73.3943,79.3646,84.3642
+"MC bootstrap, late money 75% effective",2034/35,A,average,16.7549,11.3554,16.609,22.5844
+"MC bootstrap, late money 75% effective",2034/35,A,poor,3.9868,1.2744,3.6497,7.6476
+"MC bootstrap, late money 75% effective",2034/35,B,good,73.3992,67.7109,73.4201,78.3784
+"MC bootstrap, late money 75% effective",2034/35,B,average,22.0578,16.2074,21.8796,28.0399
+"MC bootstrap, late money 75% effective",2034/35,B,poor,4.543,1.607,4.1745,8.6246
+"MC bootstrap, late money 75% effective",2034/35,C,good,60.9942,54.179,61.1054,68.2786
+"MC bootstrap, late money 75% effective",2034/35,C,average,31.3149,23.3311,31.1661,39.9912
+"MC bootstrap, late money 75% effective",2034/35,C,poor,7.6909,3.2314,7.2711,13.6491
+"MC bootstrap, late money 75% effective",2034/35,network,poor_share_pct,5.9078,3.4144,5.6635,9.0018
+"MC bootstrap, late money 75% effective",2034/35,network,poor_share_traffic_pct,5.1478,2.9961,5.0015,7.9147
+"MC bootstrap, late money 75% effective",2035/36,A,good,79.2234,73.0643,79.3892,84.5997
+"MC bootstrap, late money 75% effective",2035/36,A,average,16.7215,11.0435,16.5303,22.7394
+"MC bootstrap, late money 75% effective",2035/36,A,poor,4.055,1.2481,3.6731,7.9686
+"MC bootstrap, late money 75% effective",2035/36,B,good,73.4154,67.6187,73.3521,78.6265
+"MC bootstrap, late money 75% effective",2035/36,B,average,22.0007,15.7327,21.8359,28.2542
+"MC bootstrap, late money 75% effective",2035/36,B,poor,4.5839,1.5405,4.191,8.9533
+"MC bootstrap, late money 75% effective",2035/36,C,good,60.9822,53.8023,61.1237,68.6393
+"MC bootstrap, late money 75% effective",2035/36,C,average,31.2618,22.9384,31.075,40.1882
+"MC bootstrap, late money 75% effective",2035/36,C,poor,7.756,3.1611,7.2884,13.94
+"MC bootstrap, late money 75% effective",2035/36,network,poor_share_pct,5.9665,3.4096,5.6882,9.2488
+"MC bootstrap, late money 75% effective",2035/36,network,poor_share_traffic_pct,5.2113,2.968,5.023,8.0853
+"MC bootstrap, late money 75% effective",2036/37,A,good,79.2,72.7994,79.3516,84.9181
+"MC bootstrap, late money 75% effective",2036/37,A,average,16.6883,10.762,16.5037,23.0263
+"MC bootstrap, late money 75% effective",2036/37,A,poor,4.1117,1.2007,3.6855,8.1927
+"MC bootstrap, late money 75% effective",2036/37,B,good,73.4394,67.5228,73.4645,78.912
+"MC bootstrap, late money 75% effective",2036/37,B,average,21.9424,15.4822,21.7021,28.4573
+"MC bootstrap, late money 75% effective",2036/37,B,poor,4.6181,1.4857,4.1903,9.2238
+"MC bootstrap, late money 75% effective",2036/37,C,good,61.0,53.5106,61.1683,68.9099
+"MC bootstrap, late money 75% effective",2036/37,C,average,31.1949,22.6366,30.9665,40.6243
+"MC bootstrap, late money 75% effective",2036/37,C,poor,7.8051,3.0805,7.2524,14.4004
+"MC bootstrap, late money 75% effective",2036/37,network,poor_share_pct,6.013,3.364,5.709,9.4439
+"MC bootstrap, late money 75% effective",2036/37,network,poor_share_traffic_pct,5.2626,2.9417,5.0461,8.2945
+"MC bootstrap, late money 75% effective",2037/38,A,good,79.1549,72.5555,79.3191,84.9228
+"MC bootstrap, late money 75% effective",2037/38,A,average,16.6765,10.6344,16.4327,23.2541
+"MC bootstrap, late money 75% effective",2037/38,A,poor,4.1686,1.1614,3.7132,8.4889
+"MC bootstrap, late money 75% effective",2037/38,B,good,73.4288,67.3113,73.442,79.1402
+"MC bootstrap, late money 75% effective",2037/38,B,average,21.9148,15.1307,21.7184,28.4805
+"MC bootstrap, late money 75% effective",2037/38,B,poor,4.6564,1.4523,4.2015,9.4846
+"MC bootstrap, late money 75% effective",2037/38,C,good,60.9578,53.0883,61.0941,69.4009
+"MC bootstrap, late money 75% effective",2037/38,C,average,31.1743,22.3738,30.9035,40.8383
+"MC bootstrap, late money 75% effective",2037/38,C,poor,7.8679,2.9893,7.2801,14.6529
+"MC bootstrap, late money 75% effective",2037/38,network,poor_share_pct,6.0672,3.3485,5.7342,9.5981
+"MC bootstrap, late money 75% effective",2037/38,network,poor_share_traffic_pct,5.3186,2.9233,5.069,8.5125
+"MC bootstrap, late money 75% effective",2038/39,A,good,79.1223,72.1966,79.2779,85.1236
+"MC bootstrap, late money 75% effective",2038/39,A,average,16.6566,10.4695,16.3505,23.4528
+"MC bootstrap, late money 75% effective",2038/39,A,poor,4.2212,1.1625,3.7667,8.7905
+"MC bootstrap, late money 75% effective",2038/39,B,good,73.4304,67.0548,73.5083,79.3843
+"MC bootstrap, late money 75% effective",2038/39,B,average,21.8789,15.0336,21.7314,28.7658
+"MC bootstrap, late money 75% effective",2038/39,B,poor,4.6907,1.427,4.2062,9.7082
+"MC bootstrap, late money 75% effective",2038/39,C,good,60.9328,52.8367,61.0971,69.6539
+"MC bootstrap, late money 75% effective",2038/39,C,average,31.1486,22.1758,30.8567,41.0684
+"MC bootstrap, late money 75% effective",2038/39,C,poor,7.9187,2.9751,7.2935,15.0618
+"MC bootstrap, late money 75% effective",2038/39,network,poor_share_pct,6.1135,3.3137,5.7571,9.7848
+"MC bootstrap, late money 75% effective",2038/39,network,poor_share_traffic_pct,5.3681,2.8717,5.0943,8.6547
+"MC bootstrap, late money 75% effective",2039/40,A,good,79.092,71.9494,79.2413,85.356
+"MC bootstrap, late money 75% effective",2039/40,A,average,16.6418,10.2437,16.3437,23.5137
+"MC bootstrap, late money 75% effective",2039/40,A,poor,4.2661,1.138,3.7559,8.9999
+"MC bootstrap, late money 75% effective",2039/40,B,good,73.4328,66.9676,73.4562,79.6388
+"MC bootstrap, late money 75% effective",2039/40,B,average,21.8498,14.8632,21.6822,28.8786
+"MC bootstrap, late money 75% effective",2039/40,B,poor,4.7174,1.3922,4.1799,9.8891
+"MC bootstrap, late money 75% effective",2039/40,C,good,60.9092,52.5421,61.0331,69.8146
+"MC bootstrap, late money 75% effective",2039/40,C,average,31.126,22.1909,30.8063,41.2412
+"MC bootstrap, late money 75% effective",2039/40,C,poor,7.9648,2.9141,7.2743,15.3373
+"MC bootstrap, late money 75% effective",2039/40,network,poor_share_pct,6.1536,3.2984,5.7703,9.9732
+"MC bootstrap, late money 75% effective",2039/40,network,poor_share_traffic_pct,5.4108,2.8849,5.1281,8.8691

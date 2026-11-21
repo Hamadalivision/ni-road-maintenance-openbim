@@ -1,0 +1,9 @@
+test,pattern,uplift_efficiency,mean_budget,risk_y15_mean,poor_km_y15_mean,extra_poor_km_vs_settled
+pure volatility,constant,1.0,115.6459,5.9552,593.7136,0.0
+pure volatility,observed volatility,1.0,115.6459,5.9459,592.7905,-0.923
+pure volatility,double volatility,1.0,115.6459,5.9299,591.1966,-2.517
+budget process,settled multi-year budget,1.0,115.6459,5.9552,593.7136,0.0
+budget process,opening + in-year uplift (observed),1.0,115.6459,5.9497,593.1633,-0.5503
+budget process,opening + in-year uplift (observed),0.9,115.6459,6.0301,601.1815,7.4679
+budget process,opening + in-year uplift (observed),0.75,115.6459,6.1536,613.4968,19.7832
+budget process,opening + in-year uplift (observed),0.5,115.6459,6.3675,634.8205,41.1069

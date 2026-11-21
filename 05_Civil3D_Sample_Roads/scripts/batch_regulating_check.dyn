@@ -1,0 +1,125 @@
+{
+  "Uuid": "a05f51f0661342f6ae2a0b600ad0e019",
+  "IsCustomNode": false,
+  "Description": "Civil 3D check of regulating volumes for NI road maintenance samples",
+  "Name": "batch_regulating_check",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "cf2ab62555f445a49b7e4d8223446f5f",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4225adb459134a50aaf396ae66220754",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Folder of civil3d_inputs",
+      "Code": "\"C:\\\\Users\\\\Hamad Ali\\\\Documents\\\\Paper from thesis\\\\Paper_Pipeline\\\\05_Civil3D_Sample_Roads\\\\outputs\\\\civil3d_inputs\";"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo for Civil 3D 2026 - Python Script node (engine: CPython3 or PythonNet3)\n#\n# Civil 3D check of the regulating volumes computed in Python (geometry.py / export_c3d.py).\n# For every overlay sample listed in civil3d_inputs/c3d_batch.csv:\n#   1. EG surface      : TIN from the 1 m LiDAR DEM (<sid>_dtm.asc), clipped to the carriageway boundary\n#   2. DESIGN surface  : TIN from the design points (<sid>_design_points.csv), same boundary\n#   3. VOL surface     : TIN volume surface EG -> DESIGN; Civil 3D reports fill, cut and net volume\n#   4. Alignment + EG profile from the centreline (for drawings and figures; optional)\n# Results are written to civil3d_inputs/c3d_results.csv and returned as OUT.\n#\n# IN[0] : folder path of civil3d_inputs (string). Open a drawing set to TM65 Irish Grid first.\n\nimport clr\nimport csv\nimport os\nimport traceback\n\nclr.AddReference(\"AcMgd\")\nclr.AddReference(\"AcCoreMgd\")\nclr.AddReference(\"AcDbMgd\")\nclr.AddReference(\"AecBaseMgd\")\nclr.AddReference(\"AecPropDataMgd\")\nclr.AddReference(\"AeccDbMgd\")\n\nfrom Autodesk.AutoCAD.ApplicationServices import Application\nfrom Autodesk.AutoCAD.DatabaseServices import OpenMode, Polyline, BlockTableRecord, ObjectId\nfrom Autodesk.AutoCAD.Geometry import Point2d, Point3d, Point2dCollection, Point3dCollection\nfrom Autodesk.Civil.ApplicationServices import CivilApplication\nfrom Autodesk.Civil.DatabaseServices import TinSurface, TinVolumeSurface, Alignment, Profile\ntry:\n    from Autodesk.Civil import SurfaceBoundaryType\nexcept ImportError:\n    from Autodesk.Civil.DatabaseServices import SurfaceBoundaryType\ntry:\n    from Autodesk.Civil.DatabaseServices import PolylineOptions\nexcept ImportError:\n    from Autodesk.Civil import PolylineOptions\n\nBASE = IN[0]\nadoc = Application.DocumentManager.MdiActiveDocument\ncdoc = CivilApplication.ActiveDocument\ndb = adoc.Database\n\n\ndef read_rows(path):\n    with open(path, newline=\"\") as f:\n        return list(csv.DictReader(f))\n\n\ndef boundary_collection(d, sid, step=5):\n    ring = read_rows(os.path.join(d, sid + \"_boundary.csv\"))\n    pts = ring[::step]\n    if pts[-1] is not ring[-1]:\n        pts.append(ring[-1])\n    pc = Point2dCollection()\n    for p in pts:\n        pc.Add(Point2d(float(p[\"x\"]), float(p[\"y\"])))\n    return pc\n\n\nbatch = read_rows(os.path.join(BASE, \"c3d_batch.csv\"))\nresults = []\nwith adoc.LockDocument():\n    for row in batch:\n        sid = row[\"sample_id\"]\n        d = os.path.join(BASE, sid)\n        res = {\"sample_id\": sid, \"status\": \"\", \"fill_m3\": \"\", \"cut_m3\": \"\", \"net_m3\": \"\",\n               \"py_regulating_m3\": row[\"py_regulating_m3\"],\n               \"py_net_design_minus_raw_m3\": row[\"py_net_design_minus_raw_m3\"],\n               \"alignment\": \"\", \"error\": \"\"}\n        try:\n            with db.TransactionManager.StartTransaction() as t:\n                bnd = boundary_collection(d, sid)\n                # 1. existing ground from the LiDAR DEM\n                eg_id = TinSurface.Create(db, sid + \"_EG\")\n                eg = t.GetObject(eg_id, OpenMode.ForWrite)\n                eg.DEMFilesDefinition.AddDEMFile(os.path.join(d, sid + \"_dtm.asc\"))\n                eg.BoundariesDefinition.AddBoundaries(bnd, 0.1, SurfaceBoundaryType.Outer, True)\n                # 2. design surface from points\n                ds_id = TinSurface.Create(db, sid + \"_DESIGN\")\n                ds = t.GetObject(ds_id, OpenMode.ForWrite)\n                p3 = Point3dCollection()\n                for p in read_rows(os.path.join(d, sid + \"_design_points.csv\")):\n                    p3.Add(Point3d(float(p[\"x\"]), float(p[\"y\"]), float(p[\"z\"])))\n                ds.AddVertices(p3)\n                ds.BoundariesDefinition.AddBoundaries(bnd, 0.1, SurfaceBoundaryType.Outer, True)\n                # 3. volume surface\n                vol_id = TinVolumeSurface.Create(sid + \"_VOL\", eg_id, ds_id)\n                vol = t.GetObject(vol_id, OpenMode.ForRead)\n                vp = vol.GetVolumeProperties()\n                res[\"fill_m3\"] = round(vp.UnadjustedFillVolume, 2)\n                res[\"cut_m3\"] = round(vp.UnadjustedCutVolume, 2)\n                res[\"net_m3\"] = round(vp.UnadjustedNetVolume, 2)\n                # 4. alignment and EG profile (optional, for drawings)\n                try:\n                    bt = t.GetObject(db.BlockTableId, OpenMode.ForRead)\n                    ms = t.GetObject(bt[BlockTableRecord.ModelSpace], OpenMode.ForWrite)\n                    pl = Polyline()\n                    for i, p in enumerate(read_rows(os.path.join(d, sid + \"_alignment_xy.csv\"))):\n                        pl.AddVertexAt(i, Point2d(float(p[\"x\"]), float(p[\"y\"])), 0, 0, 0)\n                    ms.AppendEntity(pl)\n                    t.AddNewlyCreatedDBObject(pl, True)\n                    opts = PolylineOptions()\n                    opts.PlineId = pl.ObjectId\n                    opts.AddCurvesBetweenTangents = False\n                    opts.EraseExistingEntities = True\n                    al_id = Alignment.Create(cdoc, opts, sid, ObjectId.Null, \"0\",\n                                             cdoc.Styles.AlignmentStyles[0],\n                                             cdoc.Styles.LabelSetStyles.AlignmentLabelSetStyles[0])\n                    Profile.CreateFromSurface(sid + \" EG\", al_id, eg_id, db.Clayer,\n                                              cdoc.Styles.ProfileStyles[0],\n                                              cdoc.Styles.LabelSetStyles.ProfileLabelSetStyles[0])\n                    res[\"alignment\"] = \"ok\"\n                except Exception as e:  # alignment is optional\n                    res[\"alignment\"] = \"failed: \" + str(e)[:120]\n                t.Commit()\n            res[\"status\"] = \"ok\"\n        except Exception as e:\n            res[\"status\"] = \"failed\"\n            res[\"error\"] = (str(e) + \" | \" + traceback.format_exc().splitlines()[-1])[:300]\n        results.append(res)\n\nout_path = os.path.join(BASE, \"c3d_results.csv\")\nwith open(out_path, \"w\", newline=\"\") as f:\n    w = csv.DictWriter(f, fieldnames=list(results[0].keys()))\n    w.writeheader()\n    w.writerows(results)\nOUT = [out_path] + [str(r) for r in results]\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "0ac16d77f758468b87e75d92dfaa9180",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "6372f34078094001a0aafbb563537e0c",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6bb3850a932c427a8642d27ffe4562eb",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Builds EG, design and volume surfaces per sample"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "4225adb459134a50aaf396ae66220754",
+      "End": "6372f34078094001a0aafbb563537e0c",
+      "Id": "3f52282ba0804b6a8761b494c3021959",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "Id": "cf2ab62555f445a49b7e4d8223446f5f",
+        "Name": "Folder",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0.0,
+        "Y": 0.0
+      },
+      {
+        "Id": "0ac16d77f758468b87e75d92dfaa9180",
+        "Name": "Regulating check (Civil 3D)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 600.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

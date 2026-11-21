@@ -1,0 +1,15 @@
+factor,value,unit,source
+"Surface course, mid (HRA)",68.7,kgCO2e/t,"MPA sector reference EPDs, briefing 24MPA12 (2024)"
+"Surface course, low (SMA)",60.3,kgCO2e/t,MPA 24MPA12
+"Surface course, high (thin surface course, PMB)",73.0,kgCO2e/t,MPA 24MPA12
+AC binder (also regulating course),52.2,kgCO2e/t,MPA 24MPA12
+"Surface dressing, mid (low-high)",0.8,kgCO2e/m2,NELC (2026); RSTA; range 0.715-1.0
+"Overlay 100 mm, mid",13.818000000000001,kgCO2e/m2,"derived: 40 mm surface + 60 mm binder, 2.35 t/m3"
+Geometry factor dual (IQR),1.113407946312617,-,"Step 05, IQR 1.07-1.17"
+Geometry factor motorway (IQR),1.1139234307403374,-,"Step 05, IQR 1.09-2.47"
+Geometry factor roundabout_slip (IQR),1.2493899104712667,-,"Step 05, IQR 1.14-1.31"
+Geometry factor single (IQR),1.1860380558020147,-,"Step 05, IQR 1.13-1.22"
+Car emission factor,0.17,kgCO2e/veh-km,"DESNZ 2025 GHG conversion factors, average car, tank-to-wheel (diesel 0.173, fleet average 0.177)"
+HGV emission factor,0.89,kgCO2e/veh-km,"DESNZ 2025, HGV all diesel, average laden, tank-to-wheel (0.891)"
+Fuel sensitivity car / HGV,2 (2-3) / 1.5 (1-2),% per m/km IRI,NCHRP 720 (Zaabar and Chatti); Chatti and Zaabar 2014
+Roughness gap Poor vs Good,3 (2-4),m/km IRI,assumption: SCANNER condition is not reported as IRI

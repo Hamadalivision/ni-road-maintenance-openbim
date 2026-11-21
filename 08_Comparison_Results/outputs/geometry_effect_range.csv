@@ -1,0 +1,7 @@
+,costing_gap_pct,extra_poor_km_2039_40,extra_poor_pct,overlay_area_change_pct
+S1b Stable 190,3.8 (2.3-5.4),+3 (+1 to +4),n/a (base about 1 km),-5 (to -6)
+S1 Stable 143,4.2 (2.5-6.0),+24 (+15 to +37),+34% (to +51%),-4 (to -6)
+S2 Historical 115.8,5.4 (3.2-7.8),+49 (+32 to +67),+18% (to +25%),-9 (to -12)
+S4 Needs-based 115.8,5.3 (3.2-7.6),+33 (+16 to +51),+15% (to +23%),-10 (to -14)
+S5 Optimised 115.8,5.3 (3.2-7.5),+37 (+22 to +50),+16% (to +22%),-10 (to -14)
+S3 Constrained 87.3,4.8 (2.9-6.7),+41 (+24 to +55),+6% (to +9%),-14 (to -20)

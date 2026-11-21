@@ -1,0 +1,7 @@
+year,motorway_km,a_dual_km,a_single_km,b_km,c_km,unclassified_km,total_km,a_total_km,classified_km,abc_km,source,status
+2019/20,114.8,232.7,2066.3,2912.4,4727.0,15716.4,25769.6,2299.0,10053.2,9938.4,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official
+2020/21,114.8,232.68,2065.77,2912.61,4726.22,15740.25,25792.33,2298.45,10052.1,9937.3,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official
+2021/22,114.68,245.49,2055.82,2919.08,4726.43,15771.69,25833.2,2301.3100000000004,10061.5,9946.8,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official
+2022/23,114.68,244.83,2057.42,2914.97,4725.9,15800.71,25858.5,2302.25,10057.8,9943.1,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official
+2023/24,114.68,269.95,2041.44,2928.81,4728.27,15839.34,25922.49,2311.39,10083.2,9968.5,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official
+2024/25,114.6835,270.0955,2028.956,2941.8825,4728.7575,15885.738,25970.113,2299.0515,10084.4,9969.7,"NISRA PxStat RDLENGLGD (route length, Northern Ireland rows)",official

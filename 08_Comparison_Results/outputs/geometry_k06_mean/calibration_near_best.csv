@@ -1,0 +1,4 @@
+det_multiplier,alpha_preventive,tau_targeting,rmse_poor_pp,rmse_good_pp,rmse_combined,sim_poor_A_2425,sim_poor_B_2425,sim_poor_C_2425,poor_km_2039_40_at_143,steady_state_gap_km
+1.0,0.1,0.6,0.866,1.536,1.247,3.39,2.256,5.796,167.724,289.779
+1.0,0.1,0.7,0.85,1.476,1.204,2.946,1.737,4.97,95.507,361.996
+1.0,0.1,0.8,1.006,1.509,1.283,2.503,1.29,4.054,52.571,404.933

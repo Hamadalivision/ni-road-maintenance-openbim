@@ -1,0 +1,10 @@
+key,value,unit,description,source,status
+sm_required_2019,143.0,GBP m/yr,Annual SM funding to keep the network in a steady state (2018 prices),"NIAO (26 Mar 2019) Structural Maintenance of the Road Network, para 3.14",official
+sm_required_2023_prices,192.0,GBP m/yr,The same requirement at 2023 prices,DfI Roads annual reports to councils 2023 (e.g. Ards and North Down): GBP143 million (GBP192m at today's prices),official
+sm_required_2026,190.0,GBP m/yr,"Annual SM budget needed, independently determined; plus about GBP60m routine","DfI (July 2026) Road Maintenance Strategy Better Roads, p.9",official
+backlog_2019,1200.0,GBP m,Structural maintenance backlog,NIAO (2019) para 3.16,official
+opening_share_lo_2010_18,22.0,%,"Opening allocation as % of amount actually received, lowest year 2010-2018",NIAO (2019) para 2.23,official
+opening_share_hi_2010_18,79.0,%,"Opening allocation as % of amount actually received, highest year 2010-2018",NIAO (2019) para 2.23,official
+opening_sm_capital_2025_26,68.0,GBP m,2025/26 opening SM capital budget,DfI Roads annual reports to councils 2025 (Belfast; Causeway Coast and Glens): in 2025/26 is GBP68M,official
+opening_sm_capital_2026_27,98.0,GBP m,2026/27 opening indicative SM allocation (planning figure),DfI Roads report to Mid and East Antrim Borough Council 2026,official
+stats_2025_26_release,,date,DfI 2025/26 condition statistics due 2 Dec 2026,GOV.UK release calendar,official

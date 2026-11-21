@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S60"/>
+  <Alignments name="S60">
+    <Alignment name="S60 MANDEVILLE RD1: A0027 24 RBT NO 5 TO A0027 21 RBT NO 6" length="452.580" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="50.652"><Start>355953.658 303835.702</Start><End>355974.728 303881.764</End></Line>
+        <Line staStart="50.652" length="40.029"><Start>355974.728 303881.764</Start><End>355992.559 303917.603</End></Line>
+        <Line staStart="90.682" length="40.009"><Start>355992.559 303917.603</Start><End>356011.600 303952.791</End></Line>
+        <Line staStart="130.691" length="42.358"><Start>356011.600 303952.791</Start><End>356031.736 303990.056</End></Line>
+        <Line staStart="173.049" length="39.840"><Start>356031.736 303990.056</Start><End>356052.235 304024.217</End></Line>
+        <Line staStart="212.889" length="20.733"><Start>356052.235 304024.217</Start><End>356062.908 304041.992</End></Line>
+        <Line staStart="233.621" length="80.875"><Start>356062.908 304041.992</Start><End>356107.189 304109.667</End></Line>
+        <Line staStart="314.496" length="64.384"><Start>356107.189 304109.667</Start><End>356144.160 304162.378</End></Line>
+        <Line staStart="378.880" length="42.621"><Start>356144.160 304162.378</Start><End>356170.372 304195.985</End></Line>
+        <Line staStart="421.500" length="10.775"><Start>356170.372 304195.985</Start><End>356179.199 304202.164</End></Line>
+        <Line staStart="432.275" length="20.305"><Start>356179.199 304202.164</Start><End>356197.102 304211.744</End></Line>
+      </CoordGeom>
+      <Profile name="S60 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 36.350 5.00 36.450 10.00 36.500 15.00 36.540 20.00 36.540 25.00 36.580 30.00 36.550 35.00 36.610 40.00 36.660 45.00 36.670 50.00 36.650 55.00 36.710 60.00 36.710 65.00 36.750 70.00 36.750 75.00 36.770 80.00 36.800 85.00 36.830 90.00 36.870 95.00 36.900 100.00 36.890 105.00 36.930 110.00 36.970 115.00 36.960 120.00 37.020 125.00 37.030 130.00 37.060 135.00 37.060 140.00 37.080 145.00 37.140 150.00 37.150 155.00 37.170 160.00 37.210 165.00 36.163 170.00 33.861 175.00 34.936 180.00 37.260 185.00 37.270 190.00 37.290 195.00 37.340 200.00 37.400 205.00 37.400 210.00 37.450 215.00 37.500 220.00 37.500 225.00 37.520 230.00 37.520 235.00 37.560 240.00 37.580 245.00 37.590 250.00 37.620 255.00 37.580 260.00 37.700 265.00 37.680 270.00 37.690 275.00 37.760 280.00 37.750 285.00 37.750 290.00 37.820 295.00 37.830 300.00 37.850 305.00 37.910 310.00 37.860 315.00 37.980 320.00 37.970 325.00 37.990 330.00 38.010 335.00 38.040 340.00 38.090 345.00 38.080 350.00 38.100 355.00 38.170 360.00 38.170 365.00 38.230 370.00 38.220 375.00 38.330 380.00 38.300 385.00 38.330 390.00 38.350 395.00 38.340 400.00 38.340 405.00 38.380 410.00 38.320 415.00 38.370 420.00 38.290 425.00 38.310 430.00 38.210 435.00 38.180 440.00 38.200 445.00 38.130 450.00 38.130</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>

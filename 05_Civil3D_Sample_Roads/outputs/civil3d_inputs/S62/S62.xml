@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="2026-11-17" time="12:00:00">
+  <Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/></Units>
+  <CoordinateSystem epsgCode="29902" name="TM65 / Irish Grid"/>
+  <Project name="NI road maintenance sample S62"/>
+  <Alignments name="S62">
+    <Alignment name="S62 LOUGH RD RBT1: M0001 03 SLIP RD S E TO M0001 03 SLIP RD S E" length="189.798" staStart="0">
+      <CoordGeom>
+        <Line staStart="0.000" length="31.278"><Start>360678.714 306645.148</Start><End>360647.441 306644.576</End></Line>
+        <Line staStart="31.278" length="27.977"><Start>360647.441 306644.576</Start><End>360619.722 306648.369</End></Line>
+        <Line staStart="59.256" length="32.149"><Start>360619.722 306648.369</Start><End>360589.807 306660.143</End></Line>
+        <Line staStart="91.405" length="37.597"><Start>360589.807 306660.143</Start><End>360614.149 306631.490</End></Line>
+        <Line staStart="129.002" length="26.814"><Start>360614.149 306631.490</Start><End>360629.301 306609.368</End></Line>
+        <Line staStart="155.816" length="33.982"><Start>360629.301 306609.368</Start><End>360644.956 306579.207</End></Line>
+      </CoordGeom>
+      <Profile name="S62 EG">
+        <ProfSurf name="Existing ground (LiDAR DTM)">
+          <PntList2D>0.00 23.560 5.00 23.570 10.00 23.590 15.00 23.530 20.00 23.560 25.00 23.540 30.00 23.520 35.00 23.480 40.00 23.470 45.00 23.380 50.00 23.370 55.00 23.380 60.00 23.330 65.00 23.260 70.00 23.210 75.00 23.230 80.00 23.160 85.00 23.140 90.00 23.120 95.00 23.170 100.00 23.270 105.00 23.270 110.00 23.280 115.00 23.310 120.00 23.290 125.00 23.350 130.00 23.400 135.00 23.440 140.00 23.460 145.00 23.460 150.00 23.570 155.00 23.590 160.00 23.630 165.00 23.630 170.00 23.670 175.00 23.690 180.00 23.700 185.00 23.710</PntList2D>
+        </ProfSurf>
+      </Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>
