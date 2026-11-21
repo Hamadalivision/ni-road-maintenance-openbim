@@ -20,6 +20,7 @@ An open, reproducible pipeline for road maintenance planning on the classified r
 | 06 | `06_IFC_BIM_Model` | IFC 4.3 network and sample models, IDS 1.0 specification, validation |
 | 07 | `07_Carbon_Calculation` | Embodied A1-A3 carbon per task; use-phase bound |
 | 08 | `08_Comparison_Results` | Geometry feedback into the budget model; robustness checks; key results |
+| 10 | `10_Decision_Tool` | **NI Road Budget Explorer**: browser tool for budgets, section plans, maps and IFC 4.3 export |
 | — | `00_Paper_Figures` | Summary figures and tables built from the step outputs |
 
 Each step folder has a `README.md`, its `scripts/` and its `outputs/`.
@@ -36,6 +37,12 @@ bash run_all.sh 2>&1 | tee run_all.log
 ```
 
 This reruns Steps 01-08 and the summary figures. Manual steps that are not rerun: the LiDAR download, the Civil 3D/Dynamo check, and the viewer screenshots.
+
+## Decision tool
+```
+uv run --no-project --with streamlit --with pandas --with numpy --with altair --with pydeck --with pyproj --with ifcopenshell streamlit run 10_Decision_Tool/app.py
+```
+Opens at http://localhost:8501. See `10_Decision_Tool/README.md`.
 
 ## Not in the repository
 - Raw inputs (about 1.2 GB) and the LiDAR terrain archives. They are open data; see `data_sources.md`.
