@@ -36,7 +36,7 @@ uv run -q --with ifcopenshell --with pandas python add_carbon_ifc.py
 uv run -q --with ifcopenshell --with ifctester --with pytest --with networkx --with pandas --with tabulate python validate_ifc.py
 uv run -q --with ifcopenshell --with matplotlib python fig_ifc_structure.py
 step "08 comparison";  cd "$P/04_Treatment_Allocation/scripts"
-A="uv run -q $D  python allocate.py"
+A="uv run -q $D --with ifcopenshell python allocate.py"
 NIRM_OUT="$P/08_Comparison_Results/outputs/simple" $A
 NIRM_GEOM_K=1   NIRM_OUT="$P/08_Comparison_Results/outputs/geometry_k1"  $A
 NIRM_GEOM_K=0.6 NIRM_OUT="$P/08_Comparison_Results/outputs/geometry_k06" $A

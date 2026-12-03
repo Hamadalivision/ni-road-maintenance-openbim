@@ -4,7 +4,7 @@
 
 | File | Schema | Entities | Issues |
 |---|---|---|---|
-| NI_road_network.ifc | IFC4X3_ADD2 | 946833 | 0 |
+| NI_road_network.ifc | IFC4X3_ADD2 | 953661 | 0 |
 | NI_sample_roads.ifc | IFC4X3_ADD2 | 39461 | 0 |
 
 ## 2. Information requirements (IDS 1.0, IfcTester)

@@ -65,7 +65,7 @@ def type_group(t):
 sec["type_group"] = sec["SECTION_TYPE_NAME"].map(type_group)
 ov = geo[(geo["width_case"] == "mid") & (geo["treatment"] == "structural_overlay_100mm") & (geo["treatment_key"] == "resurf")]
 FACT = ov.groupby("type_group")["ratio_tonnes"].agg(median="median", q25=lambda x: x.quantile(0.25),
-                                                       q75=lambda x: x.quantile(0.75), n="count")
+                                                       q75=lambda x: x.quantile(0.75), mean="mean", n="count")
 DESIGN_SPEED_KPH = {"motorway": 120, "dual": 100, "single": 85, "roundabout_slip": 50}
 
 # ------------------------------------------------------------------ project
@@ -166,7 +166,8 @@ for _, s in sec.iterrows():
         fr = FACT.loc[tg]
         pset(pav, "NIRM_GeometryFactor", [
             ("OverlayTonnesFactor", fr["median"], "real"), ("OverlayFactor_Q25", fr["q25"], "real"),
-            ("OverlayFactor_Q75", fr["q75"], "real"), ("InlayTonnesFactor", 1.0, "real"),
+            ("OverlayFactor_Q75", fr["q75"], "real"), ("OverlayFactor_Mean", fr["mean"], "real"),
+            ("InlayTonnesFactor", 1.0, "real"),
             ("Basis", f"LiDAR geometry vs length x width x depth, {int(fr['n'])} {tg} samples (LiDAR cross-sections, median by road type)", "text")])
 for rn, parts in parts_by_road.items():
     A.aggregate.assign_object(f, relating_object=roads[rn], products=parts)

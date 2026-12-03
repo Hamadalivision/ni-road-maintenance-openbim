@@ -357,7 +357,29 @@ if GEOM_K > 0:
     _tg = np.select([typ.str.upper().str.startswith("MOTORWAY").values, typ.str.upper().str.startswith("DUAL").values,
                      typ.str.upper().str.startswith(("ROUNDABOUT", "SLIP")).values],
                     ["motorway", "dual", "roundabout_slip"], default="single")
-    _f = np.where(treat_poor == "structural_overlay_100mm", pd.Series(_tg).map(_fac).fillna(_fac["single"]).values, 1.0)
+    _f_csv = np.where(treat_poor == "structural_overlay_100mm", pd.Series(_tg).map(_fac).fillna(_fac["single"]).values, 1.0)
+    # Closed loop: by default the factors are read back from the IFC 4.3 network file (Step 06, property set
+    # NIRM_GeometryFactor on each section's IfcPavement) and checked against the Step 05 values they were written from.
+    if os.environ.get("NIRM_GEOM_SOURCE", "ifc") == "ifc":
+        import ifcopenshell
+        import ifcopenshell.util.element as ifc_el
+        _prop = "OverlayTonnesFactor" if os.environ.get("NIRM_GEOM_STAT", "median") == "median" else "OverlayFactor_Mean"
+        _m = ifcopenshell.open(str(ROOT / "06_IFC_BIM_Model" / "outputs" / "NI_road_network.ifc"))
+        _ifc = {}
+        for _pav in _m.by_type("IfcPavement"):
+            _ps = ifc_el.get_psets(_pav).get("NIRM_GeometryFactor")
+            if _ps and _prop in _ps:
+                _ifc[_pav.Name.removesuffix(" surfacing")] = _ps[_prop]
+        _fi = sec["SECTION_CODE"].map(_ifc)
+        if _fi.isna().any():
+            raise SystemExit(f"IFC lacks {_prop} for {int(_fi.isna().sum())} sections; rebuild Step 06 first")
+        _f = np.where(treat_poor == "structural_overlay_100mm", _fi.values, 1.0)
+        _dev = float(np.abs(_f - _f_csv).max())
+        if _dev > 1e-6:
+            raise SystemExit(f"factors read from IFC differ from Step 05 by up to {_dev:.2e}")
+        print(f"geometry factors read from IFC ({_prop}, {len(_ifc)} pavements); max difference to Step 05: {_dev:.1e}")
+    else:
+        _f = _f_csv
     cost_poor = cost_poor * (1 + GEOM_K * (_f - 1))
     depth_poor = depth_poor * _f
     print(f"geometry mode: K={GEOM_K}, overlay sections {int((_f > 1).sum())}, mean factor {_f[_f > 1].mean():.3f}")

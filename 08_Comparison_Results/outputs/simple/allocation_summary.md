@@ -5,7 +5,7 @@
 - Capital share of SM: 0.834 (2019/20-2024/25 mean).
 - **Classified-road share of SM capital: 0.38, fixed from DfI council reports** (A/B/C = 38-39% of listed resurfacing schemes, 26-32% of surface dressing schemes, 2022/23-2023/24). Paved-area guess: 0.44. Treatment budget for classified roads at £115.8m: £36.7m/yr.
 - **Fitted behaviour:** gross deterioration multiplier 1.00 on Step 02 rates (which are net of assumed treatment), preventive share 0.10, targeting efficiency 0.70 (share of resurfacing money reaching Poor sections).
-- Selection: best history fit (lowest combined RMSE of Poor and Good; ties broken by Poor RMSE). Sets within 0.15 pp of it are kept as structural uncertainty: their 15-year Poor km at £143m/yr ranges 53-168 km. Six years of history cannot pin the long-run response; this range is reported with the projections.
+- Selection: best history fit (lowest combined RMSE of Poor and Good; ties broken by Poor RMSE). Sets within 0.15 pp of it are kept as structural uncertainty: their 15-year Poor km at £143m/yr ranges 53-330 km. Six years of history cannot pin the long-run response; this range is reported with the projections.
 - Fit uses national Poor % and Good % for A, B, C, 2020/21-2024/25 (official SCANNER). Council cells are not fitted.
 
 - History fit of the chosen set: RMSE Poor 0.85 pp, Good 1.48 pp (A, B, C, 2020/21-2024/25).
@@ -14,9 +14,11 @@ Sets within 0.15 pp of the best history fit, with their 15-year Poor km at £143
 
 |   det_multiplier |   alpha_preventive |   tau_targeting |   rmse_poor_pp |   rmse_good_pp |   rmse_combined |   poor_km_2039_40_at_143 |
 |-----------------:|-------------------:|----------------:|---------------:|---------------:|----------------:|-------------------------:|
-|                1 |                0.1 |             0.7 |           0.85 |           1.48 |            1.2  |                    95.51 |
-|                1 |                0.1 |             0.6 |           0.87 |           1.54 |            1.25 |                   167.72 |
-|                1 |                0.1 |             0.8 |           1.01 |           1.51 |            1.28 |                    52.57 |
+|             1    |                0.1 |             0.7 |           0.85 |           1.48 |            1.2  |                    95.51 |
+|             1    |                0.1 |             0.6 |           0.87 |           1.54 |            1.25 |                   167.72 |
+|             1    |                0.1 |             0.8 |           1.01 |           1.51 |            1.28 |                    52.57 |
+|             0.75 |                0.1 |             0.4 |           0.77 |           1.66 |            1.29 |                   161.96 |
+|             0.75 |                0.1 |             0.3 |           1.01 |           1.53 |            1.3  |                   329.98 |
 
 ## 2. Back-test at the calibrated share
 

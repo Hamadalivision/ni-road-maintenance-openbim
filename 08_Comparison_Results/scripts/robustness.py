@@ -45,7 +45,7 @@ def run(job):
     e = dict(os.environ, **env, NIRM_OUT=str(out), PYTHONIOENCODING="utf8")
     if mode == "geometry":
         e["NIRM_GEOM_K"] = "1"
-    r = subprocess.run(["uv", "run", "-q", "--with", "pandas", "--with", "numpy", "--with", "scipy", "--with", "matplotlib",
+    r = subprocess.run(["uv", "run", "-q", "--with", "pandas", "--with", "numpy", "--with", "scipy", "--with", "matplotlib", "--with", "ifcopenshell",
                         "--with", "tabulate", "python", str(ALLOC)], env=e, cwd=ALLOC.parent, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"{case} {mode} failed:\n{r.stderr[-2000:]}")
