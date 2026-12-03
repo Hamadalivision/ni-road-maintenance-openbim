@@ -29,6 +29,7 @@ FIGS = [
     ("FigS1_monte_carlo.png", "02_Markov_Model/outputs/fig_monte_carlo.png"),
     ("FigS2_centreline_robustness.png", "05_Civil3D_Sample_Roads/outputs/figures/fig_robustness.png"),
     ("FigS3_sample_check.png", "05_Civil3D_Sample_Roads/outputs/fig_sample_check.png"),
+    ("FigS8_prediction_test.png", "02_Markov_Model/outputs/fig_prediction_test.png"),
 ]
 out = P / "00_Paper_Figures" / "numbered"
 out.mkdir(exist_ok=True)

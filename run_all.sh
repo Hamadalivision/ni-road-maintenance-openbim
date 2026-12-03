@@ -16,6 +16,8 @@ uv run -q $D  python verify_official.py
 step "02 markov";      cd "$P/02_Markov_Model/scripts"
 uv run -q $D  python calibrate.py
 uv run -q $D  python scenarios.py
+# pre-registered 2025/26 prediction: locked on 2026-11-21 (predict_2025_26.py refuses to overwrite it); test after release
+uv run -q $D  python test_prediction_2025_26.py
 step "03 sections";    cd "$P/03_Section_Disaggregation/scripts"
 uv run -q $D --with geopandas --with pyogrio python disaggregate.py
 step "04 allocation";  cd "$P/04_Treatment_Allocation/scripts"

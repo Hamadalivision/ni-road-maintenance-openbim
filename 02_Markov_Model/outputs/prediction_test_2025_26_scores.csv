@@ -1,0 +1,5 @@
+method,MAD_good_poor_pp,MAD_poor_pp,MAD_good_poor_B_C_pp
+Network Markov chain,1.46,0.65,0.91
+Section model,1.6,0.88,1.26
+No change,1.44,0.57,0.89
+Linear trend,1.95,0.95,1.78
