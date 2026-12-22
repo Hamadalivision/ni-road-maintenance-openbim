@@ -54,17 +54,19 @@ s1.applicability.append(ids.Entity(name="IFCROADPART"))
 for p in ["SectionCode", "RoadClass", "CouncilArea", "SectionType"]:
     req(s1, "NIRM_SectionInventory", p, "IFCLABEL")
 req(s1, "Pset_RoadDesignCriteriaCommon", "Crossfall")
-s2 = ids.Specification(name="Pavement condition and size", ifcVersion=V)
+s2 = ids.Specification(name="Pavement condition, size and geometry factor", ifcVersion=V)
 s2.applicability.append(ids.Entity(name="IFCPAVEMENT", predefinedType="FLEXIBLE"))
 s2.applicability.append(ids.Property(propertySet="Pset_PavementCommon", baseName="Status", value="EXISTING"))
 req(s2, "Pset_Condition", "AssessmentCondition")
 req(s2, "Pset_Condition", "AssessmentDate")
 req(s2, "Qto_PavementBaseQuantities", "NetArea")
 req(s2, "Pset_PavementCommon", "NominalWidth")
+for p in ["OverlayTonnesFactor", "OverlayTonnesFactor_RecordedPractice"]:
+    req(s2, "NIRM_GeometryFactor", p, "IFCREAL")
 s3 = ids.Specification(name="Maintenance task quantities", ifcVersion=V)
 s3.applicability.append(ids.Entity(name="IFCTASK"))
 for p, t in [("Treatment", "IFCLABEL"), ("Area_m2", "IFCAREAMEASURE"), ("Mass_Simple", "IFCMASSMEASURE"),
-             ("Mass_Geometry", "IFCMASSMEASURE"), ("Cost_GBP", "IFCMONETARYMEASURE"), ("FinancialYear", "IFCLABEL")]:
+             ("Mass_Geometry", "IFCMASSMEASURE"), ("Mass_RecordedPractice", "IFCMASSMEASURE"), ("Cost_GBP", "IFCMONETARYMEASURE"), ("FinancialYear", "IFCLABEL")]:
     req(s3, "NIRM_TreatmentQuantities", p, t)
 s4 = ids.Specification(name="Overlay course quantities", ifcVersion=V)
 s4.applicability.append(ids.Entity(name="IFCCOURSE", predefinedType="PAVEMENT"))
@@ -99,16 +101,16 @@ for ws in net.by_type("IfcWorkSchedule"):
     tasks = [t for grp in tasks for t in grp if t.is_a("IfcTask")]
     if not tasks:   # tasks may be nested under a summary task
         tasks = [t for t in net.by_type("IfcTask") if (t.Identification or "").startswith(ws.Name.split()[0] + "-")]
-    ms = mg = area = cost = 0.0
+    ms = mg = mp = area = cost = 0.0
     for t in tasks:
         q = E.get_pset(t, "NIRM_TreatmentQuantities")
-        ms += q["Mass_Simple"]; mg += q["Mass_Geometry"]; area += q["Area_m2"]; cost += q["Cost_GBP"]
+        ms += q["Mass_Simple"]; mg += q["Mass_Geometry"]; mp += q["Mass_RecordedPractice"]; area += q["Area_m2"]; cost += q["Cost_GBP"]
     p = plan[plan["scenario"] == ws.Name]
     rows.append({"scenario": ws.Name, "tasks_ifc": len(tasks), "tasks_plan": len(p),
                  "tonnes_ifc": ms / 1000, "tonnes_plan": p["asphalt_tonnes"].sum(),
                  "area_ifc_m2": area, "area_plan_m2": p["area_m2"].sum(),
                  "cost_ifc_gbp_m": cost / 1e6, "cost_plan_gbp_m": p["cost_gbp"].sum() / 1e6,
-                 "tonnes_geometry_ifc": mg / 1000, "geometry_uplift_pct": 100 * (mg / ms - 1),
+                 "tonnes_geometry_ifc": mg / 1000, "tonnes_practice_ifc": mp / 1000, "geometry_uplift_pct": 100 * (mg / ms - 1),
                  "tco2e_geometry_ifc": sum(E.get_pset(t, "NIRM_CarbonA1A3")["Carbon_Geometry_kgCO2e"] for t in tasks) / 1000
                  if tasks and E.get_pset(tasks[0], "NIRM_CarbonA1A3") else float("nan")})
 rt = pd.DataFrame(rows)

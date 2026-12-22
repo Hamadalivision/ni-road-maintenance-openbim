@@ -4,7 +4,7 @@
 
 | File | Schema | Entities | Issues |
 |---|---|---|---|
-| NI_road_network.ifc | IFC4X3_ADD2 | 953661 | 0 |
+| NI_road_network.ifc | IFC4X3_ADD2 | 1034757 | 0 |
 | NI_sample_roads.ifc | IFC4X3_ADD2 | 39461 | 0 |
 
 ## 2. Information requirements (IDS 1.0, IfcTester)
@@ -14,7 +14,7 @@
 | File | Specification | Applicable | Passed | Failed |
 |---|---|---|---|---|
 | NI_road_network.ifc | Road section inventory | 6828 | 6828 | 0 |
-| NI_road_network.ifc | Pavement condition and size | 6828 | 6828 | 0 |
+| NI_road_network.ifc | Pavement condition, size and geometry factor | 6828 | 6828 | 0 |
 | NI_road_network.ifc | Maintenance task quantities | 23478 | 23478 | 0 |
 | NI_road_network.ifc | Maintenance task carbon | 23478 | 23478 | 0 |
 | NI_sample_roads.ifc | Road section inventory | 85 | 85 | 0 |
@@ -25,14 +25,14 @@
 
 ### Network model: maintenance tasks per scenario (2025/26-2039/40, representative realisation)
 
-| scenario             |   tasks_ifc |   tasks_plan |   tonnes_ifc |   tonnes_plan |   area_ifc_m2 |   area_plan_m2 |   cost_ifc_gbp_m |   cost_plan_gbp_m |   tonnes_geometry_ifc |   geometry_uplift_pct |   tco2e_geometry_ifc |   tco2e_geometry_step07 |
-|:---------------------|------------:|-------------:|-------------:|--------------:|--------------:|---------------:|-----------------:|------------------:|----------------------:|----------------------:|---------------------:|------------------------:|
-| S1 Stable 143        |        5049 |         5049 |  1.49483e+06 |   1.49483e+06 |   4.60445e+07 |    4.60445e+07 |            544.3 |             544.3 |           1.58395e+06 |                   6   |             128972   |                128972   |
-| S1b Stable 190       |        5411 |         5411 |  1.42189e+06 |   1.42189e+06 |   4.96831e+07 |    4.96831e+07 |            537   |             537   |           1.50187e+06 |                   5.6 |             127311   |                127311   |
-| S2 Historical 115.8  |        3412 |         3412 |  1.6076e+06  |   1.6076e+06  |   2.76461e+07 |    2.76461e+07 |            516.1 |             516.1 |           1.71658e+06 |                   6.8 |             121497   |                121497   |
-| S3 Constrained 87.3  |        2810 |         2810 |  1.20592e+06 |   1.20592e+06 |   2.14307e+07 |    2.14307e+07 |            392.3 |             392.3 |           1.27921e+06 |                   6.1 |              91578.6 |                 91578.6 |
-| S4 Needs-based 115.8 |        3292 |         3292 |  1.59664e+06 |   1.59664e+06 |   2.68788e+07 |    2.68788e+07 |            511.9 |             511.9 |           1.70347e+06 |                   6.7 |             120250   |                120250   |
-| S5 Optimised 115.8   |        3504 |         3504 |  1.57513e+06 |   1.57513e+06 |   2.86547e+07 |    2.86547e+07 |            511.4 |             511.4 |           1.68136e+06 |                   6.7 |             120381   |                120381   |
+| scenario             |   tasks_ifc |   tasks_plan |   tonnes_ifc |   tonnes_plan |   area_ifc_m2 |   area_plan_m2 |   cost_ifc_gbp_m |   cost_plan_gbp_m |   tonnes_geometry_ifc |   tonnes_practice_ifc |   geometry_uplift_pct |   tco2e_geometry_ifc |   tco2e_geometry_step07 |
+|:---------------------|------------:|-------------:|-------------:|--------------:|--------------:|---------------:|-----------------:|------------------:|----------------------:|----------------------:|----------------------:|---------------------:|------------------------:|
+| S1 Stable 143        |        5049 |         5049 |  1.49483e+06 |   1.49483e+06 |   4.60445e+07 |    4.60445e+07 |            544.3 |             544.3 |           1.58395e+06 |           1.51454e+06 |                   6   |             128972   |                128972   |
+| S1b Stable 190       |        5411 |         5411 |  1.42189e+06 |   1.42189e+06 |   4.96831e+07 |    4.96831e+07 |            537   |             537   |           1.50187e+06 |           1.43956e+06 |                   5.6 |             127311   |                127311   |
+| S2 Historical 115.8  |        3412 |         3412 |  1.6076e+06  |   1.6076e+06  |   2.76461e+07 |    2.76461e+07 |            516.1 |             516.1 |           1.71658e+06 |           1.63171e+06 |                   6.8 |             121497   |                121497   |
+| S3 Constrained 87.3  |        2810 |         2810 |  1.20592e+06 |   1.20592e+06 |   2.14307e+07 |    2.14307e+07 |            392.3 |             392.3 |           1.27921e+06 |           1.22209e+06 |                   6.1 |              91578.6 |                 91578.6 |
+| S4 Needs-based 115.8 |        3292 |         3292 |  1.59664e+06 |   1.59664e+06 |   2.68788e+07 |    2.68788e+07 |            511.9 |             511.9 |           1.70347e+06 |           1.62023e+06 |                   6.7 |             120250   |                120250   |
+| S5 Optimised 115.8   |        3504 |         3504 |  1.57513e+06 |   1.57513e+06 |   2.86547e+07 |    2.86547e+07 |            511.4 |             511.4 |           1.68136e+06 |           1.59859e+06 |                   6.7 |             120381   |                120381   |
 
 Largest difference IFC vs plan: tasks 0, tonnes 0.000 t, cost GBP0.00, carbon 0.046 tCO2e.
 

@@ -33,6 +33,11 @@ step "06 ifc";         cd "$P/06_IFC_BIM_Model/scripts"
 uv run -q --with ifcopenshell --with pandas python make_ifc_network.py
 uv run -q --with ifcopenshell $GEO python make_ifc_samples.py
 uv run -q --with ifcopenshell --with pandas python add_carbon_ifc.py
+# needs DfI's scheme records (not in the repository); without them the stored practice_factors.csv is used
+if [ -f "$P/01_Data_Collection/dfi_schemes/dfi_a_road_schemes.csv" ]; then
+  uv run -q --with pandas python ../../05_Civil3D_Sample_Roads/scripts/practice_factor.py
+fi
+uv run -q --with ifcopenshell --with pandas python add_practice_ifc.py
 uv run -q --with ifcopenshell --with ifctester --with pytest --with networkx --with pandas --with tabulate python validate_ifc.py
 uv run -q --with ifcopenshell --with matplotlib python fig_ifc_structure.py
 step "08 comparison";  cd "$P/04_Treatment_Allocation/scripts"
@@ -45,6 +50,7 @@ NIRM_GEOM_K=0.6 NIRM_GEOM_STAT=mean NIRM_OUT="$P/08_Comparison_Results/outputs/g
 cd "$P/08_Comparison_Results/scripts"
 uv run -q $D  python compare.py
 uv run -q $D  python robustness.py --force
+uv run -q $D --with ifcopenshell python practice_results.py --force   # base case: recorded planing practice
 step "figures";        cd "$P/00_Paper_Figures"
 uv run -q $D  python make_workflow.py
 uv run -q $D  python uncertainty_table.py

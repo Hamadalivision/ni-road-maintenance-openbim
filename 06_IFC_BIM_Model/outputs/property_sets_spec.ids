@@ -57,7 +57,7 @@
                 </property>
             </requirements>
         </specification>
-        <specification name="Pavement condition and size" ifcVersion="IFC4X3_ADD2">
+        <specification name="Pavement condition, size and geometry factor" ifcVersion="IFC4X3_ADD2">
             <applicability minOccurs="0" maxOccurs="unbounded">
                 <entity>
                     <name>
@@ -112,6 +112,22 @@
                         <simpleValue>NominalWidth</simpleValue>
                     </baseName>
                 </property>
+                <property dataType="IFCREAL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_GeometryFactor</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>OverlayTonnesFactor</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCREAL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_GeometryFactor</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>OverlayTonnesFactor_RecordedPractice</simpleValue>
+                    </baseName>
+                </property>
             </requirements>
         </specification>
         <specification name="Maintenance task quantities" ifcVersion="IFC4X3_ADD2">
@@ -153,6 +169,14 @@
                     </propertySet>
                     <baseName>
                         <simpleValue>Mass_Geometry</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCMASSMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_TreatmentQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Mass_RecordedPractice</simpleValue>
                     </baseName>
                 </property>
                 <property dataType="IFCMONETARYMEASURE" cardinality="required">

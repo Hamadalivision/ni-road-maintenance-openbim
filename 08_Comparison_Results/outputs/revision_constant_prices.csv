@@ -1,0 +1,9 @@
+,constant,nominal,nominal,nominal,nominal,nominal,nominal,constant 2023/24,constant 2023/24,constant 2023/24,constant 2023/24,constant 2023/24,constant 2023/24,chain,chain
+,budget_2023/24_gbp_m,section_poor_km_simple,extra_poor_km,ci90_lo,ci90_hi,costing_gap_pct,plan_spend_gbp_m_per_yr,section_poor_km_simple,extra_poor_km,ci90_lo,ci90_hi,costing_gap_pct,plan_spend_gbp_m_per_yr,poor_km_nominal,poor_km_constant_2023/24
+scenario,,,,,,,,,,,,,,,
+S1b Stable 190,176.89,1.2,2.58,-0.62,5.78,3.8,35.8,84.6,26.9,21.08,32.71,4.98,51.6,339.51,418.38
+S1 Stable 143,170.02,71.26,23.95,14.89,33.01,4.18,36.29,117.77,32.52,26.7,38.35,4.99,49.26,475.58,438.16
+S2 Historical 115.8,123.81,266.14,48.78,40.98,56.58,5.39,34.41,501.29,32.32,29.04,35.6,4.55,36.33,592.91,613.04
+S4 Needs-based 115.8,123.81,222.78,32.77,19.54,46.0,5.33,34.13,431.47,29.32,26.73,31.92,4.04,36.43,565.48,584.8
+S5 Optimised 115.8,123.81,229.36,37.37,31.59,43.16,5.3,34.09,423.17,22.1,19.71,24.5,3.22,36.45,583.71,603.17
+S3 Constrained 87.3,83.75,634.04,40.68,36.78,44.57,4.77,26.15,924.42,21.42,19.13,23.72,4.65,25.12,764.77,853.3

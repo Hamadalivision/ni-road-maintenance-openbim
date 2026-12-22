@@ -33,3 +33,11 @@ Thumbs.db
 00_REWORK_*.md
 01_Data_Collection/outputs/email_drafts.md
 00_Paper_Figures/numbered/
+
+# --- DfI scheme-by-scheme records (DFI-2026-0877): Crown copyright, not re-published without permission
+01_Data_Collection/dfi_schemes/dfi_a_road_schemes.csv
+
+# --- Navisworks caches and regenerated working copies
+*.nwc
+*.nwf
+08_Comparison_Results/outputs/constant_prices*/pipeline/

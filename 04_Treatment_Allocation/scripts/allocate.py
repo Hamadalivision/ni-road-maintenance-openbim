@@ -353,8 +353,16 @@ if GEOM_K > 0:
     _g = pd.read_csv(ROOT / "05_Civil3D_Sample_Roads" / "outputs" / "geometry_quantities.csv")
     _g = _g[(_g["width_case"] == "mid") & (_g["treatment"] == "structural_overlay_100mm") & (_g["treatment_key"] == "resurf")]
     # NIRM_GEOM_STAT: "median" (central, robust) or "mean" (upper: all 70 samples incl. bridges/junctions)
-    _fac = _g.groupby("type_group")["ratio_tonnes"].agg(os.environ.get("NIRM_GEOM_STAT", "median"))
-    _tg = np.select([typ.str.upper().str.startswith("MOTORWAY").values, typ.str.upper().str.startswith("DUAL").values,
+    # or "practice" (base case of the paper: DfI's recorded planing practice, Step 05 practice_factor.py)
+    _stat = os.environ.get("NIRM_GEOM_STAT", "median")
+    _fac = (pd.read_csv(ROOT / "05_Civil3D_Sample_Roads" / "outputs" / "practice_factors.csv").set_index("type_group")["f_practice"]
+            if _stat == "practice" else _g.groupby("type_group")["ratio_tonnes"].agg(_stat))
+    # NIRM_GEOM_FACTORS: explicit factors "dual=1.11,single=1.19,..." (revision runs: bootstrap bounds, screened mean);
+    # these do not exist in the IFC file, so they are taken as given and the IFC read-back is skipped
+    if os.environ.get("NIRM_GEOM_FACTORS"):
+        _fac = pd.Series({k: float(v) for k, v in (kv.split("=") for kv in os.environ["NIRM_GEOM_FACTORS"].split(","))})
+        os.environ["NIRM_GEOM_SOURCE"] = "csv"
+    _tg =np.select([typ.str.upper().str.startswith("MOTORWAY").values, typ.str.upper().str.startswith("DUAL").values,
                      typ.str.upper().str.startswith(("ROUNDABOUT", "SLIP")).values],
                     ["motorway", "dual", "roundabout_slip"], default="single")
     _f_csv = np.where(treat_poor == "structural_overlay_100mm", pd.Series(_tg).map(_fac).fillna(_fac["single"]).values, 1.0)
@@ -363,7 +371,7 @@ if GEOM_K > 0:
     if os.environ.get("NIRM_GEOM_SOURCE", "ifc") == "ifc":
         import ifcopenshell
         import ifcopenshell.util.element as ifc_el
-        _prop = "OverlayTonnesFactor" if os.environ.get("NIRM_GEOM_STAT", "median") == "median" else "OverlayFactor_Mean"
+        _prop = {"median": "OverlayTonnesFactor", "practice": "OverlayTonnesFactor_RecordedPractice"}.get(_stat, "OverlayFactor_Mean")
         _m = ifcopenshell.open(str(ROOT / "06_IFC_BIM_Model" / "outputs" / "NI_road_network.ifc"))
         _ifc = {}
         for _pav in _m.by_type("IfcPavement"):

@@ -19,7 +19,7 @@ An open, reproducible pipeline for road maintenance planning on the classified r
 | 05 | `05_Civil3D_Sample_Roads` | LiDAR cross-sections, regulating volumes, geometry factor; Civil 3D/Dynamo check |
 | 06 | `06_IFC_BIM_Model` | IFC 4.3 network and sample models, IDS 1.0 specification, validation |
 | 07 | `07_Carbon_Calculation` | Embodied A1-A3 carbon per task; use-phase bound |
-| 08 | `08_Comparison_Results` | Geometry feedback into the budget model; robustness checks; key results |
+| 08 | `08_Comparison_Results` | Geometry feedback into the budget model; base case with DfI's recorded planing practice (`practice_results.md`), no-planing upper case, robustness checks |
 | 10 | `10_Decision_Tool` | **NI Road Budget Explorer**: browser tool for budgets, section plans, maps and IFC 4.3 export |
 | — | `00_Paper_Figures` | Summary figures and tables built from the step outputs |
 
@@ -47,7 +47,8 @@ Opens at http://localhost:8501. See `10_Decision_Tool/README.md`.
 ## Not in the repository
 - Raw inputs (about 1.2 GB) and the LiDAR terrain archives. They are open data; see `data_sources.md`.
 - Civil 3D drawings (`.dwg`, about 220 MB each).
-- The network IFC file (`NI_road_network.ifc`, 80 MB). Regenerate it with `06_IFC_BIM_Model/scripts/make_ifc_network.py` and `add_carbon_ifc.py`. The sample IFC file and the IDS file are included.
+- The unzipped network IFC file (94 MB). It is included as `06_IFC_BIM_Model/outputs/NI_road_network.ifc.zip`; unzip it there before running the checks. The sample IFC file and the IDS file are included.
+- DfI's scheme-by-scheme A-road resurfacing records (request DFI-2026-0877). They are Crown copyright and need permission to re-publish. The area shares and factors derived from them are included (`01_Data_Collection/dfi_schemes/dfi_planing_practice.csv`, `05_Civil3D_Sample_Roads/outputs/practice_factors.csv`), and `run_all.sh` uses the stored factors when the records are absent.
 
 ## Data licences
-NISRA, DfI and Open Data NI data are under the Open Government Licence v3. OpenStreetMap data is © OpenStreetMap contributors (ODbL).
+NISRA, DfI open data and Open Data NI data are under the Open Government Licence v3. The DfI records supplied under request DFI-2026-0877 are not covered by it. OpenStreetMap data is © OpenStreetMap contributors (ODbL).

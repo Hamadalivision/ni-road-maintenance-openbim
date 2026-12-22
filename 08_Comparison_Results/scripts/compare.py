@@ -15,6 +15,8 @@ Run: uv run --with pandas --with numpy --with matplotlib --with tabulate python 
 """
 from pathlib import Path
 import numpy as np
+from scipy import stats
+T90 = stats.t.ppf(0.95, 49)  # review v2: Student t with n - 1 = 49 df instead of z = 1.645
 import pandas as pd
 import matplotlib
 
@@ -103,8 +105,8 @@ _g = pd.read_csv(O / "geometry_k1" / "realisations.csv")
 _m = _s.merge(_g, on=["scenario", "realisation"], suffixes=("_s", "_g"))
 _m["d"] = _m["poor_km_2039_40_g"] - _m["poor_km_2039_40_s"]
 _pd = _m.groupby("scenario")["d"].agg(["mean", "std", "size"])
-cmp["paired_ci90_lo_K1"] = _pd["mean"] - 1.645 * _pd["std"] / np.sqrt(_pd["size"])
-cmp["paired_ci90_hi_K1"] = _pd["mean"] + 1.645 * _pd["std"] / np.sqrt(_pd["size"])
+cmp["paired_ci90_lo_K1"] = _pd["mean"] - T90 * _pd["std"] / np.sqrt(_pd["size"])
+cmp["paired_ci90_hi_K1"] = _pd["mean"] + T90 * _pd["std"] / np.sqrt(_pd["size"])
 # costing gap in money: share of the simple plan's 15-year spend, per year
 _pc = plan0.groupby("scenario")["cost_gbp"].sum() / 15 / 1e6
 cmp["plan_spend_gbp_m_per_yr"] = _pc
