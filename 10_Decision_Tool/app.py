@@ -43,7 +43,8 @@ TREAT_LABEL = {"surface_dressing": "Surface dressing", "resurfacing_40mm": "Resu
 TREAT_COLOR = {"surface_dressing": [46, 139, 87], "resurfacing_40mm": [230, 145, 30],
                "structural_overlay_100mm": [200, 40, 40]}
 CASES, CASE_COLORS = ["Simple quantities", "Real geometry"], ["#4c9be8", "#e8604c"]
-PLAN_DIRS = {"Simple (length × width × depth)": D04, "LiDAR geometry": D08 / "geometry_k1"}
+SIMPLE, PRACTICE, NO_PLANING = "Simple (length × width × depth)", "Recorded planing practice", "No planing (upper case)"
+PLAN_DIRS = {SIMPLE: D04, PRACTICE: D08 / "practice" / "practice_k1", NO_PLANING: D08 / "geometry_k1"}
 
 st.set_page_config(page_title="NI Road Budget Explorer", page_icon="🛣️", layout="wide")
 
@@ -119,9 +120,21 @@ def geometry_factors():
 
 
 @st.cache_data
+def case_factors(kind):
+    """Overlay factor by road type for a quantity case: medians without planing, or weighted by DfI's recorded practice."""
+    if kind == PRACTICE:
+        return pd.read_csv(D05 / "practice_factors.csv").set_index("type_group")["f_practice"].to_dict()
+    return geometry_factors()[1]
+
+
+@st.cache_data
 def plan(kind):
     from pyproj import Transformer
     p = pd.read_csv(PLAN_DIRS[kind] / "treatment_plan.csv")
+    if "easting" not in p:                               # robustness runs store no section attributes: look them up
+        att = sections()
+        full = pd.read_csv(D04 / "treatment_plan.csv", nrows=1).columns
+        p = p.join(att[[c for c in full if c in att.columns and c not in p.columns]], on="SECTION_CODE")
     ok = p["easting"].notna()
     lon, lat = Transformer.from_crs(29902, 4326, always_xy=True).transform(p.loc[ok, "easting"].values,
                                                                           p.loc[ok, "northing"].values)
@@ -164,10 +177,11 @@ with tab1:
                                 "£143m NIAO requirement, £190m DfI strategy (2026).")
         real = st.toggle("Use real road geometry (LiDAR quantities)", value=True,
                          help="Overlays on real roads need more asphalt than length × width × depth, so the same "
-                              "money buys less treatment.")
-        gap = st.slider("Costing gap of simple quantities (%)", 0.0, 10.0, 5.4, 0.1, disabled=not real,
+                              "money buys less treatment. How much more depends on how often the old surface is planed.")
+        gap = st.slider("Costing gap of simple quantities (%)", 0.0, 10.0, 1.2, 0.1, disabled=not real,
                         help="Share by which plans priced with simple quantities are under-costed. "
-                             "Central values from this study: 3.8–5.4% by scenario (range 2.3–7.8%).")
+                             "Values from this study: 0.8–1.2% by scenario at DfI's recorded planing practice, "
+                             "3.8–5.4% if nothing is planed.")
         st.markdown(f"**Classified A, B, C roads:** {km.sum():,.0f} km (A {km[0]:,.0f}, B {km[1]:,.0f}, C {km[2]:,.0f})")
         need = hold_budget(gap if real else 0.0)
         st.info(f"Budget needed to keep Poor road at today's level by 2039/40: **about £{need:,.0f}m per year**"
@@ -215,21 +229,22 @@ with tab1:
 # ---------------------------------------------------------------- tab 2
 with tab2:
     sec = sections()
-    _, fac = geometry_factors()
     c1, c2, c3 = st.columns([1.4, 1.4, 1])
     kind = c1.radio("Quantities", list(PLAN_DIRS), horizontal=True, index=1)
     geo_plan = plan(kind)
+    fac = case_factors(kind)
+    geo_kind = kind if kind != SIMPLE else PRACTICE      # case compared with simple quantities
     scen = c2.selectbox("Budget scenario", sorted(geo_plan["scenario"].unique()), index=2)
     year = c3.selectbox("Year", ["All years"] + YEARS, index=1)
 
-    s_simple = summary(list(PLAN_DIRS)[0]).query("scenario == @scen").assign(case="Simple quantities")
-    s_geo = summary(list(PLAN_DIRS)[1]).query("scenario == @scen").assign(case="Real geometry")
+    s_simple = summary(SIMPLE).query("scenario == @scen").assign(case="Simple quantities")
+    s_geo = summary(geo_kind).query("scenario == @scen").assign(case="Real geometry")
     both = pd.concat([s_simple, s_geo])
     k1, k2, k3, k4 = st.columns(4)
     end_s = s_simple.iloc[-1]["poor_km_classified_mean"]
     end_g = s_geo.iloc[-1]["poor_km_classified_mean"]
     k1.metric("Poor km 2039/40, simple", f"{end_s:,.0f}")
-    k2.metric("Poor km 2039/40, LiDAR geometry", f"{end_g:,.0f}", f"{end_g - end_s:+,.0f} km", delta_color="inverse")
+    k2.metric(f"Poor km 2039/40, {geo_kind[0].lower() + geo_kind[1:]}", f"{end_g:,.0f}", f"{end_g - end_s:+,.0f} km", delta_color="inverse")
     k3.metric("Treatment spend per year", f"£{s_geo['cost_mean'].mean() / 1e6:,.1f}m")
     k4.metric("Length treated per year", f"{s_geo['km_treated_mean'].mean():,.0f} km")
     st.altair_chart(band_chart(both, "year", "poor_km_classified_mean", "poor_km_p05", "poor_km_p95", "case",
@@ -252,7 +267,7 @@ with tab2:
         p = p[p["treatment"].isin(treats)]
 
     from ifc_export import task_carbon
-    geo_run = kind == "LiDAR geometry"
+    geo_run = kind != SIMPLE
     tg = sec["type_group"].reindex(p["SECTION_CODE"]).values
     fct = np.where(p["treatment"].values == "structural_overlay_100mm", pd.Series(tg).map(fac).fillna(1.0).values, 1.0)
     t_simple = p["asphalt_tonnes"].values / (fct if geo_run else 1.0)
@@ -293,7 +308,7 @@ with tab2:
     elif len(p) and d2.button("Build IFC 4.3 file"):
         from ifc_export import build_ifc
         with st.spinner("Building IFC 4.3 …"):
-            data = build_ifc(p, sec, fac, f"{scen}, {year}", geometry_plan=(kind == "LiDAR geometry"))
+            data = build_ifc(p, sec, fac, f"{scen}, {year}", geometry_plan=geo_run)
         d2.download_button("⬇️ Download IFC 4.3", data, file_name=f"plan_{scen.split()[0]}_{year.replace('/', '-')}.ifc",
                            mime="application/x-step")
 
@@ -302,7 +317,9 @@ with tab3:
     g, fac = geometry_factors()
     st.subheader("How much more asphalt do real roads need?")
     st.markdown("A 100 mm overlay was computed on LiDAR cross-sections of **70 sample roads** (camber, superelevation "
-                "and unevenness, with the design standards) and compared with **length × width × depth**.")
+                "and unevenness, with the design standards) and compared with **length × width × depth**. The chart shows "
+                "overlays laid without planing; at DfI's recorded practice, where 70% of the A-road resurfacing area is "
+                "planed to full depth, the average excess is much smaller.")
     c1, c2 = st.columns([1.4, 1])
     with c1:
         pts = g.rename(columns={"type_group": "road type", "ratio_tonnes": "geometry / simple"})
@@ -312,18 +329,19 @@ with tab3:
         st.altair_chart((ch + rule).properties(height=320, title="Overlay tonnes, geometry ÷ simple"),
                         use_container_width=True)
     with c2:
-        st.dataframe(pd.DataFrame({"Road type": list(fac), "Median factor": [round(v, 3) for v in fac.values()],
+        st.dataframe(pd.DataFrame({"Road type": list(fac), "Factor, no planing": [round(v, 3) for v in fac.values()],
+                                   "Factor, recorded practice": [round(case_factors(PRACTICE)[k], 3) for k in fac],
                                    "Samples": [int((g["type_group"] == k).sum()) for k in fac]}),
                      hide_index=True, use_container_width=True)
         st.metric("All samples, median", f"{g['ratio_tonnes'].median():.2f}", "Civil 3D check: r = 0.9999",
                   delta_color="off")
-    st.subheader("Effect on budget plans (section model)")
+    st.subheader("Effect on budget plans without planing (section model, upper case)")
     er = pd.read_csv(D08 / "geometry_effect_range.csv").rename(columns={
         "Unnamed: 0": "Scenario", "costing_gap_pct": "Costing gap %", "extra_poor_km_2039_40": "Extra Poor km 2039/40",
         "extra_poor_pct": "Extra Poor %", "overlay_area_change_pct": "Overlay area per year %"})
     er = er.rename(columns={er.columns[0]: "Scenario"})
     st.dataframe(er, hide_index=True, use_container_width=True)
-    st.subheader("Embodied carbon (A1–A3, 15 years)")
+    st.subheader("Embodied carbon without planing (A1–A3, 15 years, upper case)")
     cb = pd.read_csv(D07 / "carbon_by_scenario.csv")
     cb = pd.DataFrame({"Scenario": cb["scenario"], "Treatments": cb["treatments"],
                        "ktCO2e, simple": (cb["tco2e_simple_mid"] / 1e3).round(1),
@@ -337,13 +355,14 @@ with tab4:
 ### What this tool does
 - **Budget explorer** runs the network condition model live for any yearly budget, with uncertainty.
 - **Section plans** shows which road sections get which treatment and when, under six budget scenarios, with simple
-  or LiDAR-based quantities, and exports the selection as CSV or as an **IFC 4.3** file (IfcRoad, IfcRoadPart,
+  quantities, at DfI's recorded planing practice or without planing, and exports the selection as CSV or as an **IFC 4.3** file (IfcRoad, IfcRoadPart,
   IfcPavement, IfcWorkSchedule and IfcTask with quantities and cost).
 - **LiDAR geometry** shows how much real road geometry adds to overlay quantities, cost and carbon.
 
 ### Data
 NISRA road condition and length statistics, DfI expenditure and section inventory, Open Data NI LiDAR and
-OpenStreetMap; all open data (Open Government Licence v3; OSM under ODbL). The full method is in the step folders of
+OpenStreetMap, all open data (Open Government Licence v3; OSM under ODbL), and planing shares worked out from
+records that DfI released on request (DFI-2026-0877). The full method is in the step folders of
 this repository.
 
 ### Limitations

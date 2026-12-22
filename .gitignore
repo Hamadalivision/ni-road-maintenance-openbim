@@ -39,5 +39,6 @@ Thumbs.db
 
 # --- Navisworks caches and regenerated working copies
 *.nwc
+*.nwd
 *.nwf
 08_Comparison_Results/outputs/constant_prices*/pipeline/
