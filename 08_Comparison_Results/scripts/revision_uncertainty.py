@@ -21,6 +21,7 @@ from scipy import stats
 T90 = stats.t.ppf(0.95, 49)  # review v2: Student t with n - 1 = 49 df instead of z = 1.645
 import pandas as pd
 
+import gap50
 ROOT = Path(__file__).resolve().parents[2]
 O = ROOT / "08_Comparison_Results" / "outputs"
 R = O / "revision"
@@ -43,12 +44,8 @@ def tg(t):
 
 
 # ------------------------------------------------------------ 1. bootstrap of the costing gap
-plan = pd.read_csv(O / "simple" / "treatment_plan.csv")
-isov = plan["treatment"] == "structural_overlay_100mm"
-ptype = plan["SECTION_TYPE_NAME"].map(tg)
-tot = plan.groupby("scenario")["cost_gbp"].sum()
+ovc, tot = gap50.plan_costs(O / "simple")      # mean of the 50 realisations
 # overlay cost of each scenario by road type: the gap is linear in (f - 1)
-ovc = plan[isov].groupby([plan["scenario"], ptype])["cost_gbp"].sum().unstack(fill_value=0.0).reindex(columns=TYPES, fill_value=0.0)
 
 rng = np.random.default_rng(20261203)
 vals = {t: ov.loc[ov["type_group"] == t, "ratio_tonnes"].values for t in TYPES}

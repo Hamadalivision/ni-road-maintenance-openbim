@@ -15,7 +15,7 @@ Model
     (Good->Average) and d2 (Average->Poor), drawn per realisation from the Step 02 posterior.
   - Spend in year t-1 funds treatments in year t (Step 02 timing).
   - Treatment budget = SM total x capital share x classified share x A/B/C area share. The classified
-    share (0.38) is fixed from the DfI council reports; three behavioural parameters are fitted on history.
+    share (0.38) is an assumption informed by scheme counts in three DfI council reports (tested 0.30-0.45); three behavioural parameters are fitted on history.
 
 Calibration and back-test (2019/20 -> 2024/25)
   - Start: section states in 2019/20, assigned within council x class cells to match NISRA
@@ -23,7 +23,7 @@ Calibration and back-test (2019/20 -> 2024/25)
   - Run 2020/21-2024/25 with the actual spend 2019/20-2023/24.
   - Fit deterioration multiplier, preventive share and targeting efficiency to observed national
     Poor % and Good % by class (A, B, C).
-  - Validate on what was not fitted: Good %, and Poor % in the 33 council x class cells in 2024/25.
+  - Check against what was not fitted: Poor % in the 33 council x class cells in 2024/25. National Good % is part of the fit.
 
 Projection (2025/26 -> 2039/40)
   - Start: 2024/25 section states from Step 03. Six budget scenarios as in Step 02.
@@ -104,6 +104,10 @@ treat_avg = np.where(wide, "resurfacing_40mm", "surface_dressing")
 treat_poor = np.where(np.isin(cls, ["A", "M"]), "structural_overlay_100mm", "resurfacing_40mm")
 if os.environ.get("NIRM_OV_COST"):   # sensitivity: overlay unit cost (GBP/m2), calibrated parameters kept
     tm.loc["structural_overlay_100mm", "cost_gbp_m2"] = float(os.environ["NIRM_OV_COST"])
+OV_TYPES = ["dual", "motorway", "roundabout_slip", "single"]
+ov_type = np.select([typ.str.upper().str.startswith("MOTORWAY").values, typ.str.upper().str.startswith("DUAL").values,
+                     typ.str.upper().str.startswith(("ROUNDABOUT", "SLIP")).values], ["motorway", "dual", "roundabout_slip"], default="single")
+OV_RATE = float(tm.loc["structural_overlay_100mm", "cost_gbp_m2"])
 cost_avg = area * tm.loc[treat_avg, "cost_gbp_m2"].values
 cost_poor = area * tm.loc[treat_poor, "cost_gbp_m2"].values
 depth_avg = tm.loc[treat_avg, "depth_mm"].values / 1000
@@ -161,7 +165,8 @@ def simulate(init, driver, cshare, alloc="proportional", score=score_full, alpha
     T = len(driver)
     tb = np.asarray(driver) * 1e6 * CAP_SHARE * cshare * ABC_AREA_SHARE
     states = np.zeros((n_real, T, n), dtype=np.int8)
-    q = {k: np.zeros((n_real, T)) for k in ["cost", "km_treated", "area_sd", "area_inlay40", "area_overlay100", "tonnes"]}
+    q = {k: np.zeros((n_real, T)) for k in ["cost", "km_treated", "area_sd", "area_inlay40", "area_overlay100", "tonnes"]
+         + [f"overlay_gbp_{g}" for g in OV_TYPES]}         # overlay cost at the simple unit rate, by road type
     plan = []
     for r in range(n_real):
         s = init[r].copy()
@@ -220,6 +225,9 @@ def simulate(init, driver, cshare, alloc="proportional", score=score_full, alpha
             q["area_sd"][r, t] = area[pv & (treat_avg == "surface_dressing")].sum()
             q["area_inlay40"][r, t] = area[(pv & (treat_avg == "resurfacing_40mm")) | (rs & (treat_poor == "resurfacing_40mm"))].sum()
             q["area_overlay100"][r, t] = area[rs & (treat_poor == "structural_overlay_100mm")].sum()
+            _ov = rs & (treat_poor == "structural_overlay_100mm")
+            for g in OV_TYPES:
+                q[f"overlay_gbp_{g}"][r, t] = area[_ov & (ov_type == g)].sum() * OV_RATE
             q["tonnes"][r, t] = DENSITY * ((area[rs] * depth_poor[rs]).sum() + (area[pv] * depth_avg[pv]).sum())
             if record_years is not None and r == REP:
                 for i in np.where(treated)[0]:
@@ -274,9 +282,9 @@ hist_driver = [SM[y] for y in HIST[:-1]]                                # 2019/2
 
 # ---------------------------------------------------- calibrate on history
 FIT = [0, 1, 2]   # A, B, C
-# Budget share for classified roads is FIXED FROM EVIDENCE: in the parsed DfI council
-# reports (2022/23-2023/24) A, B, C roads make up 38-39% of listed resurfacing schemes
-# (which dominate spend) and 26-32% of surface dressing schemes. Central 0.38, tested 0.30-0.45.
+# Budget share for classified roads is an ASSUMPTION informed by scheme counts: in the three Northern Division council
+# reports parsed (2022/23-2023/24) A, B, C roads make up 38-39% of listed resurfacing schemes and 26-32% of surface
+# dressing schemes. These are counts of roads, not spend. Central 0.38, tested 0.30-0.45.
 CS = 0.38
 # Three behavioural parameters are fitted:
 #   mult  = gross deterioration multiplier on Step 02 rates
@@ -366,7 +374,7 @@ if GEOM_K > 0:
                      typ.str.upper().str.startswith(("ROUNDABOUT", "SLIP")).values],
                     ["motorway", "dual", "roundabout_slip"], default="single")
     _f_csv = np.where(treat_poor == "structural_overlay_100mm", pd.Series(_tg).map(_fac).fillna(_fac["single"]).values, 1.0)
-    # Closed loop: by default the factors are read back from the IFC 4.3 network file (Step 06, property set
+    # One-pass exchange: by default the factors are read back from the IFC 4.3 network file (Step 06, property set
     # NIRM_GeometryFactor on each section's IfcPavement) and checked against the Step 05 values they were written from.
     if os.environ.get("NIRM_GEOM_SOURCE", "ifc") == "ifc":
         import ifcopenshell
@@ -396,6 +404,8 @@ if GEOM_K > 0:
 SCEN = {"S1 Stable 143": (143.0, "proportional"), "S1b Stable 190": (190.0, "proportional"),
         "S2 Historical 115.8": (B_HIST, "proportional"), "S3 Constrained 87.3": (S3_BUDGET, "proportional"),
         "S4 Needs-based 115.8": (B_HIST, "needs_based"), "S5 Optimised 115.8": (B_HIST, "fixed_opt")}
+if os.environ.get("NIRM_SCEN"):        # run only the scenarios whose name starts with this text (uncertainty runs)
+    SCEN = {k: v for k, v in SCEN.items() if k.startswith(os.environ["NIRM_SCEN"])}
 summ, cond_rows, plan_rows, real_rows = [], [], [], []
 for name, (b, alloc) in SCEN.items():
     driver = np.r_[SM["2024/25"], np.full(H - 1, b)]
@@ -479,7 +489,7 @@ start_poor = ((real_2425 == 2) * km).sum(axis=1).mean()
 md = ["# Step 04: budget-constrained treatment allocation (Day 5)", "",
       "## 1. Calibration on history (2019/20 -> 2024/25)", "",
       f"- Capital share of SM: {CAP_SHARE:.3f} (2019/20-2024/25 mean).",
-      f"- **Classified-road share of SM capital: {CS:.2f}, fixed from DfI council reports** (A/B/C = 38-39% of listed "
+      f"- **Classified-road share of SM capital: {CS:.2f}, assumed, from scheme counts in three DfI council reports** (A/B/C = 38-39% of listed "
       f"resurfacing schemes, 26-32% of surface dressing schemes, 2022/23-2023/24). Paved-area guess: {area_share_classified:.2f}. "
       f"Treatment budget for classified roads at £115.8m: £{B_HIST * CAP_SHARE * CS:.1f}m/yr.",
       f"- **Fitted behaviour:** gross deterioration multiplier {MULT:.2f} on Step 02 rates (which are net of assumed treatment), "
@@ -498,7 +508,7 @@ md = ["# Step 04: budget-constrained treatment allocation (Day 5)", "",
       "## 2. Back-test at the calibrated share", "",
       bt.round(2).to_markdown(index=False), "",
       f"- National Poor MAD (A, B, C): {(bt[bt.road_class != 'M']['poor_sim'] - bt[bt.road_class != 'M']['poor_obs']).abs().mean():.2f} pp. "
-      f"Good MAD (not fitted): {(bt[bt.road_class != 'M']['good_sim'] - bt[bt.road_class != 'M']['good_obs']).abs().mean():.2f} pp.",
+      f"Good MAD (also fitted): {(bt[bt.road_class != 'M']['good_sim'] - bt[bt.road_class != 'M']['good_obs']).abs().mean():.2f} pp.",
       f"- **Council x class cells in 2024/25 (33 cells, not fitted):** Poor MAD {mad_cells:.2f} pp vs {mad_cells_naive:.2f} pp "
       f"if each cell had stayed at its 2019/20 value. Correlation simulated vs observed: {r_cells:.2f}.", "",
       "## 3. Projections 2025/26-2039/40 (50 realisations, posterior deterioration draws)", "",

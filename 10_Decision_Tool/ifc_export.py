@@ -96,7 +96,7 @@ def build_ifc(plan: pd.DataFrame, sec: pd.DataFrame, factors: dict, title: str, 
             pset(rp, "NIRM_SectionInventory", [("SectionCode", code, "label"), ("SectionType", s["SECTION_TYPE_NAME"], "label"),
                                                ("RoadClass", s["CLASS"], "label"), ("CouncilArea", s["lgd"], "label")])
             pav = A.root.create_entity(f, ifc_class="IfcPavement", name=f"{code} surfacing", predefined_type="FLEXIBLE")
-            pav.ObjectPlacement = placement(rp.ObjectPlacement, e, n)
+            pav.ObjectPlacement = placement(rp.ObjectPlacement, E0, N0)      # zero offset: same point as its road part
             A.spatial.assign_container(f, relating_structure=rp, products=[pav])
             L, W = s["length_km"] * 1000, s["width_mid"]
             ps = A.pset.add_pset(f, product=pav, name="Pset_PavementCommon")
@@ -109,8 +109,8 @@ def build_ifc(plan: pd.DataFrame, sec: pd.DataFrame, factors: dict, title: str, 
             pset(pav, "NIRM_ConditionModel", [("P_Good", s["p_good"], "ratio"), ("P_Average", s["p_average"], "ratio"),
                                              ("P_Poor", s["p_poor"], "ratio"), ("Year", "2024/25", "label")])
             pset(pav, "NIRM_GeometryFactor", [
-                ("OverlayTonnesFactor", F_NONE[s["type_group"]], "real"),
-                ("OverlayTonnesFactor_RecordedPractice", F_PRACTICE[s["type_group"]], "real")])
+                ("OverlayTonnesFactor", F_NONE[s["type_group"]] if s["CLASS"] in ("A", "M") else 1.0, "real"),
+                ("OverlayTonnesFactor_RecordedPractice", F_PRACTICE[s["type_group"]] if s["CLASS"] in ("A", "M") else 1.0, "real")])
             pav_of[code] = (pav, s["type_group"])
         A.aggregate.assign_object(f, relating_object=r, products=parts)
     A.aggregate.assign_object(f, relating_object=site, products=list(roads.values()))
@@ -143,6 +143,7 @@ def build_ifc(plan: pd.DataFrame, sec: pd.DataFrame, factors: dict, title: str, 
             c_s, c_g = task_carbon(trt, t["area_m2"], m_simple / 1000, f_none)
             pset(task, "NIRM_CarbonA1A3", [
                 ("Carbon_Simple_kgCO2e", c_s, "real"), ("Carbon_Geometry_kgCO2e", c_g, "real"),
+                ("Carbon_RecordedPractice_kgCO2e", c_s + (f_prac - 1) * m_simple / 1000 * BIND, "real"),
                 ("RegulatingMass", (f_none - 1) * m_simple, "mass"), ("LifeCycleStage", "A1-A3", "label"),
                 ("Source", "MPA sector reference EPDs 24MPA12 (2024); surface dressing NELC (2026)", "label")])
 

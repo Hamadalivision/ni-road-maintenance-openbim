@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / "05_Civil3D_Sample_Road
 PART, BAL, NONE = "factor | milling up to 40 mm", "factor | cut = fill (balanced)", "ratio_tonnes_published"
 def shares(period="all"):
     d = pd.read_csv(ROOT / "01_Data_Collection" / "dfi_schemes" / "dfi_a_road_schemes.csv")
-    d = d[d["practice"] != "not reported"]
+    d = d[(d["practice"] != "not reported") & (d["scope"] == "in scope")]
     if period == "recent": d = d[d["fy"] >= "2021/22"]
     s = d.groupby("practice")["area_1000m2"].sum() / d["area_1000m2"].sum()
     return s["no planing"], s["partly planed"], s["planed to full laid depth"]

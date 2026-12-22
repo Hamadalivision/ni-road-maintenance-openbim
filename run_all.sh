@@ -25,6 +25,8 @@ uv run -q $D  python allocate.py
 step "05 geometry";    cd "$P/05_Civil3D_Sample_Roads/scripts"
 uv run -q $GEO python geometry.py
 uv run -q $GEO python robustness.py
+uv run -q $GEO python milling_noise_sensitivity.py
+uv run -q $GEO python geometry_checks.py          # null roads, known volumes, tilts, smoothing, cover
 uv run -q $GEO python day7_figures.py
 uv run -q $GEO python representativeness.py
 step "07 carbon";      cd "$P/07_Carbon_Calculation/scripts"
@@ -39,6 +41,7 @@ if [ -f "$P/01_Data_Collection/dfi_schemes/dfi_a_road_schemes.csv" ]; then
 fi
 uv run -q --with ifcopenshell --with pandas python add_practice_ifc.py
 uv run -q --with ifcopenshell --with ifctester --with pytest --with networkx --with pandas --with tabulate python validate_ifc.py
+uv run -q --with ifcopenshell --with ifctester --with pytest --with networkx --with pandas --with tabulate python fault_tests.py
 uv run -q --with ifcopenshell --with matplotlib python fig_ifc_structure.py
 step "08 comparison";  cd "$P/04_Treatment_Allocation/scripts"
 A="uv run -q $D --with ifcopenshell python allocate.py"
@@ -51,6 +54,8 @@ cd "$P/08_Comparison_Results/scripts"
 uv run -q $D  python compare.py
 uv run -q $D  python robustness.py --force
 uv run -q $D --with ifcopenshell python practice_results.py --force   # base case: recorded planing practice
+uv run -q $D --with ifcopenshell python gap50.py
+uv run -q $D --with ifcopenshell python joint_uncertainty.py
 step "figures";        cd "$P/00_Paper_Figures"
 uv run -q $D  python make_workflow.py
 uv run -q $D  python uncertainty_table.py

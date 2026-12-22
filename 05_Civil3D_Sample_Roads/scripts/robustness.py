@@ -6,7 +6,8 @@ the verge, the fitted shape would show false cross-fall error and inflate regula
 Test on the overlay samples (A and M):
   - shift the centreline sideways by -1.5 m and +1.5 m
   - analyse a narrower central strip (60% of the mid width)
-Regulating is reported in mm of average extra thickness (m3 per m / width), so the strips can be compared.
+Regulating is reported net of each case's own null-road floor, in mm of average extra thickness (m3 per m / width),
+so the strips can be compared.
 If verges drove the result, the shifted and narrow cases would differ strongly from the base.
 """
 from pathlib import Path
@@ -42,9 +43,9 @@ for _, r in s[s["CLASS"].isin(["A", "M"])].iterrows():
             if line.geom_type != "LineString" or line.length < 50:
                 continue
             w = r["width_mid"] * wfac
-            res = G.run_one(line, w, crowned, ds, arr, type_group=r["type_group"])
+            res = G.run_one(line, w, crowned, ds, arr, type_group=r["type_group"], seed=int(sid[1:]))
             rows.append({"sample_id": sid, "type_group": r["type_group"], "case": case,
-                         "regulating_mm": 1000 * res["regulating_m3_per_m"] / w,
+                         "regulating_mm": 1000 * max(0.0, res["regulating_m3_per_m"] - res["floor_m3_per_m"]) / w,
                          "crossfall_median_pct": res["crossfall_median_pct"], "resid_rms_cm": 100 * res["resid_rms_m"]})
 d = pd.DataFrame(rows)
 d.to_csv(OUT / "robustness_centreline.csv", index=False)
@@ -52,7 +53,7 @@ piv = d.pivot_table(index="sample_id", columns="case", values="regulating_mm")
 summ = d.groupby("case")[["regulating_mm", "crossfall_median_pct", "resid_rms_cm"]].median()
 rel = (piv.drop(columns="base").div(piv["base"], axis=0)).median()
 md = ["# Robustness of regulating to centreline position (overlay samples, A and M)", "",
-      "Regulating as average extra thickness (mm). Base = OSM centreline, mid width.", "",
+      "Regulating as average extra thickness (mm), net of the null-road floor. Base = OSM centreline, mid width.", "",
       summ.round(2).to_markdown(), "",
       "Median ratio to base, per sample:", "", rel.round(2).to_frame("ratio_to_base").to_markdown(), "",
       piv.round(1).to_markdown()]

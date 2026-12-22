@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+import gap50
 ROOT = Path(__file__).resolve().parents[2]
 O = ROOT / "08_Comparison_Results" / "outputs"
 R = O / "revision"
@@ -55,8 +56,7 @@ for name, f in FAC.items():
     m = s.merge(g, on=["scenario", "realisation"], suffixes=("_s", "_g"))
     m["d"] = m["poor_km_2039_40_g"] - m["poor_km_2039_40_s"]
     st = m.groupby("scenario")["d"].agg(["mean", "std", "size"])
-    fac = plan["SECTION_TYPE_NAME"].map(tg).map(f).fillna(f["single"])
-    gap = (plan["cost_gbp"] * (fac - 1)).where(isov, 0).groupby(plan["scenario"]).sum() / plan.groupby("scenario")["cost_gbp"].sum() * 100
+    gap = gap50.gap(O / "simple", f)
     for sc in st.index:
         rows.append({"factor_set": name, **{f"f_{k}": round(v, 3) for k, v in f.items()}, "scenario": sc,
                      "costing_gap_pct": gap[sc], "extra_poor_km": st.loc[sc, "mean"],

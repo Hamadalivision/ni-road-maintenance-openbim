@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
     <info>
-        <title>NI road maintenance: information requirements</title>
-        <description>Required properties for road sections, pavements, maintenance tasks and courses</description>
+        <title>NI road maintenance: network model</title>
+        <description>Required properties, value ranges and allowed values</description>
         <author>research@example.org</author>
     </info>
     <specifications>
         <specification name="Road section inventory" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
+            <applicability minOccurs="1" maxOccurs="unbounded">
                 <entity>
                     <name>
                         <simpleValue>IFCROADPART</simpleValue>
@@ -28,14 +28,6 @@
                         <simpleValue>NIRM_SectionInventory</simpleValue>
                     </propertySet>
                     <baseName>
-                        <simpleValue>RoadClass</simpleValue>
-                    </baseName>
-                </property>
-                <property dataType="IFCLABEL" cardinality="required">
-                    <propertySet>
-                        <simpleValue>NIRM_SectionInventory</simpleValue>
-                    </propertySet>
-                    <baseName>
                         <simpleValue>CouncilArea</simpleValue>
                     </baseName>
                 </property>
@@ -47,6 +39,22 @@
                         <simpleValue>SectionType</simpleValue>
                     </baseName>
                 </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_SectionInventory</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>RoadClass</simpleValue>
+                    </baseName>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="A" />
+                            <xs:enumeration value="B" />
+                            <xs:enumeration value="C" />
+                            <xs:enumeration value="M" />
+                        </xs:restriction>
+                    </value>
+                </property>
                 <property cardinality="required">
                     <propertySet>
                         <simpleValue>Pset_RoadDesignCriteriaCommon</simpleValue>
@@ -54,11 +62,17 @@
                     <baseName>
                         <simpleValue>Crossfall</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                            <xs:maxInclusive value="0.1" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
             </requirements>
         </specification>
         <specification name="Pavement condition, size and geometry factor" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
+            <applicability minOccurs="1" maxOccurs="unbounded">
                 <entity>
                     <name>
                         <simpleValue>IFCPAVEMENT</simpleValue>
@@ -67,17 +81,6 @@
                         <simpleValue>FLEXIBLE</simpleValue>
                     </predefinedType>
                 </entity>
-                <property>
-                    <propertySet>
-                        <simpleValue>Pset_PavementCommon</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Status</simpleValue>
-                    </baseName>
-                    <value>
-                        <simpleValue>EXISTING</simpleValue>
-                    </value>
-                </property>
             </applicability>
             <requirements>
                 <property cardinality="required">
@@ -87,6 +90,14 @@
                     <baseName>
                         <simpleValue>AssessmentCondition</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="Good" />
+                            <xs:enumeration value="Average" />
+                            <xs:enumeration value="Poor" />
+                            <xs:enumeration value="not modelled" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property cardinality="required">
                     <propertySet>
@@ -103,6 +114,11 @@
                     <baseName>
                         <simpleValue>NetArea</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property cardinality="required">
                     <propertySet>
@@ -111,6 +127,12 @@
                     <baseName>
                         <simpleValue>NominalWidth</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="2.0" fixed="false" />
+                            <xs:maxInclusive value="40.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCREAL" cardinality="required">
                     <propertySet>
@@ -119,6 +141,12 @@
                     <baseName>
                         <simpleValue>OverlayTonnesFactor</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="1.0" fixed="false" />
+                            <xs:maxInclusive value="2.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCREAL" cardinality="required">
                     <propertySet>
@@ -127,11 +155,17 @@
                     <baseName>
                         <simpleValue>OverlayTonnesFactor_RecordedPractice</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="1.0" fixed="false" />
+                            <xs:maxInclusive value="2.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
             </requirements>
         </specification>
         <specification name="Maintenance task quantities" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
+            <applicability minOccurs="1" maxOccurs="unbounded">
                 <entity>
                     <name>
                         <simpleValue>IFCTASK</simpleValue>
@@ -146,6 +180,13 @@
                     <baseName>
                         <simpleValue>Treatment</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="surface_dressing" />
+                            <xs:enumeration value="resurfacing_40mm" />
+                            <xs:enumeration value="structural_overlay_100mm" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCAREAMEASURE" cardinality="required">
                     <propertySet>
@@ -154,6 +195,11 @@
                     <baseName>
                         <simpleValue>Area_m2</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCMASSMEASURE" cardinality="required">
                     <propertySet>
@@ -162,6 +208,11 @@
                     <baseName>
                         <simpleValue>Mass_Simple</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCMASSMEASURE" cardinality="required">
                     <propertySet>
@@ -170,6 +221,11 @@
                     <baseName>
                         <simpleValue>Mass_Geometry</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCMASSMEASURE" cardinality="required">
                     <propertySet>
@@ -178,6 +234,11 @@
                     <baseName>
                         <simpleValue>Mass_RecordedPractice</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCMONETARYMEASURE" cardinality="required">
                     <propertySet>
@@ -186,6 +247,11 @@
                     <baseName>
                         <simpleValue>Cost_GBP</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minExclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property dataType="IFCLABEL" cardinality="required">
                     <propertySet>
@@ -197,62 +263,8 @@
                 </property>
             </requirements>
         </specification>
-        <specification name="Overlay course quantities" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
-                <entity>
-                    <name>
-                        <simpleValue>IFCCOURSE</simpleValue>
-                    </name>
-                    <predefinedType>
-                        <simpleValue>PAVEMENT</simpleValue>
-                    </predefinedType>
-                </entity>
-            </applicability>
-            <requirements>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Length</simpleValue>
-                    </baseName>
-                </property>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Width</simpleValue>
-                    </baseName>
-                </property>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Thickness</simpleValue>
-                    </baseName>
-                </property>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Volume</simpleValue>
-                    </baseName>
-                </property>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>Qto_CourseBaseQuantities</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Weight</simpleValue>
-                    </baseName>
-                </property>
-            </requirements>
-        </specification>
         <specification name="Maintenance task carbon" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
+            <applicability minOccurs="1" maxOccurs="unbounded">
                 <entity>
                     <name>
                         <simpleValue>IFCTASK</simpleValue>
@@ -267,6 +279,11 @@
                     <baseName>
                         <simpleValue>Carbon_Simple_kgCO2e</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property cardinality="required">
                     <propertySet>
@@ -275,6 +292,24 @@
                     <baseName>
                         <simpleValue>Carbon_Geometry_kgCO2e</simpleValue>
                     </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
+                </property>
+                <property cardinality="required">
+                    <propertySet>
+                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Carbon_RecordedPractice_kgCO2e</simpleValue>
+                    </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="0.0" fixed="false" />
+                        </xs:restriction>
+                    </value>
                 </property>
                 <property cardinality="required">
                     <propertySet>
@@ -283,28 +318,9 @@
                     <baseName>
                         <simpleValue>LifeCycleStage</simpleValue>
                     </baseName>
-                </property>
-            </requirements>
-        </specification>
-        <specification name="Course carbon" ifcVersion="IFC4X3_ADD2">
-            <applicability minOccurs="0" maxOccurs="unbounded">
-                <entity>
-                    <name>
-                        <simpleValue>IFCCOURSE</simpleValue>
-                    </name>
-                    <predefinedType>
-                        <simpleValue>PAVEMENT</simpleValue>
-                    </predefinedType>
-                </entity>
-            </applicability>
-            <requirements>
-                <property cardinality="required">
-                    <propertySet>
-                        <simpleValue>NIRM_CarbonA1A3</simpleValue>
-                    </propertySet>
-                    <baseName>
-                        <simpleValue>Carbon_kgCO2e</simpleValue>
-                    </baseName>
+                    <value>
+                        <simpleValue>A1-A3</simpleValue>
+                    </value>
                 </property>
             </requirements>
         </specification>

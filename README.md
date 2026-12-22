@@ -5,7 +5,7 @@ An open, reproducible pipeline for road maintenance planning on the classified r
 - **budget scenarios** for network condition (funding-dependent Markov model with Bayesian calibration);
 - **section-level treatment plans** under a budget limit, calibrated on the historical record;
 - **overlay quantities from LiDAR** cross-sections, checked against the design standards and in Civil 3D;
-- **IFC 4.3 models** of the network and sample roads, with information requirements written as an IDS 1.0 file and validated automatically;
+- **IFC 4.3 models** of the network and sample roads, with information requirements written as two IDS 1.0 files and validated automatically;
 - **embodied carbon** per treatment, and a feedback of the measured geometry into the budget model.
 
 ## Pipeline
@@ -47,7 +47,7 @@ Opens at http://localhost:8501. See `10_Decision_Tool/README.md`.
 ## Not in the repository
 - Raw inputs (about 1.2 GB) and the LiDAR terrain archives. They are open data; see `data_sources.md`.
 - Civil 3D drawings (`.dwg`, about 220 MB each).
-- The unzipped network IFC file (94 MB). It is included as `06_IFC_BIM_Model/outputs/NI_road_network.ifc.zip`; unzip it there before running the checks. The sample IFC file and the IDS file are included.
+- The unzipped network IFC file (97 MB). It is included as `06_IFC_BIM_Model/outputs/NI_road_network.ifc.zip`; unzip it there before running the checks. The sample IFC file and the IDS file are included.
 - DfI's scheme-by-scheme A-road resurfacing records (request DFI-2026-0877). They are Crown copyright and need permission to re-publish. The area shares and factors derived from them are included (`01_Data_Collection/dfi_schemes/dfi_planing_practice.csv`, `05_Civil3D_Sample_Roads/outputs/practice_factors.csv`), and `run_all.sh` uses the stored factors when the records are absent.
 
 ## Data licences

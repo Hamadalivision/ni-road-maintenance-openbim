@@ -3,7 +3,7 @@
 ## 1. Calibration on history (2019/20 -> 2024/25)
 
 - Capital share of SM: 0.834 (2019/20-2024/25 mean).
-- **Classified-road share of SM capital: 0.38, fixed from DfI council reports** (A/B/C = 38-39% of listed resurfacing schemes, 26-32% of surface dressing schemes, 2022/23-2023/24). Paved-area guess: 0.44. Treatment budget for classified roads at £115.8m: £36.7m/yr.
+- **Classified-road share of SM capital: 0.38, assumed, from scheme counts in three DfI council reports** (A/B/C = 38-39% of listed resurfacing schemes, 26-32% of surface dressing schemes, 2022/23-2023/24). Paved-area guess: 0.44. Treatment budget for classified roads at £115.8m: £36.7m/yr.
 - **Fitted behaviour:** gross deterioration multiplier 1.00 on Step 02 rates (which are net of assumed treatment), preventive share 0.10, targeting efficiency 0.70 (share of resurfacing money reaching Poor sections).
 - Selection: best history fit (lowest combined RMSE of Poor and Good; ties broken by Poor RMSE). Sets within 0.15 pp of it are kept as structural uncertainty: their 15-year Poor km at £143m/yr ranges 53-330 km. Six years of history cannot pin the long-run response; this range is reported with the projections.
 - Fit uses national Poor % and Good % for A, B, C, 2020/21-2024/25 (official SCANNER). Council cells are not fitted.
@@ -40,7 +40,7 @@ Sets within 0.15 pp of the best history fit, with their 15-year Poor km at £143
 | 2024/25 | B            |       1.69 |        3.6 |      73.97 |       72.9 |
 | 2024/25 | C            |       4.98 |        6.3 |      63.39 |       60.9 |
 
-- National Poor MAD (A, B, C): 0.72 pp. Good MAD (not fitted): 1.30 pp.
+- National Poor MAD (A, B, C): 0.72 pp. Good MAD (also fitted): 1.30 pp.
 - **Council x class cells in 2024/25 (33 cells, not fitted):** Poor MAD 1.40 pp vs 0.56 pp if each cell had stayed at its 2019/20 value. Correlation simulated vs observed: 0.55.
 
 ## 3. Projections 2025/26-2039/40 (50 realisations, posterior deterioration draws)

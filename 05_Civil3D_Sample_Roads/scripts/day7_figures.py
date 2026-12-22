@@ -143,7 +143,7 @@ data = [rb[rb["case"] == c]["regulating_mm"].clip(upper=150).values for c in ord
 ax.boxplot(data, tick_labels=["OSM centreline\n(base)", "Central 60%\nstrip", "Shift\n-1.5 m", "Shift\n+1.5 m"],
            showfliers=True, medianprops={"color": "#c05621"})
 ax.axhline(np.median(data[0]) * 0.6, ls=":", color="#2b6cb0", lw=1)
-ax.text(2.3, 90, "dotted line: expected for\na pure cross-fall wedge\n(base x 0.6)", fontsize=6.8, color="#2b6cb0")
+ax.text(1.35, 48, "dotted line: expected for\na pure cross-fall wedge\n(base x 0.6)", fontsize=6.8, color="#2b6cb0")
 ax.set_ylabel("Regulating, average mm (clipped at 150)")
 ax.set_title("Sensitivity to centreline position (A and M samples)", fontsize=9.5)
 fig.tight_layout()

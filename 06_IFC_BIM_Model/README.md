@@ -16,16 +16,16 @@ Run with `uv run --with ifcopenshell ...` (IfcOpenShell 0.9.0). Network build ab
 ## Outputs (`outputs/`)
 - `NI_road_network.ifc` (64 MB): each section is an IfcRoadPart (ROADSEGMENT or ROUNDABOUT) under its road. Its IfcPavement carries Pset_PavementCommon, Qto_PavementBaseQuantities, Pset_Condition (2024/25 state), NIRM_ConditionModel (P Good/Average/Poor) and NIRM_GeometryFactor (Day 7 overlay factor for its stratum). Each budget scenario is an IfcWorkSchedule. Each planned treatment is an IfcTask (MAINTENANCE or RENOVATION) with IfcTaskTime for its financial year, assigned to the pavement, with NIRM_TreatmentQuantities (area, depth, mass simple and geometry-adjusted, cost).
 - `NI_sample_roads.ifc` (12 MB): IFC 4.3 alignments, built by the PI method with a vertical layout from LiDAR (75) or as polylines where the PI layout is not continuous (10). Overlays are split into regulating, binder (60 mm) and surface (40 mm) IfcCourse elements with Qto_CourseBaseQuantities.
-- `property_sets_spec.ids`: the information requirements (IDS 1.0).
+- `property_sets_spec.ids` (network file, 4 specifications) and `sample_roads_spec.ids` (sample file, 3 specifications): the information requirements (IDS 1.0), written by `scripts/ids_spec.py`.
 - `validation.md`, `roundtrip_network.csv`, `roundtrip_geometry.csv`.
 - `fig_ifc_structure.png`, `fig_ifc_courses.png`.
 
 ## Results
 - **Schema and EXPRESS rules:** 0 issues in both files.
-- **IDS:** 6 specifications (4 on Day 8, plus 2 carbon specifications on Day 9), checked in 7 specification-file pairs (4 network, 3 sample); all applicable objects pass (6,828 sections, 6,828 pavements, 23,478 tasks, 85 sample sections, 210 courses). Task count after the 20 Nov review fix in Step 04.
-- **Round trip:** task counts, asphalt tonnes, area and cost summed from the IFC equal the Step 04 treatment plan exactly in all six scenarios. Course weights equal Step 05 geometry tonnes (144,257 t).
-- **Geometry factor carried into the plan:** overlay mass rises 4.9-6.0% across the network plans (S2: +5.6%). Overlays are part of the treated area, while inlays and surface dressing have factor 1.00.
-- **3D solids:** binder and surface volumes from the IFC geometry kernel match the quantities within 0.3%. Regulating matches within 0-12% (the mesh is gross and covers the longest valid run, the quantity is net of LiDAR noise).
+- **IDS:** 7 specifications (4 network, 3 sample) with value ranges; `scripts/fault_tests.py` corrupts a small model in eight ways and all eight are caught; all applicable objects pass (6,828 sections, 6,828 pavements, 23,478 tasks, 85 sample sections, 210 courses). Task count after the 20 Nov review fix in Step 04.
+- **Round trip:** task counts, asphalt tonnes, area and cost summed from the IFC equal the Step 04 treatment plan exactly in all six scenarios. Course weights equal Step 05 geometry tonnes (143,068 t).
+- **Geometry factor carried into the plan:** overlay mass rises across the network plans by the road-type factors (no planing 1.10-1.21; recorded practice 1.02-1.05). Overlays are part of the treated area, while inlays and surface dressing have factor 1.00.
+- **3D solids:** binder and surface volumes from the IFC geometry kernel match the quantities within 0.3%. Regulating solids are 4-36% larger (the mesh is gross and covers the longest valid run, the quantity is net of LiDAR noise).
 
 ## Notes
 - Custom property sets use the prefix NIRM_. Standard sets are used where IFC 4.3 has one.

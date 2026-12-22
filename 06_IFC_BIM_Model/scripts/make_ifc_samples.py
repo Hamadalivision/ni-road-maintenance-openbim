@@ -110,7 +110,9 @@ def solid(X, Y, top, bot):
     for e in [idx[0, :], idx[:, -1], idx[-1, ::-1], idx[::-1, 0]]:                  # walls around the boundary
         for u, v in zip(e[:-1], e[1:]):
             tri += [(u, v + off, v), (u, u + off, v + off)]
-    tri = [(i, k, j) for i, j, k in tri]                                             # outward normals
+    tri = np.array([(i, k, j) for i, j, k in tri])                                   # outward normals
+    P_ = np.asarray(P, float); a_ = np.cross(P_[tri[:, 1]] - P_[tri[:, 0]], P_[tri[:, 2]] - P_[tri[:, 0]])
+    tri = tri[np.linalg.norm(a_, axis=1) > 1e-9]                                     # drop zero-area faces where the course has no thickness
     pts = f.createIfcCartesianPointList3D([tuple(map(float, p)) for p in P])
     return f.createIfcTriangulatedFaceSet(pts, None, True, [tuple(int(i) + 1 for i in t) for t in tri], None)
 

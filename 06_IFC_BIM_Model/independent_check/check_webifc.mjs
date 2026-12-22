@@ -114,7 +114,7 @@ for (const cid of ids(smp, W.IFCCOURSE)) {
   wt += (q.Qto_CourseBaseQuantities?.Weight ?? 0) / 1000; co2 += (q.NIRM_CarbonA1A3?.Carbon_kgCO2e ?? 0) / 1000;
   name[cid] = val(api.GetLine(smp, cid, false).Name);
 }
-log(`\nCourse weight summed from Qto_CourseBaseQuantities by web-ifc: ${wt.toLocaleString("en-GB", { maximumFractionDigits: 1 })} t (IfcOpenShell and Step 05: 144,257.0 t); course carbon ${co2.toLocaleString("en-GB", { maximumFractionDigits: 1 })} tCO2e.`);
+log(`\nCourse weight summed from Qto_CourseBaseQuantities by web-ifc: ${wt.toLocaleString("en-GB", { maximumFractionDigits: 1 })} t (IfcOpenShell and Step 05: 143,068.4 t); course carbon ${co2.toLocaleString("en-GB", { maximumFractionDigits: 1 })} tCO2e.`);
 
 // volumes of the course solids from the web-ifc geometry engine (signed tetrahedra of the closed meshes)
 const vol = {};

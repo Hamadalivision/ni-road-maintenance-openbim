@@ -21,5 +21,5 @@ The tool opens at http://localhost:8501. It reads the outputs of Steps 01–08, 
 
 ## Consistency with the pipeline
 - The live network model uses the same 1,000 posterior draws and seed as `02_Markov_Model/scripts/scenarios.py`; at £143m, £190m, £115.8m and £87.3m it reproduces the 2039/40 Poor shares of `scenario_results.csv` (4.77, 3.41, 5.95, 7.67%).
-- "Real geometry" in the Budget explorer is a quick estimate: the budget buys less treatment by the costing gap (default 1.2%, S2 at recorded planing practice; 5.4% if nothing is planed). The section-level effect of real quantities is in the Section plans tab (Step 08 runs).
+- "Real geometry" in the Budget explorer is a quick estimate: the budget buys less treatment by the costing gap (default 0.9%, S2 at recorded planing practice; 3.9% if nothing is planed). The section-level effect of real quantities is in the Section plans tab (Step 08 runs).
 - The IFC export uses the structure and property sets of `06_IFC_BIM_Model/scripts/make_ifc_network.py`, with carbon by the rules of `07_Carbon_Calculation/scripts/carbon.py`. Test exports of the S2 plan for 2025/26 in all three quantity cases have no schema issues, pass every applicable specification of `property_sets_spec.ids`, and return the plan's tonnes and cost exactly.

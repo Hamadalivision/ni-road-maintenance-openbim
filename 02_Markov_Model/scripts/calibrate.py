@@ -277,7 +277,7 @@ yr = np.arange(len(YEARS))
 for ax, c in zip(axes, CLASSES):
     x = obs[c]
     th_draws = post_all[c][PARAMS].values[::4]
-    paths = np.array([simulate(x[0], th, F[1:]) for th in th_draws]) * 100
+    paths = np.array([simulate(x[0], th, [f_into(t) for t in range(1, len(YEARS))]) for th in th_draws]) * 100
     for si, (s, col) in enumerate([("Good", "#2b7a3d"), ("Poor", "#b23b3b")]):
         k = 0 if s == "Good" else 2
         lo, hi = np.percentile(paths[:, :, k], [5, 95], axis=0)

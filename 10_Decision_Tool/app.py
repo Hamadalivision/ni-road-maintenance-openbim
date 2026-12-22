@@ -178,10 +178,10 @@ with tab1:
         real = st.toggle("Use real road geometry (LiDAR quantities)", value=True,
                          help="Overlays on real roads need more asphalt than length × width × depth, so the same "
                               "money buys less treatment. How much more depends on how often the old surface is planed.")
-        gap = st.slider("Costing gap of simple quantities (%)", 0.0, 10.0, 1.2, 0.1, disabled=not real,
+        gap = st.slider("Costing gap of simple quantities (%)", 0.0, 10.0, 0.9, 0.1, disabled=not real,
                         help="Share by which plans priced with simple quantities are under-costed. "
-                             "Values from this study: 0.8–1.2% by scenario at DfI's recorded planing practice, "
-                             "3.8–5.4% if nothing is planed.")
+                             "Values from this study: 0.7–0.9% by scenario at DfI's recorded planing practice, "
+                             "3.1–4.0% if nothing is planed.")
         st.markdown(f"**Classified A, B, C roads:** {km.sum():,.0f} km (A {km[0]:,.0f}, B {km[1]:,.0f}, C {km[2]:,.0f})")
         need = hold_budget(gap if real else 0.0)
         st.info(f"Budget needed to keep Poor road at today's level by 2039/40: **about £{need:,.0f}m per year**"

@@ -6,14 +6,14 @@ Each case changes one setting; same random numbers for the simple and geometry r
 
 | case                  |   S1b Stable 190 |   S1 Stable 143 |   S2 Historical 115.8 |   S4 Needs-based 115.8 |   S5 Optimised 115.8 |   S3 Constrained 87.3 |
 |:----------------------|-----------------:|----------------:|----------------------:|-----------------------:|---------------------:|----------------------:|
-| base (calibrated)     |                3 |              24 |                    49 |                     33 |                   37 |                    41 |
-| tau 0.6               |                6 |              39 |                    47 |                     38 |                   33 |                    36 |
-| tau 0.8               |                0 |              15 |                    44 |                     32 |                   36 |                    49 |
-| m 0.75, tau 0.4       |                7 |              36 |                    36 |                     27 |                   21 |                    25 |
-| classified share 0.30 |               19 |              51 |                    42 |                     40 |                   28 |                    34 |
-| classified share 0.45 |                0 |               6 |                    31 |                     21 |                   25 |                    49 |
-| overlay cost GBP50/m2 |                0 |              17 |                    40 |                     34 |                   32 |                    47 |
-| overlay cost GBP75/m2 |                7 |              35 |                    46 |                     38 |                   32 |                    38 |
+| base (calibrated)     |                2 |              19 |                    42 |                     24 |                   30 |                    32 |
+| tau 0.6               |                5 |              32 |                    38 |                     32 |                   29 |                    30 |
+| tau 0.8               |                0 |              13 |                    34 |                     29 |                   26 |                    39 |
+| m 0.75, tau 0.4       |                5 |              28 |                    30 |                     22 |                   17 |                    22 |
+| classified share 0.30 |               15 |              40 |                    34 |                     35 |                   23 |                    28 |
+| classified share 0.45 |                0 |               4 |                    23 |                     16 |                   20 |                    40 |
+| overlay cost GBP50/m2 |                0 |              13 |                    31 |                     25 |                   25 |                    39 |
+| overlay cost GBP75/m2 |                5 |              29 |                    38 |                     27 |                   27 |                    31 |
 
 ## Poor km in 2039/40 with simple quantities
 
@@ -32,14 +32,14 @@ Each case changes one setting; same random numbers for the simple and geometry r
 
 | case                  |   S1b Stable 190 |   S1 Stable 143 |   S2 Historical 115.8 |   S4 Needs-based 115.8 |   S5 Optimised 115.8 |   S3 Constrained 87.3 |
 |:----------------------|-----------------:|----------------:|----------------------:|-----------------------:|---------------------:|----------------------:|
-| base (calibrated)     |              3.8 |             4.2 |                   5.4 |                    5.3 |                  5.3 |                   4.8 |
-| tau 0.6               |              4   |             4.8 |                   5.1 |                    4.7 |                  4.1 |                   4.6 |
-| tau 0.8               |              3.3 |             3.7 |                   4.8 |                    4.6 |                  4.8 |                   5.3 |
-| m 0.75, tau 0.4       |              4.3 |             4.5 |                   4.7 |                    4.5 |                  3.1 |                   4.7 |
-| classified share 0.30 |              4.2 |             5.2 |                   5   |                    4.9 |                  3.4 |                   4.7 |
-| classified share 0.45 |              3.6 |             3.8 |                   4.3 |                    4.1 |                  4.1 |                   5   |
-| overlay cost GBP50/m2 |              3.5 |             3.8 |                   4.7 |                    4.5 |                  4.7 |                   4.6 |
-| overlay cost GBP75/m2 |              4.3 |             5   |                   5.7 |                    6.2 |                  5.4 |                   4.8 |
+| base (calibrated)     |              3.1 |             3.5 |                   3.9 |                    3.8 |                  3.4 |                   4   |
+| tau 0.6               |              3.4 |             3.8 |                   3.9 |                    3.7 |                  3.2 |                   3.8 |
+| tau 0.8               |              2.9 |             3.3 |                   3.7 |                    3.6 |                  3.5 |                   4   |
+| m 0.75, tau 0.4       |              3.6 |             3.8 |                   3.8 |                    3.5 |                  2.7 |                   3.7 |
+| classified share 0.30 |              3.5 |             3.9 |                   4   |                    3.6 |                  3.1 |                   3.8 |
+| classified share 0.45 |              3   |             3.2 |                   3.6 |                    3.5 |                  3.3 |                   3.9 |
+| overlay cost GBP50/m2 |              2.9 |             3.2 |                   3.5 |                    3.4 |                  3.1 |                   3.8 |
+| overlay cost GBP75/m2 |              3.5 |             4   |                   4.3 |                    4.1 |                  3.7 |                   4   |
 
 ## Scenario ranking unchanged by geometry
 
@@ -54,4 +54,4 @@ Each case changes one setting; same random numbers for the simple and geometry r
 | overlay cost GBP50/m2 |                   1 |
 | overlay cost GBP75/m2 |                   1 |
 
-Range of extra Poor km at the historical budget (S2) across cases: 31 to 49 km; all cases positive: True.
+Range of extra Poor km at the historical budget (S2) across cases: 23 to 42 km; all cases positive: True.

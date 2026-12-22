@@ -142,7 +142,7 @@ for _, s in sec.iterrows():
         ("InOpenLiDAR", s["in_open_lidar"], "bool"), ("AADT_Source", s["aadt_source"], "label")])
 
     pav = A.root.create_entity(f, ifc_class="IfcPavement", name=f"{s['SECTION_CODE']} surfacing", predefined_type="FLEXIBLE")
-    pav.ObjectPlacement = placement(rp.ObjectPlacement, e, n)
+    pav.ObjectPlacement = placement(rp.ObjectPlacement, E0, N0)      # zero offset: same point as its road part
     A.spatial.assign_container(f, relating_structure=rp, products=[pav])
     pav_of[s["SECTION_CODE"]] = pav
     L, W = s["length_km"] * 1000, s["width_mid"]
@@ -164,11 +164,14 @@ for _, s in sec.iterrows():
                                          ("CopulaRho", 0.5, "real"), ("Year", "2024/25", "label")])
     if tg in FACT.index:
         fr = FACT.loc[tg]
+        ov = s["CLASS"] in ("A", "M")        # only A roads and motorways get a 100 mm overlay in the treatment rules
+        one = lambda v: v if ov else 1.0
         pset(pav, "NIRM_GeometryFactor", [
-            ("OverlayTonnesFactor", fr["median"], "real"), ("OverlayFactor_Q25", fr["q25"], "real"),
-            ("OverlayFactor_Q75", fr["q75"], "real"), ("OverlayFactor_Mean", fr["mean"], "real"),
-            ("InlayTonnesFactor", 1.0, "real"),
-            ("Basis", f"LiDAR geometry vs length x width x depth, {int(fr['n'])} {tg} samples (LiDAR cross-sections, median by road type)", "text")])
+            ("OverlayTonnesFactor", one(fr["median"]), "real"), ("OverlayFactor_Q25", one(fr["q25"]), "real"),
+            ("OverlayFactor_Q75", one(fr["q75"]), "real"), ("OverlayFactor_Mean", one(fr["mean"]), "real"),
+            ("InlayTonnesFactor", 1.0, "real"), ("RoadTypeGroup", tg, "label"), ("OverlayApplies", ov, "bool"),
+            ("Basis", f"LiDAR geometry vs length x width x depth, {int(fr['n'])} {tg} samples (LiDAR cross-sections, median by road type)" if ov else
+             "No 100 mm overlay in the treatment rules for B and C roads: factor 1.0 by definition, not measured", "text")])
 for rn, parts in parts_by_road.items():
     A.aggregate.assign_object(f, relating_object=roads[rn], products=parts)
 print(f"spatial structure: {len(roads)} roads, {len(sec)} sections, {time.time() - t0:.0f}s")

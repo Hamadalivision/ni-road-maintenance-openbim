@@ -20,7 +20,8 @@ import ifcopenshell.validate
 import ifcopenshell.geom
 import ifcopenshell.util.element as E
 import ifcopenshell.util.shape as US
-from ifctester import ids, reporter
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "06_IFC_BIM_Model" / "outputs"
@@ -40,58 +41,34 @@ for nm, f in [("NI_road_network.ifc", net), ("NI_sample_roads.ifc", smp)]:
 md += [""]
 
 # ------------------------------------------------------------ 2. IDS
-spec = ids.Ids(title="NI road maintenance: information requirements", author="research@example.org",
-               description="Required properties for road sections, pavements, maintenance tasks and courses")
-V = ["IFC4X3_ADD2"]
-
-
-def req(spc, pset, prop, dtype=None):
-    spc.requirements.append(ids.Property(propertySet=pset, baseName=prop, dataType=dtype, cardinality="required"))
-
-
-s1 = ids.Specification(name="Road section inventory", ifcVersion=V)
-s1.applicability.append(ids.Entity(name="IFCROADPART"))
-for p in ["SectionCode", "RoadClass", "CouncilArea", "SectionType"]:
-    req(s1, "NIRM_SectionInventory", p, "IFCLABEL")
-req(s1, "Pset_RoadDesignCriteriaCommon", "Crossfall")
-s2 = ids.Specification(name="Pavement condition, size and geometry factor", ifcVersion=V)
-s2.applicability.append(ids.Entity(name="IFCPAVEMENT", predefinedType="FLEXIBLE"))
-s2.applicability.append(ids.Property(propertySet="Pset_PavementCommon", baseName="Status", value="EXISTING"))
-req(s2, "Pset_Condition", "AssessmentCondition")
-req(s2, "Pset_Condition", "AssessmentDate")
-req(s2, "Qto_PavementBaseQuantities", "NetArea")
-req(s2, "Pset_PavementCommon", "NominalWidth")
-for p in ["OverlayTonnesFactor", "OverlayTonnesFactor_RecordedPractice"]:
-    req(s2, "NIRM_GeometryFactor", p, "IFCREAL")
-s3 = ids.Specification(name="Maintenance task quantities", ifcVersion=V)
-s3.applicability.append(ids.Entity(name="IFCTASK"))
-for p, t in [("Treatment", "IFCLABEL"), ("Area_m2", "IFCAREAMEASURE"), ("Mass_Simple", "IFCMASSMEASURE"),
-             ("Mass_Geometry", "IFCMASSMEASURE"), ("Mass_RecordedPractice", "IFCMASSMEASURE"), ("Cost_GBP", "IFCMONETARYMEASURE"), ("FinancialYear", "IFCLABEL")]:
-    req(s3, "NIRM_TreatmentQuantities", p, t)
-s4 = ids.Specification(name="Overlay course quantities", ifcVersion=V)
-s4.applicability.append(ids.Entity(name="IFCCOURSE", predefinedType="PAVEMENT"))
-for p in ["Length", "Width", "Thickness", "Volume", "Weight"]:
-    req(s4, "Qto_CourseBaseQuantities", p)
-s5 = ids.Specification(name="Maintenance task carbon", ifcVersion=V)
-s5.applicability.append(ids.Entity(name="IFCTASK"))
-for p_ in ["Carbon_Simple_kgCO2e", "Carbon_Geometry_kgCO2e", "LifeCycleStage"]:
-    req(s5, "NIRM_CarbonA1A3", p_)
-s6 = ids.Specification(name="Course carbon", ifcVersion=V)
-s6.applicability.append(ids.Entity(name="IFCCOURSE", predefinedType="PAVEMENT"))
-req(s6, "NIRM_CarbonA1A3", "Carbon_kgCO2e")
-spec.specifications += [s1, s2, s3, s4, s5, s6]
-spec.to_xml(str(OUT / "property_sets_spec.ids"))
+from ids_spec import network_spec, sample_spec  # noqa: E402
+spec, spec_s = network_spec(), sample_spec()
+spec.to_xml(str(OUT / "property_sets_spec.ids")); spec_s.to_xml(str(OUT / "sample_roads_spec.ids"))
 md += ["## 2. Information requirements (IDS 1.0, IfcTester)", "",
        "`property_sets_spec.ids` defines what every object must carry. Result per specification:", "",
        "| File | Specification | Applicable | Passed | Failed |", "|---|---|---|---|---|"]
-for nm, f in [("NI_road_network.ifc", net), ("NI_sample_roads.ifc", smp)]:
-    spec.validate(f)
-    for sp in spec.specifications:
+for nm, f, sc_ in [("NI_road_network.ifc", net, spec), ("NI_sample_roads.ifc", smp, spec_s)]:
+    sc_.validate(f)
+    for sp in sc_.specifications:
         n_app = len(sp.applicable_entities)
         n_fail = len(sp.failed_entities)
-        if n_app:
-            md.append(f"| {nm} | {sp.name} | {n_app} | {n_app - n_fail} | {n_fail} |")
-md += [""]
+        md.append(f"| {nm} | {sp.name} | {n_app} | {n_app - n_fail} | {n_fail} |")
+        assert sp.status, (nm, sp.name)
+md += ["", "`property_sets_spec.ids` covers the network model and `sample_roads_spec.ids` the sample model. Each specification requires",
+       "at least one matching object, and values are checked against ranges and lists, not only for presence.", ""]
+
+# position: every pavement must lie at the coordinates of its section in the register, and the currency must be set
+import ifcopenshell.util.placement as UP  # noqa: E402
+_s = pd.read_csv(ROOT / "03_Section_Disaggregation" / "outputs" / "sections_with_condition.csv", low_memory=False).set_index("SECTION_CODE")
+_mc = net.by_type("IfcMapConversion")[0]; _d = []
+for _p in net.by_type("IfcPavement"):
+    _r = _s.loc[_p.Name.removesuffix(" surfacing")]
+    if np.isfinite(_r["easting"]):
+        _m = UP.get_local_placement(_p.ObjectPlacement)
+        _d.append(np.hypot(_m[0, 3] + _mc.Eastings - _r["easting"], _m[1, 3] + _mc.Northings - _r["northing"]))
+assert max(_d) < 0.01, f"pavements displaced by up to {max(_d):.1f} m"
+assert [u.Currency for u in net.by_type("IfcMonetaryUnit")] == ["GBP"]
+md += [f"Position check: {len(_d)} pavements compared with the section register, largest distance {max(_d):.4f} m. Currency: GBP.", ""]
 
 # ------------------------------------------------------------ 3. round trip
 plan = pd.read_csv(ROOT / "04_Treatment_Allocation" / "outputs" / "treatment_plan.csv")
@@ -110,7 +87,8 @@ for ws in net.by_type("IfcWorkSchedule"):
                  "tonnes_ifc": ms / 1000, "tonnes_plan": p["asphalt_tonnes"].sum(),
                  "area_ifc_m2": area, "area_plan_m2": p["area_m2"].sum(),
                  "cost_ifc_gbp_m": cost / 1e6, "cost_plan_gbp_m": p["cost_gbp"].sum() / 1e6,
-                 "tonnes_geometry_ifc": mg / 1000, "tonnes_practice_ifc": mp / 1000, "geometry_uplift_pct": 100 * (mg / ms - 1),
+                 "tonnes_geometry_ifc": mg / 1000,
+                 "tco2e_practice_ifc": sum(E.get_pset(t, "NIRM_CarbonA1A3")["Carbon_RecordedPractice_kgCO2e"] for t in tasks) / 1000, "tonnes_practice_ifc": mp / 1000, "geometry_uplift_pct": 100 * (mg / ms - 1),
                  "tco2e_geometry_ifc": sum(E.get_pset(t, "NIRM_CarbonA1A3")["Carbon_Geometry_kgCO2e"] for t in tasks) / 1000
                  if tasks and E.get_pset(tasks[0], "NIRM_CarbonA1A3") else float("nan")})
 rt = pd.DataFrame(rows)
@@ -153,7 +131,7 @@ md += ["## 4. Geometry: IFC solids of the showcase roads", "",
        "Volumes of the tessellated IfcCourse solids (IfcOpenShell geometry kernel) per metre of mesh, against the "
        "Qto per metre. Binder and surface should match closely (constant thickness). The regulating Qto is net of the "
        "LiDAR-noise floor and refers to the whole section, while the mesh is gross and covers the longest valid run, "
-       "so it is expected to be somewhat higher.", "",
+       "and the mesh run can be longer or shorter than the section length in the register, so the two differ.", "",
        gr.round(3).to_markdown(index=False), ""]
 (OUT / "validation.md").write_text("\n".join(md), encoding="utf8")
 print("\n".join(md))

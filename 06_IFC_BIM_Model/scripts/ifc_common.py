@@ -14,7 +14,7 @@ def new_model(project_name, site_name):
     length = u.add_si_unit(f, unit_type="LENGTHUNIT")                     # metre
     units = [length, u.add_si_unit(f, unit_type="AREAUNIT"), u.add_si_unit(f, unit_type="VOLUMEUNIT"),
              u.add_si_unit(f, unit_type="MASSUNIT", prefix="KILO"), u.add_si_unit(f, unit_type="PLANEANGLEUNIT"),
-             u.add_si_unit(f, unit_type="TIMEUNIT")]
+             u.add_si_unit(f, unit_type="TIMEUNIT"), u.add_monetary_unit(f, currency="GBP")]
     A.unit.assign_unit(f, units=units)
     model = A.context.add_context(f, context_type="Model")
     body = A.context.add_context(f, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=model)

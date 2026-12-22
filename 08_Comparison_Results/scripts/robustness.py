@@ -19,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
+import gap50
 ROOT = Path(__file__).resolve().parents[2]
 O = ROOT / "08_Comparison_Results" / "outputs"
 R = O / "robustness"
@@ -72,10 +73,7 @@ def tg(t):
 def results(d_simple, d_geo):
     s = pd.read_csv(d_simple / "treatment_summary.csv").groupby("scenario").last()["poor_km_classified_mean"]
     g = pd.read_csv(d_geo / "treatment_summary.csv").groupby("scenario").last()["poor_km_classified_mean"]
-    p = pd.read_csv(d_simple / "treatment_plan.csv")
-    f = p["SECTION_TYPE_NAME"].map(tg).map(FAC).fillna(FAC["single"])
-    extra = (p["cost_gbp"] * (f - 1)).where(p["treatment"] == "structural_overlay_100mm", 0.0)
-    gap = extra.groupby(p["scenario"]).sum() / p.groupby("scenario")["cost_gbp"].sum() * 100
+    gap = gap50.gap(d_simple, FAC)
     rank_same = bool((s.loc[SC].rank() == g.loc[SC].rank()).all())
     return s, g, gap, rank_same
 

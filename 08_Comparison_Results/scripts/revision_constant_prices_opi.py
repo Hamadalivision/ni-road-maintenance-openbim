@@ -10,7 +10,7 @@ Original purpose: are the results an artefact of nominal prices?
 The main runs use nominal structural maintenance spend (2019/20-2024/25) and fixed money budgets, with unit costs from
 2022/23-2023/24 council reports. This variant re-runs the whole budget chain in constant 2023/24 prices:
   - historical spend deflated with the HM Treasury / ONS GDP deflator (series L8GG, financial-year means of quarters)
-  - the NIAO requirement (GBP143m, taken as 2019/20 prices), the DfI requirement (GBP190m) and the 2025/26 opening
+  - the NIAO requirement (GBP143m, 2018 prices (NIAO 2019), taken as 2018/19), the DfI requirement (GBP190m) and the 2025/26 opening
     capital (GBP68m) (both taken as 2025/26 prices) restated in 2023/24 prices
   - the Markov chain is re-estimated (Step 02 calibrate + scenarios) and the section model re-calibrated (Step 04),
     simple and geometry (median factor, K = 1) runs.
@@ -29,6 +29,7 @@ from scipy import stats
 T90 = stats.t.ppf(0.95, 49)  # review v2: Student t with n - 1 = 49 df instead of z = 1.645
 import pandas as pd
 
+import gap50
 ROOT = Path(__file__).resolve().parents[2]
 O = ROOT / "08_Comparison_Results" / "outputs"
 SER = os.environ.get("NIRM_OPI_SERIES", "infra")
@@ -51,7 +52,7 @@ fy = fy[fy["n"] == 12]
 fy.index = [f"{y}/{(y + 1) % 100:02d}" for y in fy.index]
 P = fy["index"]
 to_base = lambda y: P[BASE_FY] / P[y]
-R143, R190, R68 = 143.0 * to_base("2019/20"), 190.0 * to_base("2025/26"), 68.0 * to_base("2025/26")
+R143, R190, R68 = 143.0 * to_base("2018/19"), 190.0 * to_base("2025/26"), 68.0 * to_base("2025/26")
 
 # ------------------------------------------------------------ sandbox
 if "--force" in sys.argv and SB.exists():
@@ -122,7 +123,7 @@ runs = {"simple": {}, "geometry_k1": {"NIRM_GEOM_K": "1", "NIRM_GEOM_SOURCE": "c
 def run(item):
     name, env = item
     out = CP / name
-    if (out / "treatment_summary.csv").exists():
+    if (out / "treatment_summary.csv").exists() and "--force" not in sys.argv:
         return f"{name}: cached"
     return f"{name}: " + sh(["allocate.py"], A04, env=dict(env, NIRM_OUT=str(out)), tag=name).strip().splitlines()[-1]
 
@@ -150,11 +151,8 @@ def summary(d_s, d_g, mk_dir):
     m = s.merge(g, on=["scenario", "realisation"], suffixes=("_s", "_g"))
     m["d"] = m["poor_km_2039_40_g"] - m["poor_km_2039_40_s"]
     st = m.groupby("scenario")["d"].agg(["mean", "std", "size"])
-    p = pd.read_csv(d_s / "treatment_plan.csv")
-    f = p["SECTION_TYPE_NAME"].map(tg).map(FAC).fillna(FAC["single"])
-    gap = (p["cost_gbp"] * (f - 1)).where(p["treatment"] == "structural_overlay_100mm", 0.0).groupby(p["scenario"]).sum() \
-        / p.groupby("scenario")["cost_gbp"].sum() * 100
-    spend = p.groupby("scenario")["cost_gbp"].sum() / 15 / 1e6
+    gap = gap50.gap(d_s, FAC)
+    spend = gap50.plan_costs(d_s)[1] / 15 / 1e6
     mk = pd.read_csv(mk_dir / "scenario_headline.csv").set_index("scenario") if (mk_dir / "scenario_headline.csv").exists() else None
     out = pd.DataFrame({"section_poor_km_simple": s.groupby("scenario")["poor_km_2039_40"].mean(),
                         "extra_poor_km": st["mean"], "ci90_lo": st["mean"] - T90 * st["std"] / np.sqrt(st["size"]),
@@ -191,7 +189,7 @@ cal = pd.read_csv(CP / "simple" / "calibration_near_best.csv").sort_values("rmse
 lines = [f"# Revision: results in constant {BASE_FY} prices", "",
          f"ONS construction output price index ({SER}), financial-year means: " +
          ", ".join(f"{y} {P[y]:.2f}" for y in ["2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25", "2025/26"]) + ".",
-         f"Requirements in {BASE_FY} prices: NIAO GBP143m (2019/20) -> {R143:.1f}; DfI GBP190m (2025/26) -> {R190:.1f}; "
+         f"Requirements in {BASE_FY} prices: NIAO GBP143m (2018/19) -> {R143:.1f}; DfI GBP190m (2025/26) -> {R190:.1f}; "
          f"opening capital GBP68m (2025/26) -> {R68:.1f}.",
          f"Section model re-calibrated in constant prices: m = {cal['det_multiplier']}, alpha = {cal['alpha_preventive']}, "
          f"tau = {cal['tau_targeting']} (RMSE {cal['rmse_combined']:.2f} pp).", "",

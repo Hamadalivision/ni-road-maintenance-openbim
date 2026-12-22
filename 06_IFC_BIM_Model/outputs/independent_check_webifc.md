@@ -20,27 +20,28 @@ Schema read by web-ifc: IFC4X3_ADD2; opened in 1 s.
 
 | Schedule | Tasks (web-ifc / plan) | On a pavement | Asphalt t, simple (web-ifc / plan) | Asphalt t, geometry (web-ifc / IfcOpenShell) | Cost £m (web-ifc / plan) | tCO2e geometry (web-ifc / Step 07) |
 |---|---|---|---|---|---|---|
-| S1 Stable 143 | 5049 / 5049 | 5049 | 1494833.77 / 1494833.77 | 1583954.48 / 1583954.48 | 544.30 / 544.30 | 128971.8 / 128971.8 |
-| S1b Stable 190 | 5411 / 5411 | 5411 | 1421887.75 / 1421887.75 | 1501874.15 / 1501874.15 | 537.02 / 537.02 | 127311.2 / 127311.2 |
-| S2 Historical 115.8 | 3412 / 3412 | 3412 | 1607599.29 / 1607599.29 | 1716582.51 / 1716582.51 | 516.08 / 516.08 | 121496.7 / 121496.7 |
-| S3 Constrained 87.3 | 2810 / 2810 | 2810 | 1205924.46 / 1205924.46 | 1279213.75 / 1279213.75 | 392.26 / 392.26 | 91578.6 / 91578.6 |
-| S4 Needs-based 115.8 | 3292 / 3292 | 3292 | 1596635.40 / 1596635.40 | 1703465.78 / 1703465.78 | 511.93 / 511.93 | 120250.0 / 120250.0 |
-| S5 Optimised 115.8 | 3504 / 3504 | 3504 | 1575131.63 / 1575131.63 | 1681359.25 / 1681359.25 | 511.42 / 511.42 | 120381.0 / 120381.0 |
+| S1 Stable 143 | 5049 / 5049 | 5049 | 1494833.77 / 1494833.77 | 1567229.00 / 1567229.00 | 544.30 / 544.30 | 128098.8 / 128098.8 |
+| S1b Stable 190 | 5411 / 5411 | 5411 | 1421887.75 / 1421887.75 | 1486555.25 / 1486555.25 | 537.02 / 537.02 | 126511.5 / 126511.5 |
+| S2 Historical 115.8 | 3412 / 3412 | 3412 | 1607599.29 / 1607599.29 | 1696281.79 / 1696281.79 | 516.08 / 516.08 | 120437.0 / 120437.0 |
+| S3 Constrained 87.3 | 2810 / 2810 | 2810 | 1205924.46 / 1205924.46 | 1264863.48 / 1264863.48 | 392.26 / 392.26 | 90829.6 / 90829.6 |
+| S4 Needs-based 115.8 | 3292 / 3292 | 3292 | 1596635.40 / 1596635.40 | 1682991.03 / 1682991.03 | 511.93 / 511.93 | 119181.2 / 119181.2 |
+| S5 Optimised 115.8 | 3504 / 3504 | 3504 | 1575131.63 / 1575131.63 | 1660866.84 / 1660866.84 | 511.42 / 511.42 | 119311.3 / 119311.3 |
 
-Largest difference: tasks 0, simple asphalt 0.004 t, geometry asphalt 0.005 t, cost £4988 (the plan figure is rounded to £0.01m), carbon 0.05 tCO2e (the Step 07 figure is rounded to 0.1 t).
+Largest difference: tasks 0, simple asphalt 0.004 t, geometry asphalt 0.005 t, cost £4988 (the plan figure is rounded to £0.01m), carbon 0.04 tCO2e (the Step 07 figure is rounded to 0.1 t).
 
 ### Geometry factors on the pavements (NIRM_GeometryFactor: OverlayTonnesFactor, no planing / OverlayTonnesFactor_RecordedPractice)
 
 | Factors | Pavements |
 |---|---|
-| 1.1134 / 1.0258 | 439 |
-| 1.1139 / 1.0257 | 100 |
-| 1.1860 / 1.0409 | 5,780 |
-| 1.2494 / 1.0573 | 509 |
+| 1.0000 / 1.0000 | 4,442 |
+| 1.1034 / 1.0234 | 419 |
+| 1.1069 / 1.0239 | 100 |
+| 1.1475 / 1.0338 | 1,452 |
+| 1.2117 / 1.0490 | 415 |
 
 ## 2. NI_sample_roads.ifc
 
-Schema read by web-ifc: IFC4X3_ADD2; opened in 0.1 s.
+Schema read by web-ifc: IFC4X3_ADD2; opened in 0.0 s.
 
 | Entity | Count |
 |---|---|
@@ -50,7 +51,7 @@ Schema read by web-ifc: IFC4X3_ADD2; opened in 0.1 s.
 | IfcCourse | 210 |
 | IfcTriangulatedFaceSet | 9 |
 
-Course weight summed from Qto_CourseBaseQuantities by web-ifc: 144,257 t (IfcOpenShell and Step 05: 144,257.0 t); course carbon 8,257.4 tCO2e.
+Course weight summed from Qto_CourseBaseQuantities by web-ifc: 143,068.4 t (IfcOpenShell and Step 05: 143,068.4 t); course carbon 8,195.4 tCO2e.
 
 ### 3D course solids: volume from the web-ifc geometry engine against the IfcOpenShell geometry kernel
 
@@ -62,7 +63,7 @@ Course weight summed from Qto_CourseBaseQuantities by web-ifc: 144,257 t (IfcOpe
 | S12 regulating course | 54.18 | 54.18 | 1.0000 |
 | S12 binder course AC 60 mm | 126.46 | 126.46 | 1.0000 |
 | S12 surface course 40 mm | 84.31 | 84.31 | 1.0000 |
-| S13 regulating course | 766.09 | 766.09 | 1.0000 |
+| S13 regulating course | 800.54 | 800.54 | 1.0000 |
 | S13 binder course AC 60 mm | 873.37 | 873.37 | 1.0000 |
 | S13 surface course 40 mm | 582.25 | 582.25 | 1.0000 |
 

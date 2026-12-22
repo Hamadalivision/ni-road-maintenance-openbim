@@ -26,12 +26,7 @@ pf = pd.read_csv(ROOT / "05_Civil3D_Sample_Roads" / "outputs" / "practice_factor
 f0, fp = pf["f_no_planing"], pf["f_practice"]
 tg = lambda t: ("motorway" if t.startswith("MOTORWAY") else "dual" if t.startswith("DUAL") else "roundabout_slip" if t.startswith(("ROUNDABOUT", "SLIP")) else "single")
 
-def plan_costs(d):
-    p = pd.read_csv(d / "treatment_plan.csv"); ty = p["SECTION_TYPE_NAME"].str.upper().map(tg); ov = p["treatment"] == "structural_overlay_100mm"
-    c = p[ov].groupby([p["scenario"], ty])["cost_gbp"].sum().unstack(fill_value=0.0).reindex(columns=TYPES, fill_value=0.0)
-    return c, p.groupby("scenario")["cost_gbp"].sum()
-def gap(d, f):
-    c, tot = plan_costs(d); return 100 * ((f.reindex(TYPES) - 1) * c).sum(axis=1) / tot
+from gap50 import plan_costs, gap      # costing gap: mean of the 50 realisations
 def paired(ds, dg):
     m = pd.read_csv(ds / "realisations.csv").merge(pd.read_csv(dg / "realisations.csv"), on=["scenario", "realisation"], suffixes=("_s", "_g"))
     st = (m["poor_km_2039_40_g"] - m["poor_km_2039_40_s"]).groupby(m["scenario"]).agg(["mean", "std", "size"]); h = T90 * st["std"] / np.sqrt(st["size"])

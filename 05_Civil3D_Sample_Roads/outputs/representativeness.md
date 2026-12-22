@@ -11,15 +11,15 @@
 
 | attribute      |   n |   Spearman rho with geometry factor |     p |
 |:---------------|----:|------------------------------------:|------:|
-| AADT           |  70 |                               0.129 | 0.287 |
-| defect score   |  70 |                               0.067 | 0.579 |
-| P(Poor)        |  63 |                               0.26  | 0.04  |
-| section length |  70 |                               0.047 | 0.7   |
+| AADT           |  70 |                               0.103 | 0.396 |
+| defect score   |  70 |                               0.037 | 0.763 |
+| P(Poor)        |  63 |                               0.197 | 0.122 |
+| section length |  70 |                               0.079 | 0.517 |
 
 ## Median factor reweighted to the network's defect-score terciles within each road type (A roads)
 
 | road type       |   n |   median factor (sample) |   median factor (reweighted to network defect terciles) |
 |:----------------|----:|-------------------------:|--------------------------------------------------------:|
-| dual            |  30 |                    1.113 |                                                   1.161 |
-| roundabout_slip |   3 |                    1.367 |                                                   1.367 |
-| single          |  26 |                    1.186 |                                                   1.175 |
+| dual            |  30 |                    1.103 |                                                   1.15  |
+| roundabout_slip |   3 |                    1.364 |                                                   1.364 |
+| single          |  26 |                    1.147 |                                                   1.142 |

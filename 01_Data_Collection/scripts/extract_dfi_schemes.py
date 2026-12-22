@@ -53,7 +53,13 @@ print("dropped as exact repeats:\n", d.loc[dup, ["fy", "row", "scheme", "stretch
 d = d[~dup].copy()
 d["practice"] = np.select([d["planed_mm"].isna(), d["planed_mm"] == 0, d["planed_mm"] < d["laid_mm"]],
                           ["not reported", "no planing", "partly planed"], "planed to full laid depth")
+# scope: the A-road carriageway resurfacing that the model represents. Kept in the table, left out of the shares:
+r_ = d["route"].astype("string").str.strip().str.upper(); tx = (d["scheme"].astype("string").fillna("") + " " + d["stretch"].astype("string").fillna("")).str.lower()
+d["scope"] = np.select([r_.str.startswith(("M", "U", "B", "C")).fillna(False).astype(bool), tx.str.contains("shoulder").astype(bool), (d["laid_mm"] > 150).astype(bool)],
+                       ["not an A road", "hard shoulder", "reconstruction (over 150 mm laid)"], "in scope")
 d.to_csv(OUT / "dfi_a_road_schemes.csv", index=False)
+print("scope:\n", d.groupby("scope").agg(rows=("fy", "size"), area=("area_1000m2", "sum")).to_string())
+full = d; d = d[d["scope"] == "in scope"].copy()
 CATS = ["no planing", "partly planed", "planed to full laid depth", "not reported"]
 t = d.pivot_table(index="fy", columns="practice", values="area_1000m2", aggfunc="sum", fill_value=0)[CATS]
 t.loc["2019/20-2024/25"] = t.sum(); t.loc["2021/22-2024/25"] = t.iloc[2:6].sum()
@@ -62,6 +68,7 @@ L = d.groupby("fy")["length_km"].sum(); s.insert(0, "area_1000m2", t.sum(axis=1)
 s["length_km"] = L.round(1); s.loc["2019/20-2024/25", "length_km"] = round(L.sum(), 1); s.loc["2021/22-2024/25", "length_km"] = round(L.iloc[2:].sum(), 1)
 s["not_reported_1000m2"] = t["not reported"].round(1)
 s.to_csv(OUT / "dfi_planing_practice.csv")
+k0 = full.pivot_table(index="fy", columns="practice", values="area_1000m2", aggfunc="sum", fill_value=0)[CATS[:3]].sum(); print("all records, shares %:", (100 * k0 / k0.sum()).round(1).to_dict())
 (OUT / "dfi_planing_practice.md").write_text("# DfI A-road resurfacing: planing practice (share of area with reported depths)\n\n" + s.to_markdown(), encoding="utf8")
 print(len(d), "rows"); print(s.to_string())
 p = d[d["practice"] == "partly planed"]; print("partly planed depth, area-weighted share by planed mm:\n", (p.groupby("planed_mm")["area_1000m2"].sum() / p["area_1000m2"].sum()).round(2).to_dict())

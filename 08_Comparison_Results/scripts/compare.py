@@ -5,10 +5,10 @@ Runs compared (Step 04 model, same calibration, 50 realisations, 2025/26-2039/40
   simple       overlays cost GBP60/m2 and weigh 100 mm x 2.35 t/m3            (outputs/simple)
   geometry K1  overlays weigh f x simple and cost x f (all cost scales with tonnes)   (outputs/geometry_k1)
   geometry K06 overlays weigh f x simple and cost x (1 + 0.6 (f - 1))                (outputs/geometry_k06)
-  f = Step 05 median geometry factor by road type (dual 1.11, single 1.19, roundabout/slip 1.25).
+  f = Step 05 median geometry factor by road type (read from geometry_quantities.csv).
 
 Also:
-  costing gap  the simple plan (representative realisation) re-costed with geometry: extra money needed to deliver it as planned
+  costing gap  the simple plan (mean of 50 realisations) re-costed with geometry: extra money needed to deliver it as planned
   carbon       embodied A1-A3 of each run (Step 07 factors), by scenario
 Outputs: final_results_summary.csv/.md, geometry_vs_simple.csv, fig_geometry_feedback.png
 Run: uv run --with pandas --with numpy --with matplotlib --with tabulate python compare.py
@@ -23,6 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import gap50
 ROOT = Path(__file__).resolve().parents[2]
 O = ROOT / "08_Comparison_Results" / "outputs"
 D1 = ROOT / "01_Data_Collection" / "outputs"
@@ -90,15 +91,10 @@ cmp["poor_km_change_pct_mean_K1"] = 100 * cmp["poor_km_change_mean_K1"] / cmp["p
 cmp["poor_km_change_K06"] = cmp["poor_km_geometry_K06"] - cmp["poor_km_simple"]
 cmp["poor_km_change_mean_K06"] = cmp["poor_km_geometry_mean_K06"] - cmp["poor_km_simple"]
 
-# costing gap of the simple plan (representative realisation): money needed to deliver it as planned with real quantities
-plan0 = pd.read_csv(O / "simple" / "treatment_plan.csv")
-isov = plan0["treatment"] == "structural_overlay_100mm"
+# costing gap of the simple plan (mean of the 50 realisations): money needed to deliver it as planned with real quantities
 for fac, tag in [(FAC, ""), (FAC_MEAN, "_mean")]:
-    f0 = plan0["SECTION_TYPE_NAME"].map(tg).map(fac).fillna(fac["single"])
     for K in [1.0, 0.6]:
-        extra = (plan0["cost_gbp"] * (f0 - 1) * K).where(isov, 0.0)
-        gap = extra.groupby(plan0["scenario"]).sum() / plan0.groupby("scenario")["cost_gbp"].sum() * 100
-        cmp[f"costing_gap_pct{tag}_K{str(K).replace('.', '')}"] = gap
+        cmp[f"costing_gap_pct{tag}_K{str(K).replace('.', '')}"] = K * gap50.gap(O / "simple", fac)
 # paired differences per realisation (simple and geometry runs share their random numbers): 90% CI of the mean
 _s = pd.read_csv(O / "simple" / "realisations.csv")
 _g = pd.read_csv(O / "geometry_k1" / "realisations.csv")
@@ -108,7 +104,7 @@ _pd = _m.groupby("scenario")["d"].agg(["mean", "std", "size"])
 cmp["paired_ci90_lo_K1"] = _pd["mean"] - T90 * _pd["std"] / np.sqrt(_pd["size"])
 cmp["paired_ci90_hi_K1"] = _pd["mean"] + T90 * _pd["std"] / np.sqrt(_pd["size"])
 # costing gap in money: share of the simple plan's 15-year spend, per year
-_pc = plan0.groupby("scenario")["cost_gbp"].sum() / 15 / 1e6
+_pc = gap50.plan_costs(O / "simple")[1] / 15 / 1e6
 cmp["plan_spend_gbp_m_per_yr"] = _pc
 cmp["costing_gap_gbp_m_per_yr_K1"] = _pc * cmp["costing_gap_pct_K10"] / 100
 order = ["S1b Stable 190", "S1 Stable 143", "S2 Historical 115.8", "S4 Needs-based 115.8", "S5 Optimised 115.8", "S3 Constrained 87.3"]
