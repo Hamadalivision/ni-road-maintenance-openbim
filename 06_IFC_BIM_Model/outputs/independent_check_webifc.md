@@ -41,7 +41,7 @@ Largest difference: tasks 0, simple asphalt 0.004 t, geometry asphalt 0.005 t, c
 
 ## 2. NI_sample_roads.ifc
 
-Schema read by web-ifc: IFC4X3_ADD2; opened in 0.0 s.
+Schema read by web-ifc: IFC4X3_ADD2; opened in 0.1 s.
 
 | Entity | Count |
 |---|---|

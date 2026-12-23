@@ -145,7 +145,7 @@ def build_ifc(plan: pd.DataFrame, sec: pd.DataFrame, factors: dict, title: str, 
                 ("Carbon_Simple_kgCO2e", c_s, "real"), ("Carbon_Geometry_kgCO2e", c_g, "real"),
                 ("Carbon_RecordedPractice_kgCO2e", c_s + (f_prac - 1) * m_simple / 1000 * BIND, "real"),
                 ("RegulatingMass", (f_none - 1) * m_simple, "mass"), ("LifeCycleStage", "A1-A3", "label"),
-                ("Source", "MPA sector reference EPDs 24MPA12 (2024); surface dressing NELC (2026)", "label")])
+                ("Source", "MPA sector reference EPDs 24MPA12 (2024); surface dressing assumed 0.80 kgCO2e/m2 (range 0.72-1.00)", "label")])
 
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "plan.ifc"

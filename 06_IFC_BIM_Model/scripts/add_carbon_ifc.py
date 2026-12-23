@@ -18,7 +18,7 @@ import ifcopenshell.util.element as E
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "06_IFC_BIM_Model" / "outputs"
 C7 = ROOT / "07_Carbon_Calculation" / "outputs"
-SRC = "A1-A3, MPA sector reference EPDs (24MPA12, 2024); surface dressing NELC 2026; geometry factor from LiDAR cross-sections (median by road type)"
+SRC = "A1-A3, MPA sector reference EPDs (24MPA12, 2024); surface dressing assumed 0.80 kgCO2e/m2 (range 0.72-1.00); geometry factor from LiDAR cross-sections (median by road type)"
 
 
 def add_pset(f, obj, name, props):
